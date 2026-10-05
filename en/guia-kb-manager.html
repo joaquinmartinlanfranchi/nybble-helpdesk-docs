@@ -95,7 +95,7 @@
     <ol>
       <li>When uploading, you can <b>assign the document to one or more Companies</b> in the tenant.</li>
       <li>If you <b>don't assign any</b>, the document stays <b>tenant-wide</b>: available to all Companies in the tenant.</li>
-      <li>If you assign it to one or more Companies, the bot will <b>only</b> use it to answer queries from those specific Companies.</li>
+      <li>If you assign it to one or more Companies, the bot will <b>only</b> use it to answer queries from those specific Companies. You can edit the assignment later from the list.</li>
     </ol>
     <p class="mini" style="color:var(--ink3)">Use this to separate content that shouldn't cross between clients or areas — for example, internal policies specific to one Company.</p>
   </div>
@@ -104,10 +104,11 @@
     <h5>Step 4 · Confirm it indexed correctly <span class="b b-kb">kb</span></h5>
     <ol>
       <li>Every document goes through: <b>Pending → Indexing → Ready</b> (or <b>Error</b>).</li>
-      <li>A newly uploaded document <b>isn't available to the bot until it reaches "Ready"</b>.</li>
+      <li>A newly uploaded document <b>isn't available to the bot until it reaches "Ready"</b>. The list refreshes on its own while it indexes, with no page reload.</li>
+      <li>Click the <b>document name</b> to see its indexed content in place (it expands and collapses); it helps you check that the text was read correctly.</li>
       <li>If it ends up in <b>Error</b>: it won't be used to answer. Check the file format and try the upload again.</li>
     </ol>
-    <p class="mini" style="color:var(--ink3)">The KB topic summary (what the bot sees to know what's out of scope) regenerates on its own every time you upload, sync, or a document's status changes — you don't need to do anything manually for that.</p>
+    <p class="mini" style="color:var(--ink3)">The bot's search is semantic: it finds a document even if the question uses different words ("days off" instead of "vacation"). The KB topic summary (what the bot sees to know what's out of scope) regenerates on its own every time you upload, sync, or a document's status changes — you don't need to do anything manually for that.</p>
   </div>
 
   <div class="steps-panel" role="tabpanel" data-step-panel="5">

@@ -95,7 +95,7 @@
     <ol>
       <li>Al subir, podés <b>asignar el documento a una o varias compañías</b> del tenant.</li>
       <li>Si <b>no asignás ninguna</b>, el documento queda <b>tenant-wide</b>: disponible para todas las compañías del tenant.</li>
-      <li>Si le asignás una o más compañías, el bot <b>solo</b> lo va a usar para responder consultas de esas compañías puntuales.</li>
+      <li>Si le asignás una o más compañías, el bot <b>solo</b> lo va a usar para responder consultas de esas compañías puntuales. Podés editar la asignación más tarde desde la lista.</li>
     </ol>
     <p class="mini" style="color:var(--ink3)">Usalo para separar contenido que no debería cruzarse entre clientes o áreas — por ejemplo, políticas internas de una compañía específica.</p>
   </div>
@@ -104,10 +104,11 @@
     <h5>Paso 4 · Confirmar que indexó bien <span class="b b-kb">kb</span></h5>
     <ol>
       <li>Cada documento pasa por: <b>Pendiente → Indexando → Listo</b> (o <b>Error</b>).</li>
-      <li>Un documento recién subido <b>no está disponible para el bot hasta que llega a "Listo"</b>.</li>
+      <li>Un documento recién subido <b>no está disponible para el bot hasta que llega a "Listo"</b>. La lista se actualiza sola mientras indexa, sin recargar la página.</li>
+      <li>Hacé clic en el <b>nombre del documento</b> para ver su contenido indexado en el lugar (se expande y se contrae); sirve para comprobar que el texto se leyó bien.</li>
       <li>Si queda en <b>Error</b>: no se va a usar para responder. Revisá el formato del archivo y volvé a intentar la carga.</li>
     </ol>
-    <p class="mini" style="color:var(--ink3)">El resumen de temas de la KB (lo que ve el bot para saber qué está fuera de alcance) se regenera solo cada vez que subís, sincronizás o cambia el estado de un documento — no tenés que hacer nada manual para eso.</p>
+    <p class="mini" style="color:var(--ink3)">La búsqueda del bot es semántica: encuentra un documento aunque la pregunta use otras palabras (“días libres” por “vacaciones”). El resumen de temas de la KB (lo que ve el bot para saber qué está fuera de alcance) se regenera solo cada vez que subís, sincronizás o cambia el estado de un documento — no tenés que hacer nada manual para eso.</p>
   </div>
 
   <div class="steps-panel" role="tabpanel" data-step-panel="5">

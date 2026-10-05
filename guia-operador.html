@@ -56,7 +56,7 @@
 
 <div class="callout c-info">
   <b>Lo primero que hay que saber</b>
-  Todos los operadores habilitados comparten <b>una única bolsa de tickets</b> — no hay asignación automática ni ruteo por especialidad. Vos solo ves los escalamientos de <b>los clientes que tenés asignados</b>, ordenados por prioridad <code>CRITICAL &gt; HIGH &gt; MEDIUM &gt; LOW</code>, y gana el primer clic al tomar un caso.
+  Todos los operadores habilitados comparten <b>una única bolsa de tickets</b> — no hay asignación automática ni ruteo por especialidad. Vos solo ves los escalamientos de <b>los clientes que tenés asignados</b>, ordenados por prioridad <code>CRITICAL &gt; HIGH &gt; MEDIUM &gt; LOW</code>, y gana el primer clic al tomar un caso. También ves, y podés <b>retomar</b>, los casos que otro operador (o vos) derivó a Jira y siguen abiertos.
 </div>
 
 <h3>Paso a paso</h3>
@@ -67,6 +67,7 @@
     <button class="steps-tab" role="tab" aria-selected="false" data-step="3"><span class="steps-tab-n">3</span>Elegir la acción</button>
     <button class="steps-tab" role="tab" aria-selected="false" data-step="4"><span class="steps-tab-n">4</span>Hablar con el usuario</button>
     <button class="steps-tab" role="tab" aria-selected="false" data-step="5"><span class="steps-tab-n">5</span>Cerrar el caso</button>
+    <button class="steps-tab" role="tab" aria-selected="false" data-step="6"><span class="steps-tab-n">6</span>Retomar un caso en Jira</button>
   </div>
 
   <div class="steps-body">
@@ -77,59 +78,72 @@
       <li>Elegí un caso y hacé clic en <b>Tomar caso</b>.</li>
       <li>Gana el <b>primer clic</b>: si otro operador lo tomó antes, vas a ver "Tomado por &lt;nombre&gt;" y el botón se actualiza solo.</li>
       <li>El caso pasa a <b>En Revisión</b>.</li>
+      <li>Solo podés tomar casos de clientes que tenés asignados; si no, el sistema te lo rechaza (403) sin decirte quién lo tiene.</li>
     </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="2">
     <h5>Paso 2 · Leer el contexto <span class="b b-agente">agente</span></h5>
     <ol>
-      <li>Abrí el detalle — hoy aparece <b>debajo</b> de la lista, puede que tengas que scrollear.</li>
+      <li>Abrí el detalle — en la Bandeja se muestra al lado de la lista; en <b>Todos los tickets</b> se abre como panel lateral sobre el listado (cerralo con ✕, clic afuera o Esc).</li>
       <li>Leé la <b>consulta literal del usuario</b> y el <b>resumen generado por la IA</b>.</li>
       <li>Revisá prioridad, categoría, módulo, cliente y contacto.</li>
+      <li>Si el usuario adjuntó imágenes o videos, los ves <b>debajo del mensaje que los envió</b> (en el detalle del ticket, como lista). Vos no podés adjuntar.</li>
     </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="3">
     <h5>Paso 3 · Elegir la acción <span class="b b-agente">agente</span></h5>
     <ul>
-      <li><b>Resuelto</b> — lo resolviste vos directamente, sin ticket externo.</li>
+      <li><b>Resuelto</b> — lo resolviste vos directamente. Cierra el caso.</li>
       <li><b>Rechazar</b> — no aplica ninguna acción (alucinación del bot, o el tema no corresponde).</li>
-      <li><b>Retornar</b> — necesitás algo del usuario para seguir. Es el <b>único</b> CTA con cuadro de texto (sin adjuntos).</li>
-      <li><b>Aprobar y crear en Jira</b> — no lo podés resolver vos, se deriva a Jira.</li>
+      <li><b>Retornar</b> — necesitás algo del usuario para seguir. Es el <b>único</b> CTA con cuadro de texto (obligatorio, sin adjuntos). El caso queda <b>Retornado</b> (cerrado) y el usuario ve tu motivo en Mis Consultas.</li>
+      <li><b>Aprobar y crear en Jira</b> — no lo podés resolver vos, se deriva a Jira. <b>No cierra el caso</b>: queda en la Bandeja sin dueño, con el badge “Ticket creado en Jira”, esperando que alguien lo retome (paso 6). Si la organización no tiene Jira configurado, o Jira rechaza el pedido, ves un mensaje de error y no se crea nada.</li>
     </ul>
-    <p class="mini" style="color:var(--ink3)">Las cuatro acciones te van a pedir el <b>tiempo de resolución</b> (horas y minutos) — es obligatorio siempre.</p>
+    <p class="mini" style="color:var(--ink3)">Las cuatro acciones te van a pedir el <b>tiempo de resolución</b> (horas y minutos, con un selector tipo reloj) — es obligatorio siempre, y los botones quedan deshabilitados en 0 h 00 min.</p>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="4">
     <h5>Paso 4 · Si necesitás hablar con el usuario <span class="b b-agente">agente</span></h5>
     <ol>
       <li><b>No existe chat operador ↔ usuario dentro de la plataforma.</b> Es una decisión explícita, fuera de alcance de V1.</li>
       <li>Contactalo por <b>Slack o mail</b>, fuera de la mesa.</li>
-      <li>Si lo que necesitás es que te conteste algo puntual, usá <b>Retornar</b> para dejar registrado el motivo.</li>
+      <li>Si lo que necesitás es que te conteste algo puntual, usá <b>Retornar</b> para dejar registrado el motivo (tené en cuenta que Retornar cierra el caso).</li>
     </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="5">
     <h5>Paso 5 · Cerrar el caso <span class="b b-agente">agente</span></h5>
     <ul>
       <li>Cargá el <b>tiempo de resolución</b> — es el único insumo de todos los KPIs de tiempo, no hay medición automática.</li>
-      <li><b>Resuelto</b> suma 1 a tu contador "resuelto por mí" en Mi Rendimiento.</li>
-      <li>Si retornaste el caso y el usuario ya te contestó (por Slack o mail), volvé a la incidencia y cambiala <b>manualmente</b> de Retornada a En Revisión — ese paso no es automático.</li>
+      <li><b>Resuelto</b> suma a tus “Resueltos este mes” y “Resueltos hoy” en Mi Rendimiento.</li>
+      <li><span class="mark m-tbd">A confirmar con producto</span> Un caso <b>Retornado</b> queda cerrado: la guía anterior indicaba volver a pasarlo a mano a En Revisión, pero esa transición no existe hoy en la plataforma.</li>
     </ul>
+  </div>
+  <div class="steps-panel" role="tabpanel" data-step-panel="6">
+    <h5>Paso 6 · Retomar un caso derivado a Jira <span class="b b-agente">agente</span></h5>
+    <ol>
+      <li>Te enterás <b>por fuera de la plataforma</b> (Jira, Slack, mail) de que el caso avanzó o se resolvió: el sistema no te avisa solo.</li>
+      <li>En la Bandeja buscá el caso con el badge <b>Ticket creado en Jira</b>. Puede retomarlo cualquier operador con acceso al cliente, incluido quien lo derivó. Gana el primer clic.</li>
+      <li>Al hacer <b>Tomar caso</b> pasa a <b>En Revisión</b> y ves “Ticket derivado a Jira — pendiente de cierre”: datos en solo lectura, el link al issue de Jira, y solo <b>Resuelto / Rechazar / Retornar</b>. No se puede aprobar de nuevo.</li>
+      <li>Cargá un tiempo de resolución <b>nuevo</b> (&gt; 0) y cerrá. El tiempo guardado es el <b>total</b>: lo que cargaste al derivar + lo que cargás ahora.</li>
+      <li>En las métricas, el caso te cuenta como “Derivado a Jira” si lo derivaste vos, y como resuelto/rechazado/retornado a quien lo cierra.</li>
+    </ol>
   </div>
   </div>
 
   <div class="steps-footer">
     <button class="steps-prev" disabled>← Anterior</button>
-    <span class="steps-progress">Paso <b data-step-current>1</b> de 5</span>
+    <span class="steps-progress">Paso <b data-step-current>1</b> de 6</span>
     <button class="steps-next">Siguiente →</button>
   </div>
 </div>
 
 <h3>Tus métricas · Mi Rendimiento</h3>
 <div class="grid g2">
-  <div class="card acc"><h5>Mis casos por tipo de resolución</h5><p class="mini">Resuelto directamente · Derivado a Jira / IT · Rechazado — según la acción de cierre que elegiste.</p></div>
+  <div class="card acc"><h5>Mis casos por tipo de resolución</h5><p class="mini">Resuelto · Rechazado · Retornado — según el estado final del caso que cerraste este mes. Un caso derivado y luego resuelto cuenta como Resuelto.</p></div>
   <div class="card acc"><h5>Casos resueltos — últimas 4 semanas</h5><p class="mini">Serie temporal de tus cierres.</p></div>
   <div class="card acc"><h5>Tickets resueltos última semana</h5><p class="mini">Lista de tus cierres de los últimos 7 días, resaltando el tiempo de resolución que cargaste.</p></div>
-  <div class="card acc"><h5>Contador "resuelto por mí"</h5><p class="mini">Suma 1 por cada acción Resuelto.</p></div>
+  <div class="card acc"><h5>Resueltos este mes · Resueltos hoy</h5><p class="mini">Tickets <code>RESUELTO</code> que cerraste vos, hayan sido derivados o no.</p></div>
+  <div class="card acc"><h5>Derivados a Jira este mes · Tickets aprobados</h5><p class="mini">Casos que aprobaste y creaste en Jira, aunque después los cierre otro operador.</p></div>
 </div>
-<p class="mini" style="color:var(--ink3)">Mi Rendimiento muestra <b>solo tus propias métricas</b> — no podés ver las de otros operadores. Los KPIs de arriba de la Bandeja ("En curso", "Cola activa") sí son de todo el tenant, no solo tuyos.</p>
+<p class="mini" style="color:var(--ink3)">Mi Rendimiento muestra <b>solo tus propias métricas</b> — no podés ver las de otros operadores. Las tarjetas de arriba de la Bandeja (“En revisión”, “Pendientes”, “Ticket creado en Jira”) cuentan casos de todos tus clientes asignados, no solo los tuyos. Los casos abiertos en Jira nunca suman como resueltos.</p>
 
 <h3>Cosas para tener en cuenta</h3>
 <div class="callout c-warn">

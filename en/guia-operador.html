@@ -56,7 +56,7 @@
 
 <div class="callout c-info">
   <b>The first thing to know</b>
-  All enabled agents share <b>a single pool of tickets</b> — there is no automatic assignment or routing by specialty. You only see escalations for <b>the customers assigned to you</b>, sorted by priority <code>CRITICAL &gt; HIGH &gt; MEDIUM &gt; LOW</code>, and whoever clicks first wins the case.
+  All enabled agents share <b>a single pool of tickets</b> — there is no automatic assignment or routing by specialty. You only see escalations for <b>the customers assigned to you</b>, sorted by priority <code>CRITICAL &gt; HIGH &gt; MEDIUM &gt; LOW</code>, and whoever clicks first wins the case. You also see, and can <b>pick back up</b>, the cases that another agent (or you) escalated to Jira and are still open.
 </div>
 
 <h3>Step by Step</h3>
@@ -67,6 +67,7 @@
     <button class="steps-tab" role="tab" aria-selected="false" data-step="3"><span class="steps-tab-n">3</span>Choose the Action</button>
     <button class="steps-tab" role="tab" aria-selected="false" data-step="4"><span class="steps-tab-n">4</span>Talk to the User</button>
     <button class="steps-tab" role="tab" aria-selected="false" data-step="5"><span class="steps-tab-n">5</span>Close the Case</button>
+    <button class="steps-tab" role="tab" aria-selected="false" data-step="6"><span class="steps-tab-n">6</span>Pick Up a Case in Jira</button>
   </div>
 
   <div class="steps-body">
@@ -76,60 +77,73 @@
       <li>Open the <b>Escalation Queue</b> — you'll only see the customers assigned to you.</li>
       <li>Pick a case and click <b>Take Case</b>.</li>
       <li>The <b>first click</b> wins: if another agent took it before you, you'll see "Taken by &lt;name&gt;" and the button updates on its own.</li>
+      <li>You can only take cases for customers assigned to you; otherwise the system rejects it (403) without telling you who has it.</li>
       <li>The case moves to <b>In Review</b>.</li>
     </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="2">
     <h5>Step 2 · Read the Context <span class="b b-agente">agent</span></h5>
     <ol>
-      <li>Open the detail view — today it appears <b>below</b> the list, so you may need to scroll.</li>
+      <li>Open the detail view — in the Queue it shows next to the list; in <b>All tickets</b> it opens as a side panel over the list (close it with ✕, by clicking outside, or with Esc).</li>
       <li>Read the <b>user's literal query</b> and the <b>AI-generated summary</b>.</li>
       <li>Check priority, category, module, customer, and contact.</li>
+      <li>If the user attached images or videos, you see them <b>below the message that sent them</b> (in the ticket detail, as a list). You can't attach.</li>
     </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="3">
     <h5>Step 3 · Choose the Action <span class="b b-agente">agent</span></h5>
     <ul>
-      <li><b>Resolved</b> — you resolved it yourself directly, with no external ticket.</li>
+      <li><b>Resolved</b> — you resolved it yourself directly. It closes the case.</li>
       <li><b>Reject</b> — no action applies (bot hallucination, or the topic doesn't belong here).</li>
-      <li><b>Return</b> — you need something from the user to continue. It's the <b>only</b> CTA with a text box (no attachments).</li>
-      <li><b>Approve and Create in Jira</b> — you can't resolve it yourself, it gets escalated to Jira.</li>
+      <li><b>Return</b> — you need something from the user to continue. It's the <b>only</b> CTA with a text box (mandatory, no attachments). The case ends up <b>Returned</b> (closed) and the user sees your reason in My Queries.</li>
+      <li><b>Approve and Create in Jira</b> — you can't resolve it yourself, it gets escalated to Jira. It <b>does not close the case</b>: it stays in the Queue unowned, with the “Ticket Created in Jira” badge, waiting for someone to pick it back up (step 6). If the organization has no Jira configured, or Jira rejects the request, you see an error message and nothing is created.</li>
     </ul>
-    <p class="mini" style="color:var(--ink3)">All four actions will ask you for the <b>resolution time</b> (hours and minutes) — it's always required.</p>
+    <p class="mini" style="color:var(--ink3)">All four actions will ask you for the <b>resolution time</b> (hours and minutes, with a clock-style selector) — it's always required, and the buttons stay disabled at 0 h 00 min.</p>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="4">
     <h5>Step 4 · If You Need to Talk to the User <span class="b b-agente">agent</span></h5>
     <ol>
       <li><b>There is no agent ↔ user chat inside the platform.</b> This is a deliberate decision, out of scope for V1.</li>
       <li>Contact them via <b>Slack or email</b>, outside the desk.</li>
-      <li>If all you need is a specific answer from them, use <b>Return</b> to keep the reason on record.</li>
+      <li>If all you need is a specific answer from them, use <b>Return</b> to keep the reason on record (keep in mind that Return closes the case).</li>
     </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="5">
     <h5>Step 5 · Close the Case <span class="b b-agente">agent</span></h5>
     <ul>
       <li>Enter the <b>resolution time</b> — it's the only input behind all time KPIs, there's no automatic measurement.</li>
-      <li><b>Resolved</b> adds 1 to your "resolved by me" counter in My Performance.</li>
-      <li>If you returned the case and the user has already answered you (via Slack or email), go back to the incident and manually change it from Returned to In Review — that step is <b>not</b> automatic.</li>
+      <li><b>Resolved</b> adds to your “Resolved this month” and “Resolved today” in My Performance.</li>
+      <li><span class="mark m-tbd">To be confirmed with product</span> A <b>Returned</b> case stays closed: the previous guide said to manually move it back to In Review, but that transition doesn't exist today in the platform.</li>
     </ul>
+  </div>
+  <div class="steps-panel" role="tabpanel" data-step-panel="6">
+    <h5>Step 6 · Pick Up a Case Escalated to Jira <span class="b b-agente">agent</span></h5>
+    <ol>
+      <li>You learn <b>outside the platform</b> (Jira, Slack, email) that the case moved forward or was resolved: the system doesn't notify you on its own.</li>
+      <li>In the Queue, look for the case with the <b>Ticket Created in Jira</b> badge. Any agent with access to the customer can pick it back up, including whoever escalated it. First click wins.</li>
+      <li>When you click <b>Take Case</b> it moves to <b>In Review</b> and you see “Ticket escalated to Jira — pending closure”: read-only data, the link to the Jira issue, and only <b>Resolved / Reject / Return</b>. It can't be approved again.</li>
+      <li>Enter a <b>new</b> resolution time (&gt; 0) and close it. The saved time is the <b>total</b>: what you entered when escalating + what you enter now.</li>
+      <li>In the metrics, the case counts for you as “Escalated to Jira” if you escalated it, and as resolved/rejected/returned for whoever closes it.</li>
+    </ol>
   </div>
   </div>
 
   <div class="steps-footer">
     <button class="steps-prev" disabled>← Previous</button>
-    <span class="steps-progress">Step <b data-step-current>1</b> of 5</span>
+    <span class="steps-progress">Step <b data-step-current>1</b> of 6</span>
     <button class="steps-next">Next →</button>
   </div>
 </div>
 
 <h3>Your Metrics · My Performance</h3>
 <div class="grid g2">
-  <div class="card acc"><h5>My cases by resolution type</h5><p class="mini">Resolved directly · Escalated to Jira / IT · Rejected — based on the closing action you chose.</p></div>
+  <div class="card acc"><h5>My cases by resolution type</h5><p class="mini">Resolved · Rejected · Returned — based on the final status of the cases you closed this month. A case escalated and later resolved counts as Resolved.</p></div>
   <div class="card acc"><h5>Cases resolved — last 4 weeks</h5><p class="mini">Time series of your closures.</p></div>
   <div class="card acc"><h5>Tickets resolved last week</h5><p class="mini">List of your closures from the last 7 days, highlighting the resolution time you entered.</p></div>
-  <div class="card acc"><h5>"Resolved by me" counter</h5><p class="mini">Adds 1 for each Resolved action.</p></div>
+  <div class="card acc"><h5>Resolved this month · Resolved today</h5><p class="mini"><code>RESUELTO</code> tickets that you closed, whether or not they were escalated.</p></div>
+  <div class="card acc"><h5>Escalated to Jira this month · Approved tickets</h5><p class="mini">Cases you approved and created in Jira, even if another agent closes them later.</p></div>
 </div>
-<p class="mini" style="color:var(--ink3)">My Performance shows <b>only your own metrics</b> — you can't see other agents' figures. The KPIs at the top of the Queue ("In Progress", "Active Queue") do cover the whole tenant, not just you.</p>
+<p class="mini" style="color:var(--ink3)">My Performance shows <b>only your own metrics</b> — you can't see other agents' figures. The cards at the top of the Queue (“In Review”, “Pending”, “Ticket Created in Jira”) count cases for all your assigned customers, not just yours. Cases open in Jira never count as resolved.</p>
 
 <h3>Things to Keep in Mind</h3>
 <div class="callout c-warn">

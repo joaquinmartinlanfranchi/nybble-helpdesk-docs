@@ -56,13 +56,13 @@
 
 <div class="callout c-info">
   <b>The first thing to know</b>
-  You're the only role that can <b>create organizations</b>, <b>create KB users</b>, and <b>configure the bot's parameters</b>. Your metrics are always <b>for your entire tenant</b> — unlike an operator, who only sees their own.
+  You're the only tenant role that can <b>create KB users</b>, <b>manage analysts and companies</b>, and <b>configure the bot's parameters</b>. Creating the organization and its Jira configuration is done by Nybble's <b>Superadmin</b>, not you. Your metrics are always <b>for your entire tenant</b> — unlike an operator, who only sees their own.
 </div>
 
 <h3>Step by Step</h3>
 <div class="steps" data-steps>
   <div class="steps-nav" role="tablist" aria-label="Setup and administration steps">
-    <button class="steps-tab is-active" role="tab" aria-selected="true" data-step="1"><span class="steps-tab-n">1</span>Create the organization</button>
+    <button class="steps-tab is-active" role="tab" aria-selected="true" data-step="1"><span class="steps-tab-n">1</span>Organization setup</button>
     <button class="steps-tab" role="tab" aria-selected="false" data-step="2"><span class="steps-tab-n">2</span>Configure the bot</button>
     <button class="steps-tab" role="tab" aria-selected="false" data-step="3"><span class="steps-tab-n">3</span>Create users and analysts</button>
     <button class="steps-tab" role="tab" aria-selected="false" data-step="4"><span class="steps-tab-n">4</span>View global metrics</button>
@@ -71,13 +71,15 @@
 
   <div class="steps-body">
   <div class="steps-panel is-active" role="tabpanel" data-step-panel="1">
-    <h5>Step 1 · Create the organization <span class="b b-admin">admin</span></h5>
+    <h5>Step 1 · Organization setup <span class="b b-admin">superadmin</span></h5>
     <ol>
-      <li>Use the <b>"New Organization"</b> form: organization name, admin email, and password.</li>
+      <li>Nybble's Superadmin uses the <b>“New organization”</b> form: name, admin email and password. Your tenant Admin user comes from that creation.</li>
       <li>The form is valid if: the tenant name doesn't already exist, the admin email isn't already in use, and the password has <b>at least 8 characters</b>.</li>
-      <li>After creation, the <b>company</b> is created inside the tenant, and the <b>field mapping to Jira</b> is defined as part of onboarding.</li>
+      <li>After creation, the <b>company</b> is created inside the tenant.</li>
+      <li><b>Jira per organization:</b> the Superadmin can enter (on creation or later, by editing) the organization's Jira base URL, project key, email and API token. All four are optional on creation, but they are needed for operators to escalate cases to Jira; the issue type is always <i>Story</i>. The token is stored encrypted and is never shown again.</li>
+      <li>If an operator tries "Approve and create in Jira" and the configuration is incomplete, they see an error message and no issue is created: ask the Superadmin to complete it.</li>
     </ol>
-    <p class="mini" style="color:var(--ink3)">Known bug: if you fix the email but the password is still invalid, the email error stays stuck on screen even though it's already correct. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-532" target="_blank">LABS-532</a></p>
+    <p class="mini" style="color:var(--ink3)">Reported bug: if the email was fixed but the password was still invalid, the email error stayed stuck on screen. <span class="mark m-tbd">To be confirmed whether still valid</span> <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-532" target="_blank">LABS-532</a></p>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="2">
     <h5>Step 2 · Configure the bot <span class="b b-admin">admin</span></h5>
@@ -91,9 +93,10 @@
   <div class="steps-panel" role="tabpanel" data-step-panel="3">
     <h5>Step 3 · Create users and analysts <span class="b b-admin">admin</span></h5>
     <ol>
-      <li>You're the only role that can create users with the <b>KB Manager</b> role.</li>
+      <li>You're the only role that can create users with the <b>KB Manager</b> role (dedicated “KB Managers” screen: create, edit, block and reactivate).</li>
       <li>If a KB Manager doesn't see the Knowledge Base section in their menu, it's because they don't have the role assigned — they'll ask you for it.</li>
       <li>You also create and manage <b>Analysts</b> (Agents/Operators) from <b>Analyst Management → + New Analyst</b>.</li>
+      <li>From the menu you also manage the <b>companies</b>, the <b>end users</b> and the tenant's other admins, and connect the tenant's <b>Slack</b> channel under <b>Channels → Slack</b> (credentials are validated against Slack and stored encrypted).</li>
       <li>You assign each analyst <b>one or several companies</b> — that determines which escalations they'll see in their Inbox. You can edit that assignment at any time, or block their access, from the same screen.</li>
     </ol>
   </div>
@@ -102,8 +105,9 @@
     <ul>
       <li><b>Tickets and times by client</b> — which company consumes the most support.</li>
       <li><b>Tickets and times by human agent</b> — the aggregated counterpart of each operator's "My Performance".</li>
+      <li>Tenant dashboard: <b>Autonomous resolution</b> (conversations resolved by the bot out of total conversations), total conversations, untaken escalations, tickets generated and average resolution time.</li>
     </ul>
-    <p class="mini" style="color:var(--ink3)">Neither view has a documented formula — treat them as directional, not as an audited number.</p>
+    <p class="mini" style="color:var(--ink3)"><b>How cases escalated to Jira are counted:</b> “Ticket created in Jira” is an <b>open</b> status and never counts as closed. “Closed” is Resolved + Returned (Rejected are shown separately), “escalated to Jira” is the number of tickets that were ever escalated, and a case escalated and later resolved counts by its final status (in the Bot / Agent / Jira distribution it falls under Agent). The time of a case taken back is the sum of both stretches. The per-client and per-agent views still have no documented formula: treat them as directional.</p>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="5">
     <h5>Step 5 · Review AI Observability <span class="b b-admin">admin</span></h5>
@@ -126,7 +130,7 @@
 <div class="callout c-warn">
   <b>Known Issues During the Pilot</b>
   <ul style="margin:6px 0 0">
-    <li>Blocking bug in organization creation: the email error stays stuck on screen even after you've fixed it, if the password is still invalid. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-532" target="_blank">LABS-532</a></li>
+    <li>Organization creation (Superadmin): the email error used to stay stuck on screen even after it was fixed, if the password was still invalid. <span class="mark m-tbd">To be confirmed whether still valid</span> <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-532" target="_blank">LABS-532</a></li>
     <li>AI Observability's quality score <b>doesn't cover the main chat</b> — the most-used part of the product is the one with the least quality measurement. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-529" target="_blank">LABS-529</a></li>
     <li><b>There's no SLA framework</b> — that's a deliberate decision, not something pending to be built. Don't promise SLAs to a client based on the dashboard.</li>
     <li>Metrics by client and by agent <b>have no documented formula</b>.</li>
@@ -138,7 +142,7 @@
   <div class="card acc">
     <h5>Do This</h5>
     <ul class="mini" style="margin-bottom:0">
-      <li>Verify email and password (min. 8 characters) before submitting an organization creation</li>
+      <li>Ask the Superadmin for your organization's Jira configuration before operators escalate cases</li>
       <li>Use per-client/per-agent metrics as directional, not as an audited number</li>
       <li>Let operators know the <code>maxAttempts</code> range you configured, so they understand when the bot escalates</li>
     </ul>
@@ -148,7 +152,7 @@
     <ul class="mini" style="margin-bottom:0">
       <li>Promising SLAs to a client based on this dashboard — that framework doesn't exist</li>
       <li>Assuming AI Observability's quality score reflects the main chat</li>
-      <li>Resubmitting the creation form without checking email and password — the UI bug can mislead you</li>
+      <li>Assuming a “Ticket created in Jira” case is already resolved: it stays open until an operator takes it back and closes it</li>
     </ul>
   </div>
 </div>

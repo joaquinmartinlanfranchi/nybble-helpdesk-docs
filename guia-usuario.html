@@ -75,16 +75,16 @@
     <ol>
       <li>Abrí el chat e iniciá sesión con tu usuario.</li>
       <li>Escribí tu pregunta con el mayor detalle posible — cuanto más específica, mejor la búsqueda del bot en la Base de Conocimiento.</li>
-      <li>Podés adjuntar un archivo con el botón <code>+</code>, pero <b>solo después</b> de que el bot te responda el primer mensaje.</li>
+      <li>Podés adjuntar una imagen (jpeg, png o webp, hasta 5 MB) o un video corto (mp4 o webm, hasta 25 MB) con el botón <code>+</code> <b>desde el primer mensaje</b>, o <b>pegarla</b> directo en el chat. El operador la va a ver si tu consulta se escala; el bot, en cambio, no interpreta su contenido.</li>
     </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="2">
     <h5>Paso 2 · Confirmar si te sirvió <span class="b b-usuario">usuario</span></h5>
     <ol>
       <li>Después de la primera respuesta del bot aparece un <b>botón rojo</b> para finalizar la conversación.</li>
-      <li>Al cerrar, te va a preguntar <b>"¿te sirvió la respuesta?"</b> con botones Sí / No.</li>
+      <li>Al cerrar (con ese botón o con la ✕ del encabezado) te va a preguntar <b>"¿te sirvió la respuesta?"</b> con botones Sí / No.</li>
       <li>Si contestás <b>Sí</b>, tu consulta queda <b>Resuelto por IA</b> y no requiere ninguna acción más de tu parte.</li>
-      <li>Si no contestás nada, a los <b>45 minutos</b> el sistema asume que sí te sirvió y cierra la conversación igual.</li>
+      <li>Si contestás <b>No</b>, la conversación se cierra de inmediato. Si no contestás nada, a los <b>45 minutos</b> el sistema asume que sí te sirvió y cierra la conversación igual.</li>
     </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="3">
@@ -93,23 +93,25 @@
       <li>Podés pedir <b>explícitamente hablar con un humano</b> en cualquier momento — escala de inmediato.</li>
       <li>Si el bot falla 3 veces buscando en la Base de Conocimiento, escala solo.</li>
       <li>En cualquiera de los dos casos, <b>el chat se cierra automáticamente</b> y <b>no</b> te pregunta si fue útil — un escalamiento ya es un cierre en sí mismo.</li>
-      <li>Tu consulta pasa a <b>Pendiente</b> en la cola de un operador.</li>
+      <li>Tu consulta pasa a <b>Pendiente</b> en la cola de un operador y aparece enseguida en “Mis consultas recientes” del inicio.</li>
     </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="4">
     <h5>Paso 4 · Seguir tu caso en Mis Consultas <span class="b b-usuario">usuario</span></h5>
     <ol>
-      <li>Andá a <b>Mis Consultas</b> para ver el estado: <b>Pendiente</b>, <b>En Revisión</b>, <b>Resuelto</b> o <b>Resuelto por IA</b>.</li>
+      <li>Andá a <b>Mis Consultas</b> para ver el estado: <b>Pendiente</b>, <b>En Revisión</b>, <b>Resuelto</b>, <b>Resuelto por IA</b>, <b>Rechazado</b> o <b>Retornado</b>.</li>
+      <li>Si el operador derivó tu caso a Jira, lo vas a ver como <b>En Revisión</b> hasta que se cierre; no vas a ver un estado intermedio ni un “Resuelto” anticipado.</li>
       <li>Ahí vas a ver <b>solo tus propias consultas</b>, nunca las de otros usuarios.</li>
-      <li>Podés filtrar por estado.</li>
+      <li>Podés filtrar por estado. Cada consulta muestra un resumen corto del problema generado por la IA.</li>
     </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="5">
     <h5>Paso 5 · Si un operador te la retorna <span class="b b-usuario">usuario</span></h5>
     <ul>
-      <li>El operador puede marcar tu incidencia como <b>Retornada</b> cuando necesita algo tuyo para seguir (un dato, un paso adicional).</li>
-      <li><b>Hoy no hay forma de responder desde la plataforma</b> a un Retornada — el operador se va a comunicar con vos por Slack o mail, fuera de la mesa.</li>
-      <li>Una vez que respondas por ese canal, el operador cambia el estado a mano.</li>
+      <li>El operador puede marcar tu incidencia como <b>Retornado</b> cuando necesita algo tuyo para seguir (un dato, un paso adicional).</li>
+      <li>En Mis Consultas, filtrando por <b>Retornado</b>, ves el <b>motivo del retorno</b> y qué tenés que hacer.</li>
+      <li><b>Hoy no hay forma de responder desde la plataforma</b> — el operador se va a comunicar con vos por Slack o mail, fuera de la mesa.</li>
+      <li><span class="mark m-tbd">A confirmar con producto</span> Retornado figura como estado cerrado; no está definido cómo se reabre el caso si respondés por otro canal.</li>
     </ul>
   </div>
   </div>
@@ -125,9 +127,9 @@
 <div class="callout c-warn">
   <b>Problemas conocidos durante el piloto</b>
   <ul style="margin:6px 0 0">
-    <li>Si tu incidencia quedó <b>Retornada</b>, no tenés forma de accionar ni continuar la conversación dentro de la plataforma — es el hueco funcional más importante del producto hoy. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-547" target="_blank">LABS-547</a></li>
+    <li>Si tu incidencia quedó <b>Retornado</b>, no tenés forma de accionar ni continuar la conversación dentro de la plataforma — es el hueco funcional más importante del producto hoy. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-547" target="_blank">LABS-547</a></li>
     <li><b>No hay notificaciones.</b> Ningún cambio de estado te avisa por mail — tenés que entrar a Mis Consultas para enterarte. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-552" target="_blank">LABS-552</a> <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-511" target="_blank">LABS-511</a></li>
-    <li>El bot <b>no interpreta imágenes</b>, ni siquiera capturas de algo que ya está en la Base de Conocimiento. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-515" target="_blank">LABS-515</a></li>
+    <li>El bot <b>no interpreta imágenes ni videos</b>: se adjuntan para el operador, pero no se leen, ni siquiera capturas de algo que ya está en la Base de Conocimiento. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-515" target="_blank">LABS-515</a></li>
   </ul>
 </div>
 
@@ -144,8 +146,8 @@
   <div class="card" style="border-left:4px solid var(--bad)">
     <h5>Evitá esto</h5>
     <ul class="mini" style="margin-bottom:0">
-      <li>Esperar que el operador te escriba dentro de la plataforma tras un Retornada</li>
-      <li>Pegar una imagen directo en el chat — hoy solo se puede adjuntar con el botón <code>+</code></li>
+      <li>Esperar que el operador te escriba dentro de la plataforma tras un Retornado</li>
+      <li>Esperar que el bot “lea” una captura: adjuntala igual, pero escribí también el detalle en texto</li>
     </ul>
   </div>
 </div>

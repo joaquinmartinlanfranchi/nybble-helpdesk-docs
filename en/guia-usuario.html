@@ -75,16 +75,16 @@
     <ol>
       <li>Open the chat and sign in with your user account.</li>
       <li>Write your question with as much detail as possible — the more specific it is, the better the bot's search through the Knowledge Base.</li>
-      <li>You can attach a file with the <code>+</code> button, but <b>only after</b> the bot responds to your first message.</li>
+      <li>You can attach an image (jpeg, png or webp, up to 5 MB) or a short video (mp4 or webm, up to 25 MB) with the <code>+</code> button <b>from the first message</b>, or <b>paste it</b> directly into the chat. The operator will see it if your query is escalated; the bot, however, doesn't interpret its content.</li>
     </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="2">
     <h5>Step 2 · Confirm whether it helped <span class="b b-usuario">usuario</span></h5>
     <ol>
       <li>After the bot's first response, a <b>red button</b> appears to end the conversation.</li>
-      <li>When you close it, you'll be asked <b>"Did this answer help you?"</b> with Yes / No buttons.</li>
+      <li>When you close it (with that button or the ✕ in the header), you'll be asked <b>"Did this answer help you?"</b> with Yes / No buttons.</li>
       <li>If you answer <b>Yes</b>, your query is marked <b>Resolved by AI</b> and requires no further action from you.</li>
-      <li>If you don't answer, after <b>45 minutes</b> the system assumes it did help and closes the conversation anyway.</li>
+      <li>If you answer <b>No</b>, the conversation closes immediately. If you don't answer, after <b>45 minutes</b> the system assumes it did help and closes the conversation anyway.</li>
     </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="3">
@@ -93,23 +93,25 @@
       <li>You can <b>explicitly ask to speak with a human</b> at any point — it escalates immediately.</li>
       <li>If the bot fails 3 times searching the Knowledge Base, it escalates on its own.</li>
       <li>In either case, <b>the chat closes automatically</b> and it does <b>not</b> ask whether it was helpful — an escalation is already a closure in itself.</li>
-      <li>Your query moves to <b>Pending</b> in an operator's queue.</li>
+      <li>Your query moves to <b>Pending</b> in an operator's queue and immediately shows up in "Recent queries" on the home screen.</li>
     </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="4">
     <h5>Step 4 · Track your case in My Queries <span class="b b-usuario">usuario</span></h5>
     <ol>
-      <li>Go to <b>My Queries</b> to see the status: <b>Pending</b>, <b>In Review</b>, <b>Resolved</b>, or <b>Resolved by AI</b>.</li>
+      <li>Go to <b>My Queries</b> to see the status: <b>Pending</b>, <b>In Review</b>, <b>Resolved</b>, <b>Resolved by AI</b>, <b>Rejected</b>, or <b>Returned</b>.</li>
+      <li>If the operator escalated your case to Jira, you'll see it as <b>In Review</b> until it's closed; you won't see an intermediate status or an early "Resolved".</li>
       <li>There you'll see <b>only your own queries</b>, never those of other users.</li>
-      <li>You can filter by status.</li>
+      <li>You can filter by status. Each query shows a short AI-generated summary of the problem.</li>
     </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="5">
     <h5>Step 5 · If an operator returns it to you <span class="b b-usuario">usuario</span></h5>
     <ul>
       <li>The operator can mark your incident as <b>Returned</b> when they need something from you to continue (a piece of information, an additional step).</li>
-      <li><b>Today there's no way to respond from the platform</b> to a Returned incident — the operator will reach out to you via Slack or email, outside the help desk.</li>
-      <li>Once you respond through that channel, the operator changes the status manually.</li>
+      <li>In My Queries, filtering by <b>Returned</b>, you see the <b>reason for the return</b> and what you need to do.</li>
+      <li><b>Today there's no way to respond from the platform</b> — the operator will reach out to you via Slack or email, outside the help desk.</li>
+      <li><span class="mark m-tbd">To be confirmed with product</span> Returned is shown as a closed status; it's not defined how the case is reopened if you respond through another channel.</li>
     </ul>
   </div>
   </div>
@@ -127,7 +129,7 @@
   <ul style="margin:6px 0 0">
     <li>If your incident ends up <b>Returned</b>, you have no way to act on it or continue the conversation within the platform — this is the most significant functional gap in the product today. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-547" target="_blank">LABS-547</a></li>
     <li><b>There are no notifications.</b> No status change notifies you by email — you have to go into My Queries to find out. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-552" target="_blank">LABS-552</a> <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-511" target="_blank">LABS-511</a></li>
-    <li>The bot <b>doesn't interpret images</b>, not even screenshots of something already in the Knowledge Base. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-515" target="_blank">LABS-515</a></li>
+    <li>The bot <b>doesn't interpret images or videos</b>: they're attached for the operator but not read, not even screenshots of something already in the Knowledge Base. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-515" target="_blank">LABS-515</a></li>
   </ul>
 </div>
 
@@ -145,7 +147,7 @@
     <h5>Avoid This</h5>
     <ul class="mini" style="margin-bottom:0">
       <li>Expecting the operator to write to you inside the platform after a Returned status</li>
-      <li>Pasting an image directly into the chat — today it can only be attached with the <code>+</code> button</li>
+      <li>Expecting the bot to "read" a screenshot: attach it anyway, but also write the detail in text</li>
     </ul>
   </div>
 </div>

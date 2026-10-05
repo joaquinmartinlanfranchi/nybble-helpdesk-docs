@@ -77,7 +77,7 @@
         <rect x="186" y="56" width="150" height="34" rx="7" fill="#F1EBFD" stroke="#D6C7F7"/><text x="261" y="78" text-anchor="middle" font-size="11.5" fill="#6D28D9" font-weight="600">Users and roles</text>
         <rect x="358" y="56" width="150" height="34" rx="7" fill="#E4F3F1" stroke="#ADDCD5"/><text x="433" y="78" text-anchor="middle" font-size="11.5" fill="#0F766E" font-weight="600">KB upload</text>
         <rect x="530" y="56" width="170" height="34" rx="7" fill="#E4F3F1" stroke="#ADDCD5"/><text x="615" y="78" text-anchor="middle" font-size="11.5" fill="#0F766E" font-weight="600">Indexing + summary</text>
-        <rect x="722" y="56" width="180" height="34" rx="7" fill="#E7EEF4" stroke="#BCCEDC"/><text x="812" y="78" text-anchor="middle" font-size="11.5" fill="#0F4569" font-weight="600">Field mapping to Jira</text>
+        <rect x="722" y="56" width="180" height="34" rx="7" fill="#E7EEF4" stroke="#BCCEDC"/><text x="812" y="78" text-anchor="middle" font-size="11.5" fill="#0F4569" font-weight="600">Jira config per organization</text>
         <rect x="924" y="56" width="200" height="34" rx="7" fill="#F2F5F7" stroke="#C3D0D9"/><text x="1024" y="78" text-anchor="middle" font-size="11.5" fill="#2E3946" font-weight="600">Bot config and thresholds</text>
         <line x1="164" y1="73" x2="182" y2="73" stroke="#5C7080" marker-end="url(#a3)"/>
         <line x1="336" y1="73" x2="354" y2="73" stroke="#5C7080" marker-end="url(#a3)"/>
@@ -108,14 +108,15 @@
         <text x="700" y="308" font-size="9.5" fill="#5C7080">Take case · first click</text>
 
         <rect x="924" y="222" width="200" height="26" rx="6" fill="#E6F4EC" stroke="#B4DCC4"/><text x="1024" y="239" text-anchor="middle" font-size="11" font-weight="600" fill="#157F4B">Resolved</text>
-        <rect x="924" y="254" width="200" height="26" rx="6" fill="#E7EEF4" stroke="#BCCEDC"/><text x="1024" y="271" text-anchor="middle" font-size="11" font-weight="600" fill="#0F4569">Ticket created in Jira</text>
-        <rect x="924" y="286" width="200" height="26" rx="6" fill="#F1EBFD" stroke="#D6C7F7"/><text x="1024" y="303" text-anchor="middle" font-size="11" font-weight="600" fill="#6D28D9">Returned → external channel</text>
+        <rect x="924" y="254" width="200" height="26" rx="6" fill="#E7EEF4" stroke="#BCCEDC"/><text x="1024" y="271" text-anchor="middle" font-size="11" font-weight="600" fill="#0F4569">Ticket created in Jira · open</text>
+        <rect x="924" y="286" width="200" height="26" rx="6" fill="#F1EBFD" stroke="#D6C7F7"/><text x="1024" y="303" text-anchor="middle" font-size="11" font-weight="600" fill="#6D28D9">Returned · closes with reason</text>
         <rect x="924" y="318" width="200" height="26" rx="6" fill="#FDEBEB" stroke="#f6c8c8"/><text x="1024" y="335" text-anchor="middle" font-size="11" font-weight="600" fill="#b91c1c">Rejected · no notification</text>
         <line x1="898" y1="258" x2="920" y2="238" stroke="#5C7080" marker-end="url(#a3)"/>
         <line x1="898" y1="266" x2="920" y2="266" stroke="#5C7080" marker-end="url(#a3)"/>
         <line x1="898" y1="274" x2="920" y2="296" stroke="#5C7080" marker-end="url(#a3)"/>
         <line x1="898" y1="282" x2="920" y2="326" stroke="#5C7080" marker-end="url(#a3)"/>
         <text x="532" y="332" font-size="9.5" fill="#C2610A">resolution time mandatory on all 4 exits</text>
+        <text x="730" y="332" font-size="9.5" fill="#0F4569">Jira open → manual pickup (Take case) → close with 2nd time</text>
 
         <!-- lane 4 -->
         <rect x="14" y="358" width="220" height="50" rx="8" fill="#E6F4EC" stroke="#B4DCC4"/><text x="124" y="378" text-anchor="middle" font-size="11.5" font-weight="700" fill="#157F4B">Deflection (Resolved by AI)</text><text x="124" y="396" text-anchor="middle" font-size="10" fill="#157F4B">business target ≤70%</text>
@@ -136,9 +137,10 @@
         <thead><tr><th style="width:270px">Limit</th><th>What it means functionally</th><th style="width:150px">Status</th></tr></thead>
         <tbody>
           <tr><td><b>No operator ↔ user chat</b></td><td>The conversation after escalation happens over Slack or email. The definition of "Resolved" that says "the agent helps them directly via chat" doesn't reflect the app. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-516" target="_blank">LABS-516</a> <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-547" target="_blank">LABS-547</a></td><td><span class="mark m-nogo">out of V1</span> per the 8/19 decision</td></tr>
-          <tr><td><b>"Returned" is a dead end</b></td><td>The user sees the request but has no way to act on it or reply. Moving it back to In Review would be done manually by the operator, but that manual change is <span class="mark m-tbd">not implemented</span> today. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-547" target="_blank">LABS-547</a></td><td><span class="mark m-open">known</span></td></tr>
-          <tr><td><b>The bot doesn't read images</b></td><td>Attachments are possible (only via <code>+</code>, only after the first response) but the bot doesn't interpret the content, not even screenshots of material that's in the KB. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-515" target="_blank">LABS-515</a></td><td><span class="mark m-open">Re-open</span></td></tr>
-          <tr><td><b>The operator can't attach anything</b></td><td>Only "Return" opens a text box, and without attachments. No way to leave evidence. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-516" target="_blank">LABS-516</a></td><td><span class="mark m-open">Re-open</span></td></tr>
+          <tr><td><b>"Returned" closes the case with no way back</b></td><td>The user sees the reason in My Queries but has no way to act on it or reply from the platform, and the state is terminal: there is no transition back to In Review (not even manual). <span class="mark m-tbd">To be confirmed with product</span> <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-547" target="_blank">LABS-547</a></td><td><span class="mark m-open">known</span></td></tr>
+          <tr><td><b>Taking a case back from Jira is manual</b></td><td>Escalating to Jira leaves the case open and unowned. The system doesn't find out on its own that Jira resolved it (the webhook was removed, LABS-608): an operator takes it back by hand, enters a second time and closes it.</td><td><span class="mark m-imp">by design</span></td></tr>
+          <tr><td><b>The bot doesn't read images</b></td><td>Attachments are possible (with <code>+</code> or pasting, from the first message) and the operator sees them, but the bot doesn't interpret the content, not even screenshots of material that's in the KB. Attachments don't travel to Jira either. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-515" target="_blank">LABS-515</a></td><td><span class="mark m-open">Re-open</span></td></tr>
+          <tr><td><b>The operator can't attach anything</b></td><td>They see the user's attachments, but only "Return" opens a text box, and without attachments. No way to leave evidence. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-516" target="_blank">LABS-516</a></td><td><span class="mark m-open">Re-open</span></td></tr>
           <tr><td><b>No notifications</b></td><td>No status change notifies the user. The email preference existed, didn't work, and the panel was hidden. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-552" target="_blank">LABS-552</a> <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-511" target="_blank">LABS-511</a></td><td><span class="mark m-tbd">doesn't exist</span></td></tr>
           <tr><td><b>No SLA</b></td><td>No clocks, thresholds, or time-based alerts. Explicit decision.</td><td><span class="mark m-nogo">not planned</span></td></tr>
           <tr><td><b>Times entered manually</b></td><td>Every time-based KPI depends on the operator filling in the field correctly. There's no automatic measurement.</td><td><span class="mark m-imp">by design</span></td></tr>

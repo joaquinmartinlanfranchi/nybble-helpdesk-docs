@@ -56,13 +56,13 @@
 
 <div class="callout c-info">
   <b>Lo primero que hay que saber</b>
-  Sos el único rol que puede <b>dar de alta organizaciones</b>, <b>crear usuarios KB</b> y <b>configurar los parámetros del bot</b>. Tus métricas son siempre <b>de todo tu tenant</b> — a diferencia de un operador, que solo ve las suyas propias.
+  Sos el único rol del tenant que puede <b>crear usuarios KB</b>, <b>administrar analistas y compañías</b> y <b>configurar los parámetros del bot</b>. El alta de la organización y su configuración de Jira las hace el <b>Superadmin</b> de Nybble, no vos. Tus métricas son siempre <b>de todo tu tenant</b> — a diferencia de un operador, que solo ve las suyas propias.
 </div>
 
 <h3>Paso a paso</h3>
 <div class="steps" data-steps>
   <div class="steps-nav" role="tablist" aria-label="Pasos de configuración y administración">
-    <button class="steps-tab is-active" role="tab" aria-selected="true" data-step="1"><span class="steps-tab-n">1</span>Dar de alta la organización</button>
+    <button class="steps-tab is-active" role="tab" aria-selected="true" data-step="1"><span class="steps-tab-n">1</span>Alta de la organización</button>
     <button class="steps-tab" role="tab" aria-selected="false" data-step="2"><span class="steps-tab-n">2</span>Configurar el bot</button>
     <button class="steps-tab" role="tab" aria-selected="false" data-step="3"><span class="steps-tab-n">3</span>Crear usuarios y analistas</button>
     <button class="steps-tab" role="tab" aria-selected="false" data-step="4"><span class="steps-tab-n">4</span>Ver métricas globales</button>
@@ -71,13 +71,15 @@
 
   <div class="steps-body">
   <div class="steps-panel is-active" role="tabpanel" data-step-panel="1">
-    <h5>Paso 1 · Dar de alta la organización <span class="b b-admin">admin</span></h5>
+    <h5>Paso 1 · Alta de la organización <span class="b b-admin">superadmin</span></h5>
     <ol>
-      <li>Usá el formulario <b>"New Organization"</b>: nombre de la organización, mail del admin, y contraseña.</li>
+      <li>El Superadmin de Nybble usa el formulario <b>“Nueva organización”</b>: nombre, mail del admin y contraseña. Tu usuario Admin del tenant sale de ese alta.</li>
       <li>El formulario es válido si: el nombre del tenant no existe todavía, el mail del admin no está usado, y la contraseña tiene <b>al menos 8 caracteres</b>.</li>
-      <li>Después del alta se crea la <b>compañía</b> dentro del tenant, y se define el <b>mapeo de campos hacia Jira</b> como parte del onboarding.</li>
+      <li>Después del alta se crea la <b>compañía</b> dentro del tenant.</li>
+      <li><b>Jira por organización:</b> el Superadmin puede cargar (al crear o después, editando) la URL base, el project key, el email y el API token de Jira de la organización. Los cuatro son opcionales al crear, pero hacen falta para que los operadores puedan derivar casos a Jira; el tipo de issue es siempre <i>Story</i>. El token se guarda cifrado y nunca se vuelve a mostrar.</li>
+      <li>Si un operador intenta “Aprobar y crear en Jira” y la configuración está incompleta, ve un mensaje de error y no se crea ningún issue: pediles al Superadmin que la complete.</li>
     </ol>
-    <p class="mini" style="color:var(--ink3)">Bug conocido: si corregís el mail pero la contraseña sigue siendo inválida, el error del mail queda pegado en pantalla aunque ya esté bien. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-532" target="_blank">LABS-532</a></p>
+    <p class="mini" style="color:var(--ink3)">Bug reportado: si se corregía el mail pero la contraseña seguía siendo inválida, el error del mail quedaba pegado en pantalla. <span class="mark m-tbd">A confirmar si sigue vigente</span> <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-532" target="_blank">LABS-532</a></p>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="2">
     <h5>Paso 2 · Configurar el bot <span class="b b-admin">admin</span></h5>
@@ -91,9 +93,10 @@
   <div class="steps-panel" role="tabpanel" data-step-panel="3">
     <h5>Paso 3 · Crear usuarios y analistas <span class="b b-admin">admin</span></h5>
     <ol>
-      <li>Sos el único rol que puede crear usuarios con el rol <b>KB Manager</b>.</li>
+      <li>Sos el único rol que puede crear usuarios con el rol <b>KB Manager</b> (pantalla propia “KB Managers”: crear, editar, bloquear y reactivar).</li>
       <li>Si un KB Manager no ve la sección Base de Conocimiento en su menú, es porque no tiene el rol asignado — te lo van a pedir a vos.</li>
       <li>También creás y administrás a los <b>Analistas</b> (Agentes/Operadores) desde <b>Gestión de Analistas → + Nuevo analista</b>.</li>
+      <li>También administrás desde el menú las <b>compañías</b>, los <b>usuarios finales</b> y los demás admins del tenant, y conectás el canal <b>Slack</b> del tenant en <b>Canales → Slack</b> (las credenciales se validan contra Slack y se guardan cifradas).</li>
       <li>A cada analista le asignás <b>una o varias compañías</b> — de eso depende qué escalamientos va a ver en su Bandeja. Podés editar esa asignación en cualquier momento, o bloquear su acceso, desde la misma pantalla.</li>
     </ol>
   </div>
@@ -102,8 +105,9 @@
     <ul>
       <li><b>Tickets y tiempos por cliente</b> — qué compañía consume más soporte.</li>
       <li><b>Tickets y tiempos por agente humano</b> — la contracara agregada de "Mi Rendimiento" de cada operador.</li>
+      <li>Dashboard del tenant: <b>Resolución autónoma</b> (conversaciones resueltas por el bot sobre el total de conversaciones), total de conversaciones, escalamientos sin tomar, tickets generados y tiempo promedio de resolución.</li>
     </ul>
-    <p class="mini" style="color:var(--ink3)">Ninguna de las dos vistas tiene fórmula documentada — tomalas como orientación, no como número auditado.</p>
+    <p class="mini" style="color:var(--ink3)"><b>Cómo cuentan los casos derivados a Jira:</b> “Ticket creado en Jira” es un estado <b>abierto</b>, nunca suma como cerrado. “Cerrados” son Resuelto + Retornado (los Rechazados se muestran aparte), “escalados a Jira” es la cantidad de tickets que alguna vez se derivaron, y un caso derivado y luego resuelto cuenta por su estado final (en la distribución Bot / Agente / Jira cae en Agente). El tiempo de un caso retomado es la suma de ambos tramos. Las vistas por cliente y por agente siguen sin fórmula documentada: tomalas como orientación.</p>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="5">
     <h5>Paso 5 · Revisar Observabilidad IA <span class="b b-admin">admin</span></h5>
@@ -126,7 +130,7 @@
 <div class="callout c-warn">
   <b>Problemas conocidos durante el piloto</b>
   <ul style="margin:6px 0 0">
-    <li>Bug bloqueante en el alta de organización: el error del mail queda pegado en pantalla aunque ya lo hayas corregido, si la contraseña sigue siendo inválida. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-532" target="_blank">LABS-532</a></li>
+    <li>Alta de organización (Superadmin): el error del mail quedaba pegado en pantalla aunque ya estuviera corregido, si la contraseña seguía siendo inválida. <span class="mark m-tbd">A confirmar si sigue vigente</span> <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-532" target="_blank">LABS-532</a></li>
     <li>El score de calidad de Observabilidad IA <b>no cubre el chat principal</b> — la parte del producto que más se usa es la que menos se mide en calidad. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-529" target="_blank">LABS-529</a></li>
     <li><b>No hay framework de SLA</b> — es una decisión explícita, no algo pendiente de construir. No prometas SLAs a un cliente basándote en la mesa.</li>
     <li>Las métricas por cliente y por agente <b>no tienen fórmula documentada</b>.</li>
@@ -138,7 +142,7 @@
   <div class="card acc">
     <h5>Hacé esto</h5>
     <ul class="mini" style="margin-bottom:0">
-      <li>Verificá mail y contraseña (mín. 8 caracteres) antes de enviar un alta de organización</li>
+      <li>Pedirle al Superadmin la configuración de Jira de tu organización antes de que los operadores deriven casos</li>
       <li>Usá las métricas por cliente/agente como orientación, no como número auditado</li>
       <li>Aclará a los operadores el rango de <code>maxAttempts</code> que configuraste, así entienden cuándo escala el bot</li>
     </ul>
@@ -148,7 +152,7 @@
     <ul class="mini" style="margin-bottom:0">
       <li>Prometer SLAs a un cliente basándote en esta mesa — no existe ese framework</li>
       <li>Asumir que el score de calidad de Observabilidad IA refleja el chat principal</li>
-      <li>Reenviar el formulario de alta sin revisar mail y contraseña — el bug de UI puede confundirte</li>
+      <li>Asumir que un caso “Ticket creado en Jira” ya está resuelto: sigue abierto hasta que un operador lo retome y lo cierre</li>
     </ul>
   </div>
 </div>

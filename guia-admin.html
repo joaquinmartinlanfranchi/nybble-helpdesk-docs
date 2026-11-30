@@ -56,7 +56,7 @@
 
 <div class="callout c-info">
   <b>Lo primero que hay que saber</b>
-  Sos el único rol del tenant que puede <b>crear usuarios KB</b>, <b>administrar analistas y compañías</b> y <b>configurar los parámetros del bot</b>. El alta de la organización y su configuración de Jira las hace el <b>Superadmin</b> de Nybble, no vos. Tus métricas son siempre <b>de todo tu tenant</b> — a diferencia de un operador, que solo ve las suyas propias.
+  Sos el único rol del tenant que puede <b>crear usuarios KB</b>, <b>administrar analistas, compañías, usuarios finales y personas externas</b> y <b>configurar el bot</b> (incluido su nombre). Lo que <b>no</b> hacés es operar tickets: eso es del Support Agent. El alta de la organización y su configuración de Jira las hace el <b>Superadmin</b> de Nybble, no vos. Tus métricas son siempre <b>de todo tu tenant</b> — a diferencia de un operador, que solo ve las suyas propias.
 </div>
 
 <h3>Paso a paso</h3>
@@ -65,8 +65,10 @@
     <button class="steps-tab is-active" role="tab" aria-selected="true" data-step="1"><span class="steps-tab-n">1</span>Alta de la organización</button>
     <button class="steps-tab" role="tab" aria-selected="false" data-step="2"><span class="steps-tab-n">2</span>Configurar el bot</button>
     <button class="steps-tab" role="tab" aria-selected="false" data-step="3"><span class="steps-tab-n">3</span>Crear usuarios y analistas</button>
-    <button class="steps-tab" role="tab" aria-selected="false" data-step="4"><span class="steps-tab-n">4</span>Ver métricas globales</button>
-    <button class="steps-tab" role="tab" aria-selected="false" data-step="5"><span class="steps-tab-n">5</span>Revisar Observabilidad IA</button>
+    <button class="steps-tab" role="tab" aria-selected="false" data-step="4"><span class="steps-tab-n">4</span>Usuarios finales y externos</button>
+    <button class="steps-tab" role="tab" aria-selected="false" data-step="5"><span class="steps-tab-n">5</span>Ver métricas globales</button>
+    <button class="steps-tab" role="tab" aria-selected="false" data-step="6"><span class="steps-tab-n">6</span>Revisar Observabilidad IA</button>
+    <button class="steps-tab" role="tab" aria-selected="false" data-step="7"><span class="steps-tab-n">7</span>Seguridad de credenciales</button>
   </div>
 
   <div class="steps-body">
@@ -77,51 +79,76 @@
       <li>El formulario es válido si: el nombre del tenant no existe todavía, el mail del admin no está usado, y la contraseña tiene <b>al menos 8 caracteres</b>.</li>
       <li>Después del alta se crea la <b>compañía</b> dentro del tenant.</li>
       <li><b>Jira por organización:</b> el Superadmin puede cargar (al crear o después, editando) la URL base, el project key, el email y el API token de Jira de la organización. Los cuatro son opcionales al crear, pero hacen falta para que los operadores puedan derivar casos a Jira; el tipo de issue es siempre <i>Story</i>. El token se guarda cifrado y nunca se vuelve a mostrar.</li>
-      <li>Si un operador intenta “Aprobar y crear en Jira” y la configuración está incompleta, ve un mensaje de error y no se crea ningún issue: pediles al Superadmin que la complete.</li>
+      <li>Si un operador intenta “Revisar y crear en Jira →” y la configuración está incompleta, ve un mensaje de error y no se crea ningún issue: pediles al Superadmin que la complete.</li>
     </ol>
     <p class="mini" style="color:var(--ink3)">Bug reportado: si se corregía el mail pero la contraseña seguía siendo inválida, el error del mail quedaba pegado en pantalla. <span class="mark m-tbd">A confirmar si sigue vigente</span> <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-532" target="_blank">LABS-532</a></p>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="2">
     <h5>Paso 2 · Configurar el bot <span class="b b-admin">admin</span></h5>
+    <p class="mini" style="color:var(--ink3)">Menú <b>Configuración → Config. del bot</b>. Los cambios aplican a todo tu tenant.</p>
     <ul>
-      <li><code>maxAttempts</code> — cuántos intentos fallidos de búsqueda en KB fuerzan un escalamiento (2–5, default 3).</li>
-      <li><code>maxMessagesPerSession</code> — tope de mensajes por sesión de chat.</li>
-      <li>Umbral de confianza de la búsqueda en KB.</li>
-      <li>Nombre y tono del bot.</li>
+      <li><b>Nombre del bot</b> — el nombre visible para el usuario final (máx. 40 caracteres, una línea; por defecto <b>“Asistente”</b>). Al lado ves una <b>vista previa</b> de cómo queda; al guardar, los usuarios lo ven al recargar, y con <b>Restablecer nombre por defecto</b> volvés a “Asistente”. El nombre llega al saludo y la tarjeta del chat del portal, al widget embebible y a las instrucciones del bot.</li>
+      <li><b>Descripción del negocio</b> — el bot la usa para identificar consultas fuera de alcance. Junto a ella está el <b>Resumen de temas de la KB</b>, que se genera solo a partir de los documentos activos y se puede <b>Regenerar</b>.</li>
+      <li><b>Tono del bot</b> — Profesional, Amigable o Formal. <b>Idioma de respuesta</b> — el bot responde siempre en ese idioma, sin importar el del usuario.</li>
+      <li><b>Intentos antes de escalar</b> (2–5, default 3) — cuántos intentos fallidos de búsqueda en KB fuerzan un escalamiento.</li>
+      <li><b>Umbral de confianza</b> (0–100 %) — por debajo de ese valor el bot declara que no puede responder.</li>
+      <li><b>Horario de soporte</b> — franja horaria de atención.</li>
     </ul>
+    <p class="mini" style="color:var(--ink3)">Hacia el usuario final, el bot se muestra como “el asistente”: la plataforma evita la palabra “IA” en lo que ve el usuario, y si el usuario pregunta, el asistente aclara que es un asistente automatizado.</p>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="3">
     <h5>Paso 3 · Crear usuarios y analistas <span class="b b-admin">admin</span></h5>
     <ol>
-      <li>Sos el único rol que puede crear usuarios con el rol <b>KB Manager</b> (pantalla propia “KB Managers”: crear, editar, bloquear y reactivar).</li>
-      <li>Si un KB Manager no ve la sección Base de Conocimiento en su menú, es porque no tiene el rol asignado — te lo van a pedir a vos.</li>
-      <li>También creás y administrás a los <b>Analistas</b> (Agentes/Operadores) desde <b>Gestión de Analistas → + Nuevo analista</b>.</li>
-      <li>También administrás desde el menú las <b>compañías</b>, los <b>usuarios finales</b> y los demás admins del tenant, y conectás el canal <b>Slack</b> del tenant en <b>Canales → Slack</b> (las credenciales se validan contra Slack y se guardan cifradas).</li>
+      <li>En <b>Gestión de usuarios</b> del menú administrás: <b>Compañías</b>, <b>Admins</b>, <b>Analistas</b>, <b>Usuarios</b> (finales), <b>Gestores de KB</b> y <b>Personas externas</b>.</li>
+      <li>Sos el único rol que puede crear usuarios con el rol <b>KB Manager</b> (pantalla propia “Gestores de KB”: crear, editar, bloquear y reactivar). Si un KB Manager no ve la sección Base de Conocimiento en su menú, es porque no tiene el rol asignado — te lo van a pedir a vos.</li>
+      <li>También creás y administrás a los <b>Analistas</b> (Agentes/Operadores) desde <b>Gestión de Analistas → + Nuevo analista</b>, y a los demás <b>Admins</b> del tenant.</li>
       <li>A cada analista le asignás <b>una o varias compañías</b> — de eso depende qué escalamientos va a ver en su Bandeja. Podés editar esa asignación en cualquier momento, o bloquear su acceso, desde la misma pantalla.</li>
+      <li>Conectás el canal <b>Slack</b> del tenant en <b>Canales → Slack</b> (las credenciales se validan contra Slack y se guardan cifradas).</li>
+      <li><b>Primer ingreso:</b> todo usuario que creás (admin, analista, KB Manager o usuario final) tiene que <b>cambiar la contraseña inicial</b> la primera vez que entra, desde <b>Mi perfil</b>; hasta entonces el resto del menú queda bloqueado. Mi perfil existe para todos los roles, incluido el tuyo (menú <b>Cuenta</b>).</li>
     </ol>
+    <p class="mini" style="color:var(--ink3)"><b>Límites del rol:</b> tomar casos, resolver, rechazar, retornar, derivar a Jira y registrar tiempo en un ticket son acciones <b>exclusivas del Support Agent</b>: el Tenant Admin las ve rechazadas. Subir o borrar documentos de la KB y administrar conectores de Drive lo pueden hacer solo KB Manager y Tenant Admin.</p>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="4">
-    <h5>Paso 4 · Ver métricas globales del tenant <span class="b b-admin">admin</span></h5>
+    <h5>Paso 4 · Usuarios finales y personas externas <span class="b b-admin">admin</span></h5>
+    <ol>
+      <li><b>Usuarios (finales):</b> al crear o editar un usuario asignás <b>una, varias o todas</b> las compañías del tenant (chips, más la opción <b>“Todas las compañías”</b>) y marcás cuál es la <b>Principal</b> (la compañía por defecto de sus consultas). El usuario elige <b>una compañía por conversación</b> en el chat del portal, y la KB que usa el bot es la de esa compañía más los documentos de todo el tenant.</li>
+      <li><b>Gerente:</b> si marcás <b>“Puede ver las consultas de su compañía”</b>, ese usuario ve en Mis Consultas, en <b>solo lectura</b>, las consultas de todos los usuarios de su compañía (selector “Alcance” y etiqueta de autor); no puede comentar ni actuar sobre ellas. En la lista aparece como “Ve su compañía”.</li>
+      <li><b>Personas externas</b> (<b>Gestión de usuarios → Personas externas</b>): catálogo de personas y <b>agentes de IA sin login</b> cuyo tiempo se registra en los tickets. Cada una tiene nombre, tipo (Persona o Agente de IA), email opcional y un estado Activo. Los operadores las eligen con <b>“Registrar a nombre de”</b> en el cuadro <b>Tiempo registrado</b> de la Bandeja (la entrada queda con la etiqueta <b>Externo</b>). Desactivar una persona la oculta del selector pero <b>conserva el historial</b>; la columna “Horas registradas” suma su tiempo.</li>
+      <li>El tiempo de personas externas <b>no cuenta</b> en las métricas de los operadores.</li>
+    </ol>
+  </div>
+  <div class="steps-panel" role="tabpanel" data-step-panel="5">
+    <h5>Paso 5 · Ver métricas globales del tenant <span class="b b-admin">admin</span></h5>
     <ul>
       <li><b>Tickets y tiempos por cliente</b> — qué compañía consume más soporte.</li>
       <li><b>Tickets y tiempos por agente humano</b> — la contracara agregada de "Mi Rendimiento" de cada operador.</li>
       <li>Dashboard del tenant: <b>Resolución autónoma</b> (conversaciones resueltas por el bot sobre el total de conversaciones), total de conversaciones, escalamientos sin tomar, tickets generados y tiempo promedio de resolución.</li>
+      <li>Cada incidencia se identifica con su <b>número <code>#n</code></b>, único por tenant, igual en todas las pantallas.</li>
     </ul>
     <p class="mini" style="color:var(--ink3)"><b>Cómo cuentan los casos derivados a Jira:</b> “Ticket creado en Jira” es un estado <b>abierto</b>, nunca suma como cerrado. “Cerrados” son Resuelto + Retornado (los Rechazados se muestran aparte), “escalados a Jira” es la cantidad de tickets que alguna vez se derivaron, y un caso derivado y luego resuelto cuenta por su estado final (en la distribución Bot / Agente / Jira cae en Agente). El tiempo de un caso retomado es la suma de ambos tramos. Las vistas por cliente y por agente siguen sin fórmula documentada: tomalas como orientación.</p>
   </div>
-  <div class="steps-panel" role="tabpanel" data-step-panel="5">
-    <h5>Paso 5 · Revisar Observabilidad IA <span class="b b-admin">admin</span></h5>
+  <div class="steps-panel" role="tabpanel" data-step-panel="6">
+    <h5>Paso 6 · Revisar Observabilidad IA <span class="b b-admin">admin</span></h5>
     <ul>
       <li><b>Configuración → Observabilidad IA</b>: tokens, costo, score de calidad, eficiencia de matching de KB, filtros por fecha/modelo/feature.</li>
       <li>El <b>score de calidad</b> (LLM-as-a-judge) <b>excluye el chat principal</b> — ~85% del tráfico total no tiene medición de calidad.</li>
       <li>La <b>eficiencia de matching KB</b> sí cubre el chat principal, pero mide si el retrieval encontró algo relevante, no la calidad de la respuesta final.</li>
     </ul>
   </div>
+  <div class="steps-panel" role="tabpanel" data-step-panel="7">
+    <h5>Paso 7 · Seguridad de credenciales <span class="b b-admin">admin</span></h5>
+    <ul>
+      <li><b>Configuración → Seguridad de credenciales</b> muestra el estado del cifrado de los tokens de terceros de tu organización (Slack, Google Drive, Jira). Los secretos <b>nunca se muestran</b>: solo metadatos.</li>
+      <li>Se guardan cifrados con <b>AES-256-GCM</b>. Verás tarjetas con el total de credenciales, las cifradas con el formato actual, las del formato anterior y las con <b>rotación pendiente</b>, más una tabla por credencial con su estado.</li>
+      <li>Una credencial con <b>“Rotación pendiente”</b> estuvo protegida con el cifrado anterior: rotala en el proveedor y usá <b>Reconectar</b> para guardar un valor nuevo. En Jira, esa reconexión la gestiona Nybble (Superadmin).</li>
+      <li>Si falta la clave de cifrado, las integraciones quedan <b>pausadas</b> (no se usa ninguna clave por defecto) y la pantalla lo avisa: lo resuelve Nybble, no vos.</li>
+    </ul>
+  </div>
   </div>
 
   <div class="steps-footer">
     <button class="steps-prev" disabled>← Anterior</button>
-    <span class="steps-progress">Paso <b data-step-current>1</b> de 5</span>
+    <span class="steps-progress">Paso <b data-step-current>1</b> de 7</span>
     <button class="steps-next">Siguiente →</button>
   </div>
 </div>
@@ -143,6 +170,8 @@
     <h5>Hacé esto</h5>
     <ul class="mini" style="margin-bottom:0">
       <li>Pedirle al Superadmin la configuración de Jira de tu organización antes de que los operadores deriven casos</li>
+      <li>Avisar a cada usuario nuevo que cambie su contraseña en <b>Mi perfil</b> al primer ingreso</li>
+      <li>Dar de alta como <b>persona externa</b> a quien aporta tiempo sin tener login, en vez de cargárselo a otro operador</li>
       <li>Usá las métricas por cliente/agente como orientación, no como número auditado</li>
       <li>Aclará a los operadores el rango de <code>maxAttempts</code> que configuraste, así entienden cuándo escala el bot</li>
     </ul>
@@ -152,6 +181,7 @@
     <ul class="mini" style="margin-bottom:0">
       <li>Prometer SLAs a un cliente basándote en esta mesa — no existe ese framework</li>
       <li>Asumir que el score de calidad de Observabilidad IA refleja el chat principal</li>
+      <li>Esperar que el Tenant Admin pueda tomar o cerrar tickets: no puede</li>
       <li>Asumir que un caso “Ticket creado en Jira” ya está resuelto: sigue abierto hasta que un operador lo retome y lo cierre</li>
     </ul>
   </div>

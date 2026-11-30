@@ -74,8 +74,9 @@
     <h5>Step 1 · Enter the Knowledge Base <span class="b b-kb">kb</span></h5>
     <ol>
       <li>Log in with your <b>KB Manager</b> user.</li>
-      <li>From the menu, go to the <b>Knowledge Base</b> section.</li>
-      <li>There you'll see the list of everything already loaded, with its <b>indexing status</b> per document.</li>
+      <li>The first time, the platform asks you to <b>change the initial password</b> (in <b>My Profile</b>, at least 8 characters and different from the current one): until you do, the rest of the menu stays locked.</li>
+      <li>The menu has <b>Knowledge Base</b>, <b>Upload Document</b> and <b>My Profile</b> (use it to change your password whenever you want).</li>
+      <li>In Knowledge Base you see cards with the total documents, the active ones and the <b>indexing errors</b>, and below them the list of everything already loaded, with its <b>indexing status</b> per document. You can filter by status, by indexing and by company.</li>
     </ol>
     <p class="mini" style="color:var(--ink3)">If this section doesn't show up in your menu, your user doesn't have the KB Manager role assigned — ask the Tenant Admin to enable it for you.</p>
   </div>
@@ -83,8 +84,8 @@
   <div class="steps-panel" role="tabpanel" data-step-panel="2">
     <h5>Step 2 · Upload a document <span class="b b-kb">kb</span></h5>
     <ol>
-      <li>From the Knowledge Base, find the option to <b>upload a new document</b> and select the file.</li>
-      <li>Recommended format: <code>.doc</code> / <code>.docx</code> / <code>PDF</code> for now.</li>
+      <li>From the Knowledge Base click <b>Upload Document</b> (or use <b>Upload Document</b> in the menu) and select the file.</li>
+      <li>Accepted formats: <code>PDF</code>, <code>DOCX</code> and <code>Markdown (.md)</code>, up to <b>10 MB</b>. Old <code>.doc</code> files aren't accepted: save them as <code>.docx</code>.</li>
       <li>Upload happens <b>one document at a time</b>. Repeat the step for each file.</li>
       <li>After uploading, the desk triggers indexing on its own — no additional action needed on your part.</li>
     </ol>
@@ -95,7 +96,8 @@
     <ol>
       <li>When uploading, you can <b>assign the document to one or more Companies</b> in the tenant.</li>
       <li>If you <b>don't assign any</b>, the document stays <b>tenant-wide</b>: available to all Companies in the tenant.</li>
-      <li>If you assign it to one or more Companies, the bot will <b>only</b> use it to answer queries from those specific Companies. You can edit the assignment later from the list.</li>
+      <li>If you assign it to one or more Companies, the bot will <b>only</b> use it to answer queries from those specific Companies. You can edit the assignment later with the <b>Edit</b> button in the list (with no selection it becomes visible to the whole tenant again).</li>
+      <li>An end user can be assigned <b>one, several or all</b> Companies, and picks one in each conversation: the bot searches that Company's documents <b>plus</b> the tenant-wide ones.</li>
     </ol>
     <p class="mini" style="color:var(--ink3)">Use this to separate content that shouldn't cross between clients or areas — for example, internal policies specific to one Company.</p>
   </div>
@@ -106,7 +108,7 @@
       <li>Every document goes through: <b>Pending → Indexing → Ready</b> (or <b>Error</b>).</li>
       <li>A newly uploaded document <b>isn't available to the bot until it reaches "Ready"</b>. The list refreshes on its own while it indexes, with no page reload.</li>
       <li>Click the <b>document name</b> to see its indexed content in place (it expands and collapses); it helps you check that the text was read correctly.</li>
-      <li>If it ends up in <b>Error</b>: it won't be used to answer. Check the file format and try the upload again.</li>
+      <li>If it ends up in <b>Error</b>: it won't be used to answer. Check the file format and try the upload again, or try <b>Reindex</b> from the document's row.</li>
     </ol>
     <p class="mini" style="color:var(--ink3)">The bot's search is semantic: it finds a document even if the question uses different words ("days off" instead of "vacation"). The KB topic summary (what the bot sees to know what's out of scope) regenerates on its own every time you upload, sync, or a document's status changes — you don't need to do anything manually for that.</p>
   </div>
@@ -117,7 +119,10 @@
       <li><b>Clear, current content:</b> the bot answers literally with what's in there, so an ambiguous document produces an ambiguous answer.</li>
       <li><b>Avoid contradictory content</b> between two documents on the same topic — the bot has no way to choose which one is correct.</li>
       <li><b>Did a policy or process change?</b> Re-upload the updated version; there's no inline editing of content already loaded.</li>
-      <li>Check every so often that no documents are left unresolved in <b>Error</b> status.</li>
+      <li>Check every so often that no documents are left unresolved in <b>Error</b> status. <b>Reindex all</b> reprocesses every active document.</li>
+      <li><b>Delete</b> marks the document as <b>Obsolete</b> and the bot stops using it.</li>
+      <li>The <b>Queries</b> column shows the number of queries associated with each document: useful to decide what to keep current first.</li>
+      <li>Further down, <b>Knowledge Gaps</b> lists the topics users asked about that the KB doesn't cover (red: over 14 days undocumented; yellow: recent) and can be exported to CSV, and <b>Topic summary by company</b> shows what the bot knows about each one. Use them to decide which document is missing.</li>
     </ul>
   </div>
   </div>
@@ -133,8 +138,14 @@
 <div class="callout c-warn">
   <b>Known issues during the pilot</b>
   <ul style="margin:6px 0 0">
-    <li>Loading the KB from external sources (Google Drive) is not yet defined for the pilot. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-576" target="_blank">LABS-576</a></li>
+    <li>Loading the KB from external sources (Google Drive) is not yet defined for the pilot: from this screen you can only upload one file at a time, and the periodic folder sync (every 6 h) is managed by the Admin under Connectors. <span class="mark m-tbd">To be confirmed with product</span> <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-576" target="_blank">LABS-576</a></li>
+    <li>The bot <b>doesn't read the contents</b> of attachments an end user uploads; those files are not part of the KB.</li>
   </ul>
+</div>
+
+<div class="callout c-info">
+  <b>Who can change the KB, and who sees it</b>
+  Uploading, editing, reindexing, deleting documents and managing Drive connectors is exclusive to the <b>KB Manager</b> and the <b>Tenant Admin</b>: other roles get rejected. End users <b>no longer see the FAQ section</b> or the document list in the portal; they only learn about your content through the assistant's answers. The FAQ remains available to the internal roles (operators, KB Manager and admins).
 </div>
 
 <h3>Quick Checklist</h3>
@@ -142,9 +153,10 @@
   <div class="card acc">
     <h5>Do This</h5>
     <ul class="mini" style="margin-bottom:0">
-      <li>Upload as <code>.doc</code> / <code>.docx</code> / <code>PDF</code></li>
+      <li>Upload as <code>PDF</code>, <code>DOCX</code> or <code>Markdown</code> (up to 10 MB)</li>
       <li>One document per topic, no contradictions between files</li>
-      <li>Verify that the document reached <b>Ready</b> status</li>
+      <li>Verify that the document reached <b>Ready</b> status and assign the right companies</li>
+      <li>Check the <b>Knowledge Gaps</b> now and then to see what's left to document</li>
       <li>Keep your own copy of every file you upload</li>
     </ul>
   </div>
@@ -152,6 +164,7 @@
     <h5>Avoid This</h5>
     <ul class="mini" style="margin-bottom:0">
       <li>Assuming a document is loaded when it's stuck in <b>Error</b></li>
+      <li>Keeping the initial password: change it in <b>My Profile</b> on your first login</li>
     </ul>
   </div>
 </div>

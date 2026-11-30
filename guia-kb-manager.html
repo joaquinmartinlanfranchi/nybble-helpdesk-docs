@@ -74,8 +74,9 @@
     <h5>Paso 1 · Entrar a la Base de Conocimiento <span class="b b-kb">kb</span></h5>
     <ol>
       <li>Iniciá sesión con tu usuario de <b>KB Manager</b>.</li>
-      <li>En el menú, entrá a la sección <b>Base de conocimiento</b>.</li>
-      <li>Ahí vas a ver la lista de todo lo ya cargado, con su <b>estado de indexación</b> por documento.</li>
+      <li>La primera vez, la plataforma te pide <b>cambiar la contraseña</b> inicial (en <b>Mi perfil</b>, mínimo 8 caracteres y distinta de la actual): hasta que lo hagas, el resto del menú queda bloqueado.</li>
+      <li>En el menú tenés <b>Base de Conocimiento</b>, <b>Subir Documento</b> y <b>Mi perfil</b> (desde ahí cambiás tu contraseña cuando quieras).</li>
+      <li>En Base de Conocimiento ves tarjetas con el total de documentos, los activos y los <b>errores de indexado</b>, y debajo la lista de todo lo ya cargado, con su <b>estado de indexación</b> por documento. Podés filtrar por estado, por indexado y por compañía.</li>
     </ol>
     <p class="mini" style="color:var(--ink3)">Si no te aparece esta sección en el menú, tu usuario no tiene el rol de KB Manager asignado — pedile al Admin del tenant que te lo habilite.</p>
   </div>
@@ -83,8 +84,8 @@
   <div class="steps-panel" role="tabpanel" data-step-panel="2">
     <h5>Paso 2 · Subir un documento <span class="b b-kb">kb</span></h5>
     <ol>
-      <li>Desde la Base de conocimiento, buscá la opción para <b>subir un documento nuevo</b> y seleccioná el archivo.</li>
-      <li>Formato recomendado: <code>.doc</code> / <code>.docx</code> / <code>PDF</code> por ahora.</li>
+      <li>Desde la Base de Conocimiento tocá <b>Subir Documento</b> (o entrá por <b>Subir Documento</b> en el menú) y seleccioná el archivo.</li>
+      <li>Formatos aceptados: <code>PDF</code>, <code>DOCX</code> y <code>Markdown (.md)</code>, de hasta <b>10 MB</b>. Los <code>.doc</code> viejos no se aceptan: guardalos como <code>.docx</code>.</li>
       <li>La carga es de <b>un documento a la vez</b>. Repetí el paso para cada archivo.</li>
       <li>Después de subir, la mesa dispara sola la indexación — no hace falta ninguna acción adicional de tu parte.</li>
     </ol>
@@ -95,7 +96,8 @@
     <ol>
       <li>Al subir, podés <b>asignar el documento a una o varias compañías</b> del tenant.</li>
       <li>Si <b>no asignás ninguna</b>, el documento queda <b>tenant-wide</b>: disponible para todas las compañías del tenant.</li>
-      <li>Si le asignás una o más compañías, el bot <b>solo</b> lo va a usar para responder consultas de esas compañías puntuales. Podés editar la asignación más tarde desde la lista.</li>
+      <li>Si le asignás una o más compañías, el bot <b>solo</b> lo va a usar para responder consultas de esas compañías puntuales. Podés editar la asignación más tarde con el botón <b>Editar</b> de la lista (sin selección vuelve a ser visible para todo el tenant).</li>
+      <li>Un usuario final puede tener asignadas <b>una, varias o todas</b> las compañías, y en cada conversación elige una: el bot busca en los documentos de esa compañía <b>más</b> los de todo el tenant.</li>
     </ol>
     <p class="mini" style="color:var(--ink3)">Usalo para separar contenido que no debería cruzarse entre clientes o áreas — por ejemplo, políticas internas de una compañía específica.</p>
   </div>
@@ -106,7 +108,7 @@
       <li>Cada documento pasa por: <b>Pendiente → Indexando → Listo</b> (o <b>Error</b>).</li>
       <li>Un documento recién subido <b>no está disponible para el bot hasta que llega a "Listo"</b>. La lista se actualiza sola mientras indexa, sin recargar la página.</li>
       <li>Hacé clic en el <b>nombre del documento</b> para ver su contenido indexado en el lugar (se expande y se contrae); sirve para comprobar que el texto se leyó bien.</li>
-      <li>Si queda en <b>Error</b>: no se va a usar para responder. Revisá el formato del archivo y volvé a intentar la carga.</li>
+      <li>Si queda en <b>Error</b>: no se va a usar para responder. Revisá el formato del archivo y volvé a intentar la carga, o probá <b>Reindexar</b> desde la fila del documento.</li>
     </ol>
     <p class="mini" style="color:var(--ink3)">La búsqueda del bot es semántica: encuentra un documento aunque la pregunta use otras palabras (“días libres” por “vacaciones”). El resumen de temas de la KB (lo que ve el bot para saber qué está fuera de alcance) se regenera solo cada vez que subís, sincronizás o cambia el estado de un documento — no tenés que hacer nada manual para eso.</p>
   </div>
@@ -117,7 +119,10 @@
       <li><b>Contenido claro y vigente:</b> el bot responde literalmente con lo que hay ahí adentro, así que un documento ambiguo produce una respuesta ambigua.</li>
       <li><b>Evitá contenido contradictorio</b> entre dos documentos sobre el mismo tema — el bot no tiene forma de elegir cuál es el correcto.</li>
       <li><b>¿Cambió una política o un proceso?</b> Volvé a subir la versión actualizada; no hay edición inline del contenido ya cargado.</li>
-      <li>Revisá de tanto en tanto que no queden documentos en estado <b>Error</b> sin resolver.</li>
+      <li>Revisá de tanto en tanto que no queden documentos en estado <b>Error</b> sin resolver. <b>Reindexar todo</b> vuelve a procesar todos los documentos activos.</li>
+      <li><b>Eliminar</b> marca el documento como <b>Obsoleto</b> y el bot deja de usarlo.</li>
+      <li>La columna <b>Consultas</b> muestra la cantidad de consultas asociadas a cada documento: útil para decidir qué mantener al día primero.</li>
+      <li>Más abajo, <b>Gaps de Conocimiento</b> lista los temas que los usuarios consultaron y la KB no cubre (rojo: más de 14 días sin documentar; amarillo: recientes) y se pueden exportar a CSV, y <b>Resumen de temas por compañía</b> muestra lo que el bot sabe de cada una. Usalos para decidir qué documento falta.</li>
     </ul>
   </div>
   </div>
@@ -133,8 +138,14 @@
 <div class="callout c-warn">
   <b>Problemas conocidos durante el piloto</b>
   <ul style="margin:6px 0 0">
-    <li>Cargar la KB desde fuentes externas (Google Drive) todavía no está definido para el piloto. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-576" target="_blank">LABS-576</a></li>
+    <li>Cargar la KB desde fuentes externas (Google Drive) todavía no está definido para el piloto: desde esta pantalla solo se sube de a un archivo, y la sincronización periódica de carpetas (cada 6 h) la administra el Admin en Conectores. <span class="mark m-tbd">A confirmar con producto</span> <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-576" target="_blank">LABS-576</a></li>
+    <li>El bot <b>no lee el contenido</b> de los adjuntos que sube un usuario final; esos archivos no forman parte de la KB.</li>
   </ul>
+</div>
+
+<div class="callout c-info">
+  <b>Quién puede tocar la KB, y quién la ve</b>
+  Subir, editar, reindexar, eliminar documentos y administrar conectores de Drive es exclusivo de <b>KB Manager</b> y <b>Tenant Admin</b>: otros roles reciben un rechazo. Los usuarios finales <b>ya no ven la sección FAQ</b> ni el listado de documentos en el portal; solo se enteran de tu contenido a través de las respuestas del asistente. El FAQ sigue disponible para los roles internos (operadores, KB Manager y admins).
 </div>
 
 <h3>Chequeo rápido</h3>
@@ -142,9 +153,10 @@
   <div class="card acc">
     <h5>Hacé esto</h5>
     <ul class="mini" style="margin-bottom:0">
-      <li>Subí en <code>.doc</code> / <code>.docx</code> / <code>PDF</code></li>
+      <li>Subí en <code>PDF</code>, <code>DOCX</code> o <code>Markdown</code> (hasta 10 MB)</li>
       <li>Un documento por tema, sin contradicciones entre archivos</li>
-      <li>Verificá que el documento llegó a estado <b>Listo</b></li>
+      <li>Verificá que el documento llegó a estado <b>Listo</b> y asignale las compañías correctas</li>
+      <li>Mirá de vez en cuando los <b>Gaps de Conocimiento</b> para saber qué falta documentar</li>
       <li>Guardá una copia propia de cada archivo que subís</li>
     </ul>
   </div>
@@ -152,6 +164,7 @@
     <h5>Evitá esto</h5>
     <ul class="mini" style="margin-bottom:0">
       <li>Dar por cargado un documento que quedó en <b>Error</b></li>
+      <li>Dejar la contraseña inicial: cambiala en <b>Mi perfil</b> en tu primer ingreso</li>
     </ul>
   </div>
 </div>

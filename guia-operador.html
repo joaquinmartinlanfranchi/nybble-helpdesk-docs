@@ -56,7 +56,7 @@
 
 <div class="callout c-info">
   <b>Lo primero que hay que saber</b>
-  Todos los operadores habilitados comparten <b>una única bolsa de tickets</b> — no hay asignación automática ni ruteo por especialidad. Vos solo ves los escalamientos de <b>los clientes que tenés asignados</b>, ordenados por prioridad <code>CRITICAL &gt; HIGH &gt; MEDIUM &gt; LOW</code>, y gana el primer clic al tomar un caso. También ves, y podés <b>retomar</b>, los casos que otro operador (o vos) derivó a Jira y siguen abiertos.
+  Todos los operadores habilitados comparten <b>una única bolsa de tickets</b> — no hay asignación automática ni ruteo por especialidad. Vos solo ves los escalamientos de <b>los clientes que tenés asignados</b>, ordenados por prioridad <code>CRITICAL &gt; HIGH &gt; MEDIUM &gt; LOW</code>, y gana el primer clic al tomar un caso. También ves, y podés <b>retomar</b>, los casos que otro operador (o vos) derivó a Jira y siguen abiertos. Tomar casos, cargar tiempo y cerrarlos es exclusivo del rol <b>Support Agent</b> (un Tenant Admin no puede ejecutar esas acciones).
 </div>
 
 <h3>Paso a paso</h3>
@@ -64,19 +64,20 @@
   <div class="steps-nav" role="tablist" aria-label="Pasos para resolver un caso">
     <button class="steps-tab is-active" role="tab" aria-selected="true" data-step="1"><span class="steps-tab-n">1</span>Tomar un caso</button>
     <button class="steps-tab" role="tab" aria-selected="false" data-step="2"><span class="steps-tab-n">2</span>Leer el contexto</button>
-    <button class="steps-tab" role="tab" aria-selected="false" data-step="3"><span class="steps-tab-n">3</span>Elegir la acción</button>
-    <button class="steps-tab" role="tab" aria-selected="false" data-step="4"><span class="steps-tab-n">4</span>Hablar con el usuario</button>
-    <button class="steps-tab" role="tab" aria-selected="false" data-step="5"><span class="steps-tab-n">5</span>Cerrar el caso</button>
-    <button class="steps-tab" role="tab" aria-selected="false" data-step="6"><span class="steps-tab-n">6</span>Retomar un caso en Jira</button>
+    <button class="steps-tab" role="tab" aria-selected="false" data-step="3"><span class="steps-tab-n">3</span>Hablar con el usuario</button>
+    <button class="steps-tab" role="tab" aria-selected="false" data-step="4"><span class="steps-tab-n">4</span>Registrar tiempo</button>
+    <button class="steps-tab" role="tab" aria-selected="false" data-step="5"><span class="steps-tab-n">5</span>Elegir la acción</button>
+    <button class="steps-tab" role="tab" aria-selected="false" data-step="6"><span class="steps-tab-n">6</span>Cerrar el caso</button>
+    <button class="steps-tab" role="tab" aria-selected="false" data-step="7"><span class="steps-tab-n">7</span>Retomar un caso en Jira</button>
   </div>
 
   <div class="steps-body">
   <div class="steps-panel is-active" role="tabpanel" data-step-panel="1">
     <h5>Paso 1 · Tomar un caso <span class="b b-agente">agente</span></h5>
     <ol>
-      <li>Abrí la <b>Bandeja de escalamientos</b> — vas a ver solo los clientes que tenés asignados.</li>
-      <li>Elegí un caso y hacé clic en <b>Tomar caso</b>.</li>
-      <li>Gana el <b>primer clic</b>: si otro operador lo tomó antes, vas a ver "Tomado por &lt;nombre&gt;" y el botón se actualiza solo.</li>
+      <li>Abrí la <b>Bandeja de escalamientos</b>: arriba tenés los <b>chips de contadores</b> (<b>En revisión</b>, <b>Pendientes</b> con cuántos son críticos, y <b>En Jira</b>), a la izquierda la cola y a la derecha el detalle del caso. Solo ves los clientes que tenés asignados.</li>
+      <li><b>Novedades:</b> un <b>punto rojo</b> en la cola marca lo que no viste: escalamientos nuevos y tickets tuyos donde el usuario comentó. Una franja de novedades resume “Escalaciones nuevas”, “Tickets con novedad” y el contador del menú. El punto se apaga al abrir el caso (o al tomarlo); tus propias acciones no te marcan nada. Se actualiza solo cada 60 segundos mientras la pestaña esté visible.</li>
+      <li>Elegí un caso y hacé clic en <b>Tomar caso</b>. Gana el <b>primer clic</b>: si otro operador lo tomó antes, ves “Tomado por &lt;nombre&gt;” y el botón se actualiza solo.</li>
       <li>El caso pasa a <b>En Revisión</b>.</li>
       <li>Solo podés tomar casos de clientes que tenés asignados; si no, el sistema te lo rechaza (403) sin decirte quién lo tiene.</li>
     </ol>
@@ -84,45 +85,60 @@
   <div class="steps-panel" role="tabpanel" data-step-panel="2">
     <h5>Paso 2 · Leer el contexto <span class="b b-agente">agente</span></h5>
     <ol>
-      <li>Abrí el detalle — en la Bandeja se muestra al lado de la lista; en <b>Todos los tickets</b> se abre como panel lateral sobre el listado (cerralo con ✕, clic afuera o Esc).</li>
-      <li>Leé la <b>consulta literal del usuario</b> y el <b>resumen generado por la IA</b>.</li>
-      <li>Revisá prioridad, categoría, módulo, cliente y contacto.</li>
-      <li>Si el usuario adjuntó imágenes o videos, los ves <b>debajo del mensaje que los envió</b> (en el detalle del ticket, como lista). Vos no podés adjuntar.</li>
+      <li>El detalle de la Bandeja es un <b>tablero de dos columnas</b>. A la izquierda: encabezado (usuario, compañía, número de incidencia <code>#n</code>), la <b>conversación del usuario con el asistente</b> con su resumen, la tarjeta de <b>Comentarios</b> y, abajo, el cuadro para escribir. A la derecha: <b>Tiempo registrado</b> y las acciones. En pantallas angostas todo se apila en una columna.</li>
+      <li>El <b>historial de la conversación</b> se pliega y despliega con la flecha de su encabezado: viene plegado cuando el caso ya tiene comentarios y desplegado si no.</li>
+      <li>Revisá la <b>consulta literal</b>, el <b>resumen</b>, la prioridad, categoría, módulo, cliente y contacto.</li>
+      <li>Los <b>adjuntos del usuario</b> (imágenes, videos, documentos) los ves <b>debajo del mensaje que los envió</b>. Recordá que el asistente no los leyó.</li>
+      <li>En <b>Todos los tickets</b> el detalle se abre como panel lateral (cerralo con ✕, clic afuera o Esc). Podés buscar por número de incidencia (<code>#57</code>, <code>57</code>), por id o por texto; ahí también ves los puntos rojos y el desglose de <b>Tiempo registrado</b> en solo lectura.</li>
     </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="3">
-    <h5>Paso 3 · Elegir la acción <span class="b b-agente">agente</span></h5>
-    <ul>
-      <li><b>Resuelto</b> — lo resolviste vos directamente. Cierra el caso.</li>
-      <li><b>Rechazar</b> — no aplica ninguna acción (alucinación del bot, o el tema no corresponde).</li>
-      <li><b>Retornar</b> — necesitás algo del usuario para seguir. Es el <b>único</b> CTA con cuadro de texto (obligatorio, sin adjuntos). El caso queda <b>Retornado</b> (cerrado) y el usuario ve tu motivo en Mis Consultas.</li>
-      <li><b>Aprobar y crear en Jira</b> — no lo podés resolver vos, se deriva a Jira. <b>No cierra el caso</b>: queda en la Bandeja sin dueño, con el badge “Ticket creado en Jira”, esperando que alguien lo retome (paso 6). Si la organización no tiene Jira configurado, o Jira rechaza el pedido, ves un mensaje de error y no se crea nada.</li>
-    </ul>
-    <p class="mini" style="color:var(--ink3)">Las cuatro acciones te van a pedir el <b>tiempo de resolución</b> (horas y minutos, con un selector tipo reloj) — es obligatorio siempre, y los botones quedan deshabilitados en 0 h 00 min.</p>
+    <h5>Paso 3 · Hablar con el usuario <span class="b b-agente">agente</span></h5>
+    <ol>
+      <li>Con el caso tomado y En Revisión, usá el cuadro de abajo (<b>“Agregar un comentario para &lt;nombre&gt;…”</b>). Enter envía; Shift+Enter hace un salto de línea; hasta 2000 caracteres.</li>
+      <li>Podés <b>adjuntar</b> hasta <b>5 archivos</b> por comentario con el clip 📎 o arrastrándolos al cuadro: imágenes, videos y documentos (PDF, TXT, CSV, DOCX, XLSX). Cada archivo se sube antes de enviar y podés quitarlo.</li>
+      <li>El usuario <b>ve tu comentario en el panel de Mis Consultas</b>, con tu nombre completo y la etiqueta “Operador”, más un punto rojo. Sus respuestas aparecen en la tarjeta <b>Comentarios</b> como burbujas y te marcan una novedad.</li>
+      <li>No es un chat en tiempo real: el usuario lo ve cuando entra al portal (o cuando se actualiza el aviso) y <b>no se manda mail</b>. Si es urgente, avisale por Slack o mail fuera de la mesa.</li>
+      <li>Los comentarios se pueden hacer mientras el caso siga En Revisión: una vez cerrado o derivado a Jira, el cuadro desaparece.</li>
+    </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="4">
-    <h5>Paso 4 · Si necesitás hablar con el usuario <span class="b b-agente">agente</span></h5>
+    <h5>Paso 4 · Registrar tiempo <span class="b b-agente">agente</span></h5>
     <ol>
-      <li><b>No existe chat operador ↔ usuario dentro de la plataforma.</b> Es una decisión explícita, fuera de alcance de V1.</li>
-      <li>Contactalo por <b>Slack o mail</b>, fuera de la mesa.</li>
-      <li>Si lo que necesitás es que te conteste algo puntual, usá <b>Retornar</b> para dejar registrado el motivo (tené en cuenta que Retornar cierra el caso).</li>
+      <li>El tiempo ya no es un único número por ticket: la tarjeta <b>Tiempo registrado</b> lista cada registro (quién trabajó, fecha trabajada, quién lo cargó y duración) y suma el total.</li>
+      <li>Para cargar: elegí con el reloj las <b>horas y minutos</b>, la <b>fecha trabajada</b> (hoy por defecto) y apretá <b>Guardar tiempo</b>. Solo se puede <b>cargar tiempo nuevo con el caso En Revisión</b>.</li>
+      <li><b>Registrar a nombre de:</b> por defecto es “Yo”. Si trabajó una persona o un agente de IA sin usuario en la plataforma, elegila en ese selector (el catálogo de <b>Personas externas</b> lo mantiene el Tenant Admin). Esos registros llevan la marca <b>Externo</b>.</li>
+      <li><b>Editar o borrar:</b> con el lápiz y la papelera de cada fila. Podés tocar <b>tus propios registros</b>; los registros de personas externas los puede corregir cualquier operador con acceso a la compañía del ticket. No podés modificar el tiempo de otro operador.</li>
+      <li><b>Candado de acciones:</b> mientras no haya tiempo cargado, los botones de acción están deshabilitados y ves “Cargá tiempo arriba para habilitar estas acciones”. Para cerrar (Resuelto, Rechazar, Retornar) hace falta tiempo de la etapa de cierre; para derivar a Jira, tiempo de la etapa previa. En un caso que nunca se derivó, un solo registro habilita todo. Para este candado cuenta el tiempo de cualquier colega, no solo el tuyo.</li>
     </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="5">
-    <h5>Paso 5 · Cerrar el caso <span class="b b-agente">agente</span></h5>
+    <h5>Paso 5 · Elegir la acción <span class="b b-agente">agente</span></h5>
     <ul>
-      <li>Cargá el <b>tiempo de resolución</b> — es el único insumo de todos los KPIs de tiempo, no hay medición automática.</li>
-      <li><b>Resuelto</b> suma a tus “Resueltos este mes” y “Resueltos hoy” en Mi Rendimiento.</li>
-      <li><span class="mark m-tbd">A confirmar con producto</span> Un caso <b>Retornado</b> queda cerrado: la guía anterior indicaba volver a pasarlo a mano a En Revisión, pero esa transición no existe hoy en la plataforma.</li>
+      <li><b>Resuelto</b> — lo resolviste vos directamente. Cierra el caso.</li>
+      <li><b>Rechazar</b> — no aplica ninguna acción (alucinación del asistente, o el tema no corresponde).</li>
+      <li><b>Retornar</b> — necesitás algo del usuario para seguir. El caso queda <b>Retornado</b> (cerrado) y el usuario ve tu motivo en Mis Consultas.</li>
+      <li><b>Revisar y crear en Jira</b> — no lo podés resolver vos. Se abre una <b>vista previa</b> (“Nada se envía a Jira hasta que confirmes”) con el título editable, las etiquetas de solo lectura (tenant y compañía), el bloque de metadatos (tenant, compañía, usuario y causa raíz) y el resumen del chat. Si algún dato no se pudo determinar, avisa y usa un valor de respaldo sin bloquear. Al confirmar con <b>Aprobar y crear en Jira</b>, el caso <b>no se cierra</b>: queda en la Bandeja sin dueño, con el badge “Ticket creado en Jira”, esperando que alguien lo retome (paso 7). Si la organización no tiene Jira configurado, o Jira rechaza el pedido, ves un mensaje de error y no se crea nada.</li>
     </ul>
+    <p class="mini" style="color:var(--ink3)">Todas las acciones de cierre dependen del tiempo cargado en el paso 4.</p>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="6">
-    <h5>Paso 6 · Retomar un caso derivado a Jira <span class="b b-agente">agente</span></h5>
+    <h5>Paso 6 · Cerrar el caso <span class="b b-agente">agente</span></h5>
+    <ol>
+      <li>Al elegir <b>Resuelto</b>, <b>Rechazar</b> o <b>Retornar</b> se abre un formulario con el comentario de cierre: en <b>Resuelto</b> es opcional; en <b>Rechazar</b> y <b>Retornar</b> es <b>obligatorio</b> (el motivo, y qué tiene que hacer el usuario).</li>
+      <li>Los archivos que ya subiste en el cuadro de comentarios viajan con el cierre (“Se adjuntarán N archivo(s)”). <b>Confirmar</b> queda deshabilitado mientras algún archivo se está subiendo.</li>
+      <li>El texto queda registrado como <b>comentario del caso</b> y el usuario lo ve en su panel de Mis Consultas, con su punto rojo: <b>comunicar el motivo del rechazo o retorno ya no depende de otro canal</b>. El cambio de estado y el comentario se guardan juntos.</li>
+      <li><b>Resuelto</b> suma a tus “Resueltos este mes” y “Resueltos hoy” en Mi rendimiento.</li>
+      <li><span class="mark m-tbd">A confirmar con producto</span> Un caso <b>Retornado</b> queda cerrado y el usuario ya no puede responder en la plataforma; esa transición de vuelta a En Revisión no existe hoy.</li>
+    </ol>
+  </div>
+  <div class="steps-panel" role="tabpanel" data-step-panel="7">
+    <h5>Paso 7 · Retomar un caso derivado a Jira <span class="b b-agente">agente</span></h5>
     <ol>
       <li>Te enterás <b>por fuera de la plataforma</b> (Jira, Slack, mail) de que el caso avanzó o se resolvió: el sistema no te avisa solo.</li>
       <li>En la Bandeja buscá el caso con el badge <b>Ticket creado en Jira</b>. Puede retomarlo cualquier operador con acceso al cliente, incluido quien lo derivó. Gana el primer clic.</li>
       <li>Al hacer <b>Tomar caso</b> pasa a <b>En Revisión</b> y ves “Ticket derivado a Jira — pendiente de cierre”: datos en solo lectura, el link al issue de Jira, y solo <b>Resuelto / Rechazar / Retornar</b>. No se puede aprobar de nuevo.</li>
-      <li>Cargá un tiempo de resolución <b>nuevo</b> (&gt; 0) y cerrá. El tiempo guardado es el <b>total</b>: lo que cargaste al derivar + lo que cargás ahora.</li>
+      <li>Cargá <b>tiempo nuevo</b> en Tiempo registrado (paso 4) y cerrá con el formulario del paso 6. El total del ticket suma lo cargado antes de derivar y lo cargado ahora.</li>
       <li>En las métricas, el caso te cuenta como “Derivado a Jira” si lo derivaste vos, y como resuelto/rechazado/retornado a quien lo cierra.</li>
     </ol>
   </div>
@@ -130,28 +146,30 @@
 
   <div class="steps-footer">
     <button class="steps-prev" disabled>← Anterior</button>
-    <span class="steps-progress">Paso <b data-step-current>1</b> de 6</span>
+    <span class="steps-progress">Paso <b data-step-current>1</b> de 7</span>
     <button class="steps-next">Siguiente →</button>
   </div>
 </div>
 
-<h3>Tus métricas · Mi Rendimiento</h3>
+<h3>Tus métricas · Mi rendimiento</h3>
 <div class="grid g2">
+  <div class="card acc"><h5>Tiempo propio (mes) · Tiempo externo excluido · Tickets con tiempo</h5><p class="mini">Fila de tiempo: suma <b>solo los registros que cargaste vos</b>. El tiempo de personas y agentes externos no entra en tus métricas y se muestra aparte como “excluido”. Un aviso te recuerda que, desde este cambio, Mi rendimiento refleja tus horas cargadas y no las de los tickets que cerraste: los números pueden verse distintos a los del mes pasado.</p></div>
   <div class="card acc"><h5>Mis casos por tipo de resolución</h5><p class="mini">Resuelto · Rechazado · Retornado — según el estado final del caso que cerraste este mes. Un caso derivado y luego resuelto cuenta como Resuelto.</p></div>
   <div class="card acc"><h5>Casos resueltos — últimas 4 semanas</h5><p class="mini">Serie temporal de tus cierres.</p></div>
-  <div class="card acc"><h5>Tickets resueltos última semana</h5><p class="mini">Lista de tus cierres de los últimos 7 días, resaltando el tiempo de resolución que cargaste.</p></div>
+  <div class="card acc"><h5>Tickets resueltos última semana</h5><p class="mini">Lista de tus cierres de los últimos 7 días, con tu tiempo en cada ticket (⏱) y su número de incidencia.</p></div>
   <div class="card acc"><h5>Resueltos este mes · Resueltos hoy</h5><p class="mini">Tickets <code>RESUELTO</code> que cerraste vos, hayan sido derivados o no.</p></div>
   <div class="card acc"><h5>Derivados a Jira este mes · Tickets aprobados</h5><p class="mini">Casos que aprobaste y creaste en Jira, aunque después los cierre otro operador.</p></div>
 </div>
-<p class="mini" style="color:var(--ink3)">Mi Rendimiento muestra <b>solo tus propias métricas</b> — no podés ver las de otros operadores. Las tarjetas de arriba de la Bandeja (“En revisión”, “Pendientes”, “Ticket creado en Jira”) cuentan casos de todos tus clientes asignados, no solo los tuyos. Los casos abiertos en Jira nunca suman como resueltos.</p>
+<p class="mini" style="color:var(--ink3)">Mi rendimiento muestra <b>solo tus propias métricas</b> — no podés ver las de otros operadores. Los chips de arriba de la Bandeja (“En revisión”, “Pendientes”, “En Jira”) cuentan casos de todos tus clientes asignados, no solo los tuyos. Los casos abiertos en Jira nunca suman como resueltos. “Tasa de reapertura” hoy no tiene datos.</p>
 
 <h3>Cosas para tener en cuenta</h3>
 <div class="callout c-warn">
-  <b>Problemas conocidos durante el piloto</b>
+  <b>Límites que siguen vigentes durante el piloto</b>
   <ul style="margin:6px 0 0">
-    <li>No hay chat operador↔usuario dentro de la plataforma — es decisión explícita, no un bug, pero condiciona todo tu flujo de trabajo. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-516" target="_blank">LABS-516</a> <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-547" target="_blank">LABS-547</a></li>
-    <li><b>No podés adjuntar nada</b> al retornar o resolver un caso — no hay forma de dejar evidencia dentro de la mesa. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-516" target="_blank">LABS-516</a></li>
-    <li>Si rechazás un caso, <b>el usuario no recibe notificación automática</b> — comunicar el motivo es tu responsabilidad.</li>
+    <li>La comunicación con el usuario es <b>asincrónica</b>: comentarios y respuestas dentro del ticket, sin chat en tiempo real. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-516" target="_blank">LABS-516</a></li>
+    <li><b>Los avisos son solo dentro de la plataforma</b> (punto rojo y contador): ni vos ni el usuario reciben mails o notificaciones push cuando hay una novedad. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-552" target="_blank">LABS-552</a></li>
+    <li>Un caso <b>Retornado</b> queda cerrado: el usuario no puede contestar dentro de la plataforma. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-547" target="_blank">LABS-547</a></li>
+    <li>El avance de un caso derivado a Jira <b>no te llega solo</b>: el retomado es manual. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-608" target="_blank">LABS-608</a></li>
   </ul>
 </div>
 
@@ -160,15 +178,17 @@
   <div class="card acc">
     <h5>Hacé esto</h5>
     <ul class="mini" style="margin-bottom:0">
-      <li>Cargá el tiempo de resolución siempre, en horas y minutos</li>
-      <li>Comunicate por Slack o mail y dejá constancia de lo que hablaste</li>
+      <li>Cargá tu tiempo en Tiempo registrado apenas trabajás el caso, y a nombre de quien corresponda</li>
+      <li>Dejá un comentario claro (con adjuntos si ayudan) antes de rechazar o retornar</li>
+      <li>Mirá los puntos rojos de la Bandeja: ahí aparecen las respuestas de los usuarios</li>
     </ul>
   </div>
   <div class="card" style="border-left:4px solid var(--bad)">
     <h5>Evitá esto</h5>
     <ul class="mini" style="margin-bottom:0">
-      <li>Dar por hecho que el usuario ve tu explicación dentro de la plataforma</li>
-      <li>Rechazar sin avisar al usuario por otro canal el motivo</li>
+      <li>Dar por hecho que el usuario te va a leer al instante: el aviso es un punto rojo, no un mail</li>
+      <li>Esperar que el usuario te conteste después de un Retornado: el caso ya está cerrado</li>
+      <li>Cargar a tu nombre tiempo que trabajó una persona o un agente de IA externo</li>
     </ul>
   </div>
 </div>

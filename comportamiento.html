@@ -48,7 +48,7 @@
   <div class="wrap">
     <div class="crumb"><a href="index.html">Nybble AI Help Desk</a> · Comportamiento</div>
     <h1>Comportamiento</h1>
-    <p>Cómo se mueve una incidencia de punta a punta: el ciclo de vida de estados (05), y los 12 flujos funcionales concretos que implementan ese comportamiento (06).</p>
+    <p>Cómo se mueve una incidencia de punta a punta: el ciclo de vida de estados (05), y los 16 flujos funcionales concretos que implementan ese comportamiento (06).</p>
   </div>
 </header>
 
@@ -141,14 +141,100 @@
         <text x="762" y="300" font-size="10.5" font-weight="600" fill="#2E3946">Rechazar</text>
 
         <path d="M620,254 L620,344" fill="none" stroke="#5C7080" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a1)"/>
-        <text x="360" y="330" font-size="10.5" font-weight="600" fill="#2E3946">Aprobar y crear en Jira</text>
-        <text x="360" y="344" font-size="10" fill="#5C7080">guarda el n° de ticket y el tiempo</text>
+        <text x="330" y="330" font-size="10.5" font-weight="600" fill="#2E3946">Revisar y crear en Jira</text>
+        <text x="330" y="344" font-size="10" fill="#5C7080">vista previa + confirmar · libera el caso</text>
 
         <!-- required field note -->
         <rect x="20" y="360" width="300" height="66" rx="8" fill="#FDF4E8" stroke="#EDD3AA"/>
-        <text x="34" y="382" font-size="11" font-weight="700" fill="#8A4409">Campo obligatorio en TODA salida</text>
-        <text x="34" y="399" font-size="10.5" fill="#8A4409">“Tiempo de resolución” (horas y minutos) es</text>
-        <text x="34" y="413" font-size="10.5" fill="#8A4409">requerido para Resuelto, Rechazar, Retornar y Aprobar.</text>
+        <text x="34" y="382" font-size="11" font-weight="700" fill="#8A4409">Tiempo registrado habilita TODA salida</text>
+        <text x="34" y="399" font-size="10.5" fill="#8A4409">Sin tiempo cargado en la tarjeta “Tiempo registrado”,</text>
+        <text x="34" y="413" font-size="10.5" fill="#8A4409">Resuelto, Rechazar, Retornar y Jira quedan deshabilitados.</text>
+        <rect x="20" y="436" width="300" height="60" rx="8" fill="#EEF5FA" stroke="#BCD3E3"/>
+        <text x="34" y="457" font-size="11" font-weight="700" fill="#1873A8">Comentario de cierre (con adjuntos)</text>
+        <text x="34" y="474" font-size="10.5" fill="#1873A8">Obligatorio en Rechazar y Retornar,</text>
+        <text x="34" y="488" font-size="10.5" fill="#1873A8">opcional en Resuelto. Lo ve el usuario.</text>
+      </svg>
+    </div>
+
+        <h3>Qué ve el usuario en cada estado</h3>
+    <p class="mini" style="margin:0 0 10px">El usuario final nunca ve nada de Jira ni la palabra “IA”: ve el <b>número de incidencia <code>#n</code></b> (secuencial por organización, único) y el estado con estos nombres.</p>
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:190px">Estado (lado operador)</th><th style="width:190px">Lo que ve el usuario en Mis Consultas</th><th>Qué puede hacer el usuario</th></tr></thead>
+        <tbody>
+          <tr><td><span class="st st-ia">Resuelto por IA</span></td><td><b>Resuelto por el asistente</b></td><td>Solo leer la conversación (abre el panel lateral). No hay acciones.</td></tr>
+          <tr><td><span class="st st-pend">Pendiente</span></td><td>Pendiente</td><td>Leer la conversación y su resumen. Todavía no hay ticket, así que no hay hilo de comentarios.</td></tr>
+          <tr><td><span class="st st-rev">En Revisión</span> y <span class="st st-jira">Ticket creado en Jira</span></td><td>En Revisión (el usuario no distingue la derivación)</td><td><b>Comentar</b> en el panel (texto; Enter envía, Shift+Enter agrega una línea) y leer los comentarios del operador, con su nombre completo y el chip <b>Operador</b>, y sus adjuntos.</td></tr>
+          <tr><td><span class="st st-res">Resuelto</span> · <span class="st st-rec">Rechazado</span> · <span class="st st-ret">Retornado</span></td><td>Resuelto / Rechazados / Retornado (filtros de Mis Consultas)</td><td>Leer el comentario de cierre (motivo, con adjuntos si los hubo). <b>El hilo queda cerrado</b>: no hay composer, no se puede responder desde la plataforma.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Quién puede cambiar una incidencia (roles)</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:190px">Rol</th><th>Sobre una incidencia puede…</th></tr></thead>
+        <tbody>
+          <tr><td><span class="b b-agente">Operador</span> (Support Agent)</td><td><b>Es el único rol que cambia el estado.</b> Tomar y retomar casos, comentar (solo el operador asignado), registrar tiempo (cualquier operador con acceso al cliente), derivar a Jira, resolver, rechazar y retornar. Todo limitado a los clientes que tiene asignados. Ve la Bandeja y “Todos los tickets”.</td></tr>
+          <tr><td><span class="b b-usuario">Usuario final</span></td><td>Chatear con el asistente, ver <b>sus</b> consultas, y comentar su propio ticket mientras está abierto. Con la marca de <b>gerente</b> ve además, <b>solo lectura</b>, las consultas de toda su compañía (selector “Alcance”, chip de autor, panel sin composer ni acciones).</td></tr>
+          <tr><td><span class="b b-admin">Admin del tenant</span></td><td><b>No puede tomar ni cambiar el estado de tickets o escalamientos</b> (la API se lo deniega). Administra usuarios, compañías, bot, Jira y personas externas, y mantiene la KB.</td></tr>
+          <tr><td><span class="b b-kb">KB Manager</span></td><td>Altas, bajas y conectores de documentos de la KB (también el Admin). No interviene en incidencias.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Cómo se reparte la conversación y qué avisa a quién</h3>
+    <div class="legend">
+      <i><span class="sw"></span> acción con efecto en la incidencia</i>
+      <i><span class="sw d"></span> aviso in-app (punto de novedad)</i>
+    </div>
+    <div class="diagbox">
+      <svg viewBox="0 0 1140 330" xmlns="http://www.w3.org/2000/svg" font-family="Sora, Montserrat, -apple-system, Segoe UI, sans-serif">
+        <defs>
+          <marker id="b1" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L8,3.5 z" fill="#5C7080"/></marker>
+          <marker id="b2" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L8,3.5 z" fill="#C0392B"/></marker>
+        </defs>
+        <rect x="20" y="40" width="250" height="250" rx="12" fill="#F2F5F7" stroke="#A4B5C2" stroke-width="1.5"/>
+        <text x="145" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#2E3946">Usuario final · portal</text>
+        <text x="145" y="96" text-anchor="middle" font-size="11" fill="#43596B">Chat con el asistente</text>
+        <text x="145" y="114" text-anchor="middle" font-size="10" fill="#5C7080">(una compañía por conversación; adjuntos)</text>
+        <text x="145" y="150" text-anchor="middle" font-size="11" fill="#43596B">Mis Consultas · panel</text>
+        <text x="145" y="168" text-anchor="middle" font-size="10" fill="#5C7080">estado, resumen, conversación,</text>
+        <text x="145" y="182" text-anchor="middle" font-size="10" fill="#5C7080">comentarios con nombre del operador</text>
+        <text x="145" y="218" text-anchor="middle" font-size="11" fill="#43596B">Punto rojo + contador</text>
+        <text x="145" y="236" text-anchor="middle" font-size="10" fill="#5C7080">en menú, inicio y tarjeta</text>
+        <text x="145" y="270" text-anchor="middle" font-size="10" fill="#5C7080">sin email · sin Jira · sin “IA”</text>
+
+        <rect x="440" y="40" width="260" height="250" rx="12" fill="#E7F1F8" stroke="#1873A8" stroke-width="1.5"/>
+        <text x="570" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#1873A8">Incidencia (#n)</text>
+        <text x="570" y="96" text-anchor="middle" font-size="11" fill="#43596B">Estado + hilo de comentarios</text>
+        <text x="570" y="114" text-anchor="middle" font-size="10" fill="#5C7080">comentarios con adjuntos (hasta 5)</text>
+        <text x="570" y="150" text-anchor="middle" font-size="11" fill="#43596B">Tiempo registrado</text>
+        <text x="570" y="168" text-anchor="middle" font-size="10" fill="#5C7080">entradas por operador / persona externa</text>
+        <text x="570" y="182" text-anchor="middle" font-size="10" fill="#5C7080">tramo antes / después de Jira</text>
+        <text x="570" y="218" text-anchor="middle" font-size="11" fill="#43596B">Marcas de novedad</text>
+        <text x="570" y="236" text-anchor="middle" font-size="10" fill="#5C7080">para el usuario y para el operador</text>
+
+        <rect x="870" y="40" width="250" height="250" rx="12" fill="#FDF1E4" stroke="#C2610A" stroke-width="1.5"/>
+        <text x="995" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#C2610A">Operador · Bandeja</text>
+        <text x="995" y="96" text-anchor="middle" font-size="11" fill="#43596B">Columna del chat (solo lectura)</text>
+        <text x="995" y="114" text-anchor="middle" font-size="10" fill="#5C7080">historial del bot, colapsable</text>
+        <text x="995" y="150" text-anchor="middle" font-size="11" fill="#43596B">Comentarios + composer único</text>
+        <text x="995" y="168" text-anchor="middle" font-size="10" fill="#5C7080">adjuntos, drag &amp; drop</text>
+        <text x="995" y="218" text-anchor="middle" font-size="11" fill="#43596B">Tarjetas de la derecha</text>
+        <text x="995" y="236" text-anchor="middle" font-size="10" fill="#5C7080">Tiempo registrado · Acciones</text>
+        <text x="995" y="270" text-anchor="middle" font-size="10" fill="#5C7080">Resuelto · Rechazar · Retornar · Jira</text>
+
+        <path d="M270,120 L436,120" fill="none" stroke="#5C7080" stroke-width="1.6" marker-end="url(#b1)"/>
+        <text x="280" y="108" font-size="10.5" fill="#2E3946">el usuario comenta</text>
+        <path d="M866,100 L704,100" fill="none" stroke="#5C7080" stroke-width="1.6" marker-end="url(#b1)"/>
+        <text x="716" y="88" font-size="10.5" fill="#2E3946">comentario / cierre</text>
+        <path d="M866,176 L704,176" fill="none" stroke="#5C7080" stroke-width="1.6" marker-end="url(#b1)"/>
+        <text x="716" y="164" font-size="10.5" fill="#2E3946">registra tiempo</text>
+        <path d="M436,246 L274,246" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#b2)"/>
+        <text x="290" y="262" font-size="10.5" fill="#C0392B">novedad al usuario</text>
+        <path d="M704,246 L866,246" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#b2)"/>
+        <text x="716" y="262" font-size="10.5" fill="#C0392B">novedad al operador</text>
       </svg>
     </div>
 
@@ -160,43 +246,43 @@
           <tr>
             <td><span class="st st-pend">Pendiente</span></td>
             <td><span class="b b-bot">bot</span> automático</td>
-            <td>“Escalamientos que no han sido tomados”. Nace cuando el bot no puede resolver y el usuario acepta la creación, o cuando el usuario pide un humano.</td>
+            <td>“Escalamientos que no han sido tomados”. Nace cuando el bot no puede resolver y el usuario acepta la creación, o cuando el usuario pide un humano. Ya nace con su <b>número de incidencia <code>#n</code></b> y con la <b>compañía</b> elegida en esa conversación.</td>
             <td>“Carlos reporta que el POS no imprime tickets. El bot no puede resolverlo y escala automáticamente tras 3 intentos fallidos. Todavía ningún agente lo tomó de la Bandeja.”</td>
           </tr>
           <tr>
             <td><span class="st st-rev">En Revisión</span></td>
             <td><span class="b b-agente">operador</span></td>
-            <td>“Escalamientos tomados por un operador pero aún en proceso de resolución” — todavía no lo resolvió, ni rechazó ni retornó. También es el estado de un caso derivado a Jira que otro operador <b>retomó</b>.</td>
+            <td>“Escalamientos tomados por un operador pero aún en proceso de resolución” — todavía no lo resolvió, ni rechazó ni retornó. Es el estado en el que el operador <b>comenta, registra tiempo y decide</b>. También es el estado de un caso derivado a Jira que otro operador <b>retomó</b>.</td>
             <td>“María no puede acceder al sistema de facturación… El agente Juan lo toma desde la Bandeja y está investigando el caso.”</td>
           </tr>
           <tr>
             <td><span class="st st-ret">Retornado</span></td>
             <td><span class="b b-agente">operador</span></td>
-            <td>“Si la incidencia no se puede avanzar porque requiere una acción del usuario que la reportó, cambia de estado a <i>Retornada</i>.” Hoy es un estado <b>terminal</b> (cierra el ticket con su tiempo de resolución); el usuario ve el <b>motivo del retorno</b> en Mis Consultas. No hay vuelta automática ni manual a En Revisión.</td>
-            <td>El operador necesita un dato o un paso del usuario y explica el motivo en el cuadro de texto de “Retornar”.</td>
+            <td>“Si la incidencia no se puede avanzar porque requiere una acción del usuario que la reportó, cambia de estado a <i>Retornada</i>.” Es un estado <b>terminal</b>: cierra el ticket. El usuario ve el <b>motivo</b> (y los adjuntos) como último comentario en Mis Consultas. No hay vuelta a En Revisión ni composer para responder.</td>
+            <td>El operador necesita un dato o un paso del usuario y lo explica en el comentario de cierre de “Retornar”.</td>
           </tr>
           <tr>
             <td><span class="st st-res">Resuelto</span></td>
             <td><span class="b b-agente">operador</span></td>
-            <td>“El operador resolvió el ticket.” Puede cerrar un caso nuevo o uno derivado a Jira que retomó; en ese caso el tiempo de resolución es el total (antes + después de derivar). Suma a “Resueltos este mes / hoy” de quien lo cierra.</td>
-            <td>“Un usuario no podía resetear su contraseña. El agente lo ayuda directamente por chat, sin necesidad de crear un ticket en Jira, y marca el caso como resuelto.”</td>
+            <td>“El operador resolvió el ticket.” Puede cerrar un caso nuevo o uno derivado a Jira que retomó; el tiempo de resolución es la suma del tiempo registrado. Suma a “Resueltos este mes / hoy” de quien lo cierra. Puede llevar un comentario de cierre opcional con adjuntos.</td>
+            <td>“Un usuario no podía resetear su contraseña. El agente lo ayuda directamente y marca el caso como resuelto, con un comentario que el usuario lee en Mis Consultas.”</td>
           </tr>
           <tr>
             <td><span class="st st-rec">Rechazado</span></td>
             <td><span class="b b-agente">operador</span></td>
-            <td>“Para casos que no apliquen acción de ningún tipo (alucinaciones o temáticas que no corresponden)”.</td>
+            <td>“Para casos que no apliquen acción de ningún tipo (alucinaciones o temáticas que no corresponden)”. Exige un motivo, que queda como comentario del caso.</td>
             <td>“Un usuario escala una consulta sobre el clima porque el bot no entendió bien la pregunta. Un agente revisa el caso y lo rechaza porque no es un problema real del sistema.”</td>
           </tr>
           <tr>
             <td><span class="st st-ia">Resuelto por IA</span></td>
             <td><span class="b b-bot">bot</span> / timer</td>
-            <td>“Resuelto por el BOT/Agente IA”. Estado <b>terminal</b> de una consulta que nunca se convirtió en incidencia. No requiere ninguna acción del usuario.</td>
+            <td>“Resuelto por el BOT/Agente IA”. Estado <b>terminal</b> de una consulta que nunca se convirtió en incidencia. No requiere ninguna acción del usuario. Del lado del usuario se llama <b>“Resuelto por el asistente”</b>.</td>
             <td>“Un usuario pregunta el horario de atención. El bot responde correctamente desde la base de conocimiento y el usuario confirma que le sirvió — nunca llega a un agente.”</td>
           </tr>
           <tr>
             <td><span class="st st-jira">Ticket creado en Jira</span></td>
             <td><span class="b b-agente">operador</span> aprueba</td>
-            <td>El operador no puede resolverlo y aprueba la derivación a la plataforma externa de tickets. <b>Es un estado abierto, no terminal</b>: el caso queda sin dueño en la Bandeja esperando que un operador con acceso al cliente lo <b>retome</b> y lo cierre. El nombre se eligió para que sea <b>independiente de la herramienta</b> (reemplazó a “Escalada a Ticket”). Al usuario se le muestra como <i>En Revisión</i>.</td>
+            <td>El operador no puede resolverlo y aprueba la derivación a la plataforma externa de tickets, tras revisar la vista previa. <b>Es un estado abierto, no terminal</b>: el caso queda sin dueño en la Bandeja esperando que un operador con acceso al cliente lo <b>retome</b> y lo cierre. El nombre se eligió para que sea <b>independiente de la herramienta</b> (reemplazó a “Escalada a Ticket”). Al usuario se le muestra como <i>En Revisión</i>, sin id ni link de Jira.</td>
             <td>“Un usuario reporta que el sistema de inventario está caído para todo su local. El agente no puede resolverlo directamente y aprueba la creación de un ticket en Jira para que IT lo atienda.”</td>
           </tr>
         </tbody>
@@ -211,16 +297,18 @@
           <tr><td>Chat abierto</td><td><span class="st st-ia">Resuelto por IA</span></td><td><span class="b b-bot">bot</span> + usuario</td><td>El usuario responde <b>Sí</b> a “¿te sirvió?”</td><td>Solo si <b>no</b> hubo escalamiento y la respuesta salió de la KB. Se registra un ticket cerrado en la bandeja.</td></tr>
           <tr><td>Chat abierto</td><td><span class="st st-ia">Resuelto por IA</span></td><td>timer</td><td>No contesta la pregunta de utilidad</td><td><b>45 min</b> → cierra, limpia contexto y <b>asume que sí fue útil</b>. (Una fuente anterior fijaba <b>1 minuto</b> — ver nota de timers.)</td></tr>
           <tr><td>Chat abierto</td><td><span class="st st-ia">Resuelto por IA</span></td><td>timer</td><td>Inactividad en la ventana de chat</td><td><b>60 min</b> → cierra y limpia historial; <b>si hubo match con la KB</b> se toma como resuelto por el bot.</td></tr>
-          <tr><td>Chat abierto</td><td><span class="st st-pend">Pendiente</span></td><td><span class="b b-bot">bot</span></td><td>3 intentos fallidos de KB</td><td>Escalamiento automático con razón <code>MAX_ATTEMPTS</code>, adjuntando resumen IA con el historial completo. <b>El chat se cierra en ese mismo momento</b> y no se pregunta si fue útil.</td></tr>
+          <tr><td>Chat abierto</td><td><span class="st st-pend">Pendiente</span></td><td><span class="b b-bot">bot</span></td><td>3 intentos fallidos de KB</td><td>Escalamiento automático con razón <code>MAX_ATTEMPTS</code>, adjuntando resumen IA con el historial completo. Se asigna el número <code>#n</code> y se sella la compañía de la conversación. <b>El chat se cierra en ese mismo momento</b> y no se pregunta si fue útil.</td></tr>
           <tr><td>Chat abierto</td><td><span class="st st-pend">Pendiente</span></td><td><span class="b b-usuario">usuario</span></td><td>Pide explícitamente hablar con un humano</td><td>Mismo efecto: cierre inmediato del chat + entrada en la cola.</td></tr>
           <tr><td>Chat abierto</td><td><span class="st st-pend">Pendiente</span></td><td><span class="b b-bot">bot</span></td><td>Palabra clave crítica detectada</td><td>Red de seguridad previa al LLM: escala de inmediato.</td></tr>
-          <tr><td><span class="st st-pend">Pendiente</span></td><td><span class="st st-rev">En Revisión</span></td><td><span class="b b-agente">operador</span></td><td>Botón <b>Tomar caso</b></td><td><b>Gana el primer clic.</b> Queda “Tomado por &lt;nombre del agente&gt;”; el segundo operador ve el error y el botón se actualiza. Solo puede tomarlo si el cliente le está asignado: si no, recibe 403 (y esa verificación va <b>antes</b> del aviso “ya tomado”, para no revelar quién lo tiene).</td></tr>
-          <tr><td><span class="st st-rev">En Revisión</span></td><td><span class="st st-res">Resuelto</span></td><td><span class="b b-agente">operador</span></td><td>Botón <b>Resuelto</b></td><td>Requiere tiempo de resolución. No abre cuadro de texto.</td></tr>
-          <tr><td><span class="st st-rev">En Revisión</span></td><td><span class="st st-rec">Rechazado</span></td><td><span class="b b-agente">operador</span></td><td>Botón <b>Rechazar</b></td><td>Requiere tiempo de resolución. <b>El usuario no recibe notificación automática</b>: comunicar el motivo es responsabilidad del operador (<code>BR-034</code>).</td></tr>
-          <tr><td><span class="st st-rev">En Revisión</span></td><td><span class="st st-ret">Retornado</span></td><td><span class="b b-agente">operador</span></td><td>Botón <b>Retornar</b> → <b>Confirmar retorno</b></td><td>Abre cuadro de texto para el motivo (obligatorio, hasta 2000 caracteres) y lo que debe hacer el usuario. Requiere tiempo de resolución. <b>No permite adjuntos.</b> Cierra el ticket: el usuario ve el motivo en Mis Consultas pero no puede responder desde la plataforma. <span class="mark m-tbd">A confirmar con producto</span></td></tr>
-          <tr><td><span class="st st-rev">En Revisión</span></td><td><span class="st st-jira">Ticket creado en Jira</span></td><td><span class="b b-agente">operador</span></td><td>Botón <b>Aprobar y crear en Jira</b></td><td>Requiere tiempo de resolución (&gt; 0). Crea el ticket con los campos de Jira de la organización, guarda la referencia y el tiempo cargado (“antes de derivar”), y <b>libera el caso</b> (queda sin dueño). <b>No cierra</b> la incidencia ni sella fecha de resolución. Se puede aprobar una sola vez por incidencia (<code>BR-033</code>).</td></tr>
-          <tr><td><span class="st st-jira">Ticket creado en Jira</span></td><td><span class="st st-rev">En Revisión</span></td><td><span class="b b-agente">operador</span></td><td>Botón <b>Tomar caso</b> (retoma)</td><td>Cualquier operador con acceso al cliente, <b>incluido quien derivó</b>. Mismo claim atómico que Pendiente: gana el primer clic. Conserva el n° de Jira. Solo ofrece Resuelto / Rechazar / Retornar, con un tiempo de resolución nuevo (&gt; 0). La retoma es manual: el operador se entera por fuera de la plataforma de que Jira avanzó.</td></tr>
-          <tr><td><span class="st st-rev">En Revisión</span> <small>(retomado)</small></td><td><span class="st st-res">Resuelto</span> / <span class="st st-rec">Rechazado</span> / <span class="st st-ret">Retornado</span></td><td><span class="b b-agente">operador</span></td><td>Botones de cierre</td><td>El tiempo de resolución guardado es el <b>total</b>: tiempo previo a derivar + tiempo cargado al cerrar. El caso cuenta como <i>derivado</i> para quien lo derivó y como cerrado para quien lo cerró.</td></tr>
+          <tr><td><span class="st st-pend">Pendiente</span></td><td><span class="st st-rev">En Revisión</span></td><td><span class="b b-agente">operador</span></td><td>Botón <b>Tomar caso</b></td><td><b>Gana el primer clic.</b> Queda “Tomado por &lt;nombre del agente&gt;”; el segundo operador ve el error y el botón se actualiza. Solo puede tomarlo si el cliente le está asignado: si no, recibe 403 (y esa verificación va <b>antes</b> del aviso “ya tomado”, para no revelar quién lo tiene). Hereda el número <code>#n</code>. Solo el rol Operador puede tomar casos.</td></tr>
+          <tr><td><span class="st st-rev">En Revisión</span></td><td><span class="st st-rev">En Revisión</span> <small>(sin cambio de estado)</small></td><td><span class="b b-agente">operador</span></td><td><b>Tiempo registrado</b> → agregar entrada</td><td>Cualquier operador con acceso al cliente puede cargar minutos y fecha trabajada (y, si hace falta, a nombre de una persona externa). Solo con el caso En Revisión. Cada entrada queda en el tramo <i>antes</i> o <i>después</i> de Jira. Ver F14.</td></tr>
+          <tr><td><span class="st st-rev">En Revisión</span></td><td><span class="st st-rev">En Revisión</span> <small>(sin cambio de estado)</small></td><td><span class="b b-agente">operador</span> asignado</td><td>Botón <b>Comentar</b></td><td>Comentario de texto y/o hasta 5 adjuntos. El usuario lo ve en su panel con el nombre del operador y el chip <b>Operador</b>, y le aparece un punto de novedad. Ver F13.</td></tr>
+          <tr><td><span class="st st-rev">En Revisión</span></td><td><span class="st st-res">Resuelto</span></td><td><span class="b b-agente">operador</span></td><td>Botón <b>Resuelto</b></td><td>Se habilita solo con tiempo registrado del tramo de cierre. Abre un cuadro de comentario <b>opcional</b>, con adjuntos. Estado, comentario y adjuntos se guardan en una sola operación.</td></tr>
+          <tr><td><span class="st st-rev">En Revisión</span></td><td><span class="st st-rec">Rechazado</span></td><td><span class="b b-agente">operador</span></td><td>Botón <b>Rechazar</b></td><td>Se habilita solo con tiempo registrado. El <b>motivo es obligatorio</b> (con adjuntos opcionales) y queda como comentario del caso. No hay email: el usuario se entera por el punto de novedad y el comentario en Mis Consultas (<code>BR-034</code> original: “sin notificación automática”). <span class="mark m-tbd">A confirmar con producto</span></td></tr>
+          <tr><td><span class="st st-rev">En Revisión</span></td><td><span class="st st-ret">Retornado</span></td><td><span class="b b-agente">operador</span></td><td>Botón <b>Retornar</b> → <b>Confirmar retorno</b></td><td>Se habilita solo con tiempo registrado. Comentario <b>obligatorio</b> (hasta 2000 caracteres: el motivo y lo que debe hacer el usuario), con adjuntos opcionales. Cierra el ticket: el usuario ve el motivo en Mis Consultas pero no puede responder desde la plataforma.</td></tr>
+          <tr><td><span class="st st-rev">En Revisión</span></td><td><span class="st st-jira">Ticket creado en Jira</span></td><td><span class="b b-agente">operador</span></td><td>Botón <b>Revisar y crear en Jira →</b></td><td>Se habilita solo con tiempo registrado <i>antes de Jira</i> (&gt; 0). Abre una vista previa de solo lectura del issue (título, etiquetas, metadatos y resumen) y no envía nada hasta confirmar. Al confirmar, crea el ticket con los campos de Jira de la organización, guarda la referencia y el tiempo cargado hasta ahora (“antes de derivar”), y <b>libera el caso</b> (queda sin dueño). <b>No cierra</b> la incidencia ni sella fecha de resolución. Se puede aprobar una sola vez por incidencia (<code>BR-033</code>).</td></tr>
+          <tr><td><span class="st st-jira">Ticket creado en Jira</span></td><td><span class="st st-rev">En Revisión</span></td><td><span class="b b-agente">operador</span></td><td>Botón <b>Tomar caso</b> (retoma)</td><td>Cualquier operador con acceso al cliente, <b>incluido quien derivó</b>. Mismo claim atómico que Pendiente: gana el primer clic. Conserva el n° de Jira. Solo ofrece Resuelto / Rechazar / Retornar, y para habilitarlos hay que registrar tiempo <i>nuevo</i> (tramo posterior a Jira). La retoma es manual: el operador se entera por fuera de la plataforma de que Jira avanzó.</td></tr>
+          <tr><td><span class="st st-rev">En Revisión</span> <small>(retomado)</small></td><td><span class="st st-res">Resuelto</span> / <span class="st st-rec">Rechazado</span> / <span class="st st-ret">Retornado</span></td><td><span class="b b-agente">operador</span></td><td>Botones de cierre</td><td>El tiempo de resolución guardado es el <b>total</b> de las entradas de tiempo: las de antes de derivar más las posteriores, de quien las haya cargado. El caso cuenta como <i>derivado</i> para quien lo derivó y como cerrado para quien lo cerró.</td></tr>
           <tr><td colspan="5" style="background:#fafbfc;color:var(--ink3);font-size:12.5px"><b>Sin transición documentada:</b> reapertura de una incidencia cerrada, cancelación por el usuario, reasignación entre operadores, y devolución de <span class="st st-rec">Rechazado</span> a la cola. <span class="mark m-tbd">TBD</span> — no lo inventes.</td></tr>
         </tbody>
       </table>
@@ -311,48 +399,49 @@
     </details>
 
     <details class="flowcard">
-      <summary class="fh"><span class="fh-row"><h5>F4 · Atención y resolución directa</h5><span class="mark m-open">Sin comunicación in-app</span></span></summary>
+      <summary class="fh"><span class="fh-row"><h5>F4 · Atención y resolución directa</h5><span class="mark m-imp">Implementado</span></span></summary>
       <div class="fb">
         <div class="chain">
           <div class="n"><b>Actor</b><span class="b b-agente">Operador</span></div><div class="a">→</div>
-          <div class="n"><b>Trigger</b>Revisa el caso tomado</div><div class="a">→</div>
-          <div class="n"><b>Fuera de la app</b>Contacta por Slack / mail</div><div class="a">→</div>
-          <div class="n"><b>Sistema</b>Exige tiempo de resolución</div><div class="a">→</div>
+          <div class="n"><b>Trigger</b>Abre el caso tomado</div><div class="a">→</div>
+          <div class="n"><b>Operador</b>Comenta y registra tiempo</div><div class="a">→</div>
+          <div class="n"><b>Sistema</b>Habilita las acciones</div><div class="a">→</div>
           <div class="n"><b>Resultado</b><span class="st st-res">Resuelto</span></div>
         </div>
         <div class="frow"><div class="lab">Pasos</div><div><ol>
-          <li>Abre la incidencia: en la Bandeja el detalle se muestra en un panel al lado de la lista; en “Todos los tickets” se abre como <b>panel lateral</b> sobre el listado (se cierra con ✕, clic afuera o Esc).</li>
-          <li>Lee la <b>consulta literal</b> del usuario y el <b>resumen de la IA</b>, más prioridad, categoría, módulo, cliente y contacto.</li>
-          <li>Si necesita hablar con el usuario, lo hace <b>por fuera de la plataforma</b> (Slack o mail).</li>
-          <li>Completa el <b>tiempo de resolución</b> (horas y minutos) y marca <b>Resuelto</b>.</li>
+          <li>Abre la incidencia: en la Bandeja el detalle es un “cockpit” de dos columnas (columna de conversación a la izquierda; tarjetas de <b>Tiempo registrado</b> y <b>Acciones</b> a la derecha). Un encabezado con indicadores compactos resume la cola. En “Todos los tickets” se abre como <b>panel lateral</b> (se cierra con ✕, clic afuera o Esc; un arrastre que empieza adentro y termina afuera no lo cierra).</li>
+          <li>Lee la <b>consulta literal</b>, el <b>resumen del bot</b>, prioridad, categoría, módulo, cliente y contacto. El historial de la conversación con el bot es colapsible (arranca colapsado si ya hay comentarios).</li>
+          <li>Si necesita hablar con el usuario, usa el <b>composer único</b> al pie para dejar un comentario con adjuntos (F13). El usuario lo ve en Mis Consultas.</li>
+          <li>Registra su tiempo en la tarjeta <b>Tiempo registrado</b> (F14). Mientras no haya tiempo cargado, las acciones están deshabilitadas y se ve el aviso “Cargá el tiempo para habilitar las acciones”.</li>
+          <li>Marca <b>Resuelto</b>, con un comentario de cierre opcional y adjuntos.</li>
         </ol></div></div>
         <div class="frow"><div class="lab">Reglas</div><div><ul>
-          <li>El tiempo de resolución es <b>obligatorio</b> para cualquiera de las acciones de cierre.</li>
+          <li>El <b>tiempo registrado es la condición</b> para Resuelto, Rechazar, Retornar y Jira; ya no se carga “en el momento” con un selector junto a los botones: se carga antes, como entradas de la tarjeta Tiempo registrado, y el tramo cuenta (ver F14).</li>
           <li>Resuelto suma a “Resueltos este mes” y “Resueltos hoy” del operador que cierra. La variante “resuelto con workaround” fue <b>eliminada</b>.</li>
-          <li>El tiempo se carga con un selector tipo reloj (0–99 h, 0–59 min); los botones de cierre quedan deshabilitados en 0 h 00 min.</li>
-          <li>Después de cada CTA la pantalla recarga para que la acción impacte en las métricas.</li>
+          <li>Estado + comentario de cierre + adjuntos se guardan <b>de forma atómica</b>: si falla un adjunto, no cambia el estado.</li>
+          <li>Después de cada acción la pantalla se actualiza para que impacte en las métricas.</li>
+          <li>Ya no existe el botón “Aprobar y crear en GitHub” ni la tarjeta “Tickets pend. aprobación”.</li>
         </ul></div></div>
-        <div class="frow"><div class="lab">Límite</div><div><p class="mini" style="color:var(--bad)">La definición de Resuelto dice “el agente lo ayuda directamente por chat”, pero <b>ese chat no existe en la plataforma</b>. En la práctica el operador solo puede anotar horas y cambiar el estado. Decisión del 19/08: queda fuera de V1 y se documenta.</p></div></div>
       </div>
     </details>
 
     <details class="flowcard">
-      <summary class="fh"><span class="fh-row"><h5>F5 · Retorno al usuario</h5><span class="mark m-open">Sin respuesta in-app</span></span></summary>
+      <summary class="fh"><span class="fh-row"><h5>F5 · Retorno al usuario</h5><span class="mark m-imp">Implementado</span></span></summary>
       <div class="fb">
         <div class="chain">
           <div class="n"><b>Actor</b><span class="b b-agente">Operador</span></div><div class="a">→</div>
           <div class="n"><b>Trigger</b>Necesita algo del usuario</div><div class="a">→</div>
-          <div class="n"><b>Sistema</b>Cuadro de texto del motivo</div><div class="a">→</div>
+          <div class="n"><b>Sistema</b>Comentario obligatorio + adjuntos</div><div class="a">→</div>
           <div class="n"><b>Sistema</b>“Confirmar retorno”</div><div class="a">→</div>
-          <div class="n"><b>Resultado</b><span class="st st-ret">Retornado</span></div>
+          <div class="n"><b>Resultado</b><span class="st st-ret">Retornado</span> + novedad al usuario</div>
         </div>
         <div class="frow"><div class="lab">Reglas</div><div><ul>
-          <li>Es el <b>único</b> CTA del operador que abre cuadro de texto — para explicar el motivo del retorno y qué debe hacer el usuario. <b>No permite adjuntar archivos.</b></li>
-          <li>El usuario <b>no tiene forma de accionar ni responder</b> desde la plataforma.</li>
-          <li>El motivo es obligatorio (hasta 2000 caracteres) y el tiempo de resolución también.</li>
-          <li><span class="st st-ret">Retornado</span> es un estado <b>terminal</b> en la plataforma: cierra el ticket. En Mis Consultas el usuario lo ve en el filtro <b>Retornado</b>, con el <b>motivo del retorno</b>. No hay transición de vuelta a <span class="st st-rev">En Revisión</span>; si el usuario responde por Slack o mail, la conversación sigue fuera de la mesa.</li>
+          <li>“Retornar” abre el mismo cuadro de cierre que Rechazar y Resuelto. El <b>motivo es obligatorio</b> (hasta 2000 caracteres) y el operador <b>puede adjuntar archivos</b> (imágenes, videos o documentos; hasta 5). Para habilitar el botón tiene que haber tiempo registrado.</li>
+          <li>El motivo se guarda como comentario del caso, junto con el cambio de estado, en una sola operación.</li>
+          <li>El usuario recibe un <b>punto de novedad</b>; en Mis Consultas lo ve en el filtro <b>Retornado</b>, con el <b>motivo</b> y los adjuntos. <b>No puede responder desde la plataforma</b>: el hilo queda cerrado.</li>
+          <li><span class="st st-ret">Retornado</span> es un estado <b>terminal</b>: cierra el ticket. No hay transición de vuelta a <span class="st st-rev">En Revisión</span>; si el usuario responde por Slack o mail, la conversación sigue fuera de la mesa.</li>
         </ul></div></div>
-        <div class="frow"><div class="lab">Pendientes</div><div><p class="mini"><span class="mark m-tbd">A confirmar con producto</span> El sitio anterior documentaba que el operador devolvía a mano la incidencia a En Revisión; en el código actual el retorno cierra el ticket. El botón <b>“Confirmar retorno”</b> está en rojo y se decidió pasarlo a <b>verde</b> por consistencia semántica con otros CTAs de confirmación <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-566" target="_blank">LABS-566</a>. <span class="mark m-draft">Draft</span></p></div></div>
+        <div class="frow"><div class="lab">Pendientes</div><div><p class="mini"><span class="mark m-tbd">A confirmar con producto</span> Qué pasa cuando el usuario sí tiene que contestar: hoy el retorno cierra el caso y no hay forma in-app de reabrirlo. El botón <b>“Confirmar retorno”</b> estaba en rojo y se decidió pasarlo a <b>verde</b> por consistencia <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-566" target="_blank">LABS-566</a>; no se verificó el color actual. <span class="mark m-draft">Draft</span></p></div></div>
       </div>
     </details>
 
@@ -362,13 +451,13 @@
         <div class="chain">
           <div class="n"><b>Actor</b><span class="b b-agente">Operador</span></div><div class="a">→</div>
           <div class="n"><b>Trigger</b>El caso no aplica</div><div class="a">→</div>
-          <div class="n"><b>Sistema</b>Pide tiempo de resolución</div><div class="a">→</div>
-          <div class="n"><b>Resultado</b><span class="st st-rec">Rechazado</span> · sin notificación</div>
+          <div class="n"><b>Sistema</b>Motivo obligatorio + tiempo registrado</div><div class="a">→</div>
+          <div class="n"><b>Resultado</b><span class="st st-rec">Rechazado</span> · sin email</div>
         </div>
         <div class="frow"><div class="lab">Reglas</div><div><ul>
           <li>Aplica a “casos que no apliquen acción de ningún tipo (alucinaciones o temáticas que no corresponden)”.</li>
-          <li><code>BR-034</code> — <i>“Si el agente rechaza el ticket, el usuario no recibe notificación automática. El agente es responsable de comunicar el motivo.”</i> Esta regla es la que obliga a que exista un canal externo.</li>
-          <li>No abre cuadro de texto. El tiempo de resolución sigue siendo obligatorio.</li>
+          <li><code>BR-034</code> — <i>“Si el agente rechaza el ticket, el usuario no recibe notificación automática. El agente es responsable de comunicar el motivo.”</i> Hoy el motivo es un <b>comentario obligatorio</b> del cierre (con adjuntos opcionales), visible en Mis Consultas con un punto de novedad; <b>no se envía email</b>. <span class="mark m-tbd">A confirmar con producto</span> si la regla original sigue vigente tal cual.</li>
+          <li>Abre el cuadro de cierre y exige tiempo registrado para habilitar el botón.</li>
         </ul></div></div>
       </div>
     </details>
@@ -446,17 +535,18 @@
     </details>
 
     <details class="flowcard">
-      <summary class="fh"><span class="fh-row"><h5>F10 · Adjuntos</h5><span class="mark m-open">Parcial</span></span></summary>
+      <summary class="fh"><span class="fh-row"><h5>F10 · Adjuntos</h5><span class="mark m-imp">Implementado</span> <span class="mark m-open">El bot no lee el contenido</span></span></summary>
       <div class="fb">
-        <div class="frow"><div class="lab">Lo pedido</div><div><p><b>Ideal:</b> poder subir y <b>pegar</b> imágenes siempre, y que el bot las lea e interprete como una herramienta más para resolver. <b>Mínimo aceptable:</b> permitir subir archivos sin que el bot los use, pero que queden adjuntos a la incidencia y se vean en el detalle. Pedido por el equipo de Business Solutions como vital para vender la mesa como producto <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-515" target="_blank">LABS-515</a>.</p></div></div>
+        <div class="frow"><div class="lab">Lo pedido</div><div><p><b>Ideal:</b> poder subir y <b>pegar</b> archivos siempre, y que el bot los lea e interprete como una herramienta más para resolver. <b>Mínimo aceptable:</b> permitir subir archivos sin que el bot los use, pero que queden adjuntos a la incidencia y se vean en el detalle. Pedido por el equipo de Business Solutions como vital para vender la mesa como producto <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-515" target="_blank">LABS-515</a>.</p></div></div>
         <div class="frow"><div class="lab">Lo que hay</div><div><ul>
-          <li>El usuario puede adjuntar <b>desde el primer contacto</b> (antes de su primer mensaje), con el botón <code>+</code> o <b>pegando</b> una imagen/archivo desde el portapapeles.</li>
-          <li>Formatos: imágenes (jpeg, png, webp, hasta 5 MB) y videos cortos (mp4, webm, hasta 25 MB), guardados en un bucket privado.</li>
-          <li>El operador <b>ve los adjuntos</b> junto al mensaje que los envió en la Bandeja, y la lista completa en el detalle del ticket. <b>No viajan a Jira.</b></li>
-          <li><b>El bot no interpreta imágenes</b> (los adjuntos acompañan el historial pero no se leen), ni siquiera capturas de contenido que está en la propia KB.</li>
-          <li>El operador <b>no puede adjuntar</b> nada al retornar o resolver <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-516" target="_blank">LABS-516</a>.</li>
+          <li><b>Usuario:</b> adjunta <b>desde el primer contacto</b> (antes de su primer mensaje), con el botón <code>+</code> o <b>pegando</b> desde el portapapeles. El chat acepta los <b>mismos tipos y límites</b> que los comentarios del operador: imágenes (hasta 5 MB), videos cortos (hasta 25 MB) y documentos (PDF, TXT, CSV, DOCX, XLSX; hasta 10 MB), mostrados como chips. SVG, HTML y ejecutables se rechazan.</li>
+          <li><b>El bot sabe que hay adjuntos</b> pero <b>no lee su contenido</b>: confirma “recibí N archivo(s)”, aclara que no puede leerlos y orienta a un operador. Al escalar, agrega un aviso para que el operador sepa que los adjuntos le llegan a él.</li>
+          <li><b>Operador:</b> ve los adjuntos del usuario junto al mensaje que los envió y en el detalle del ticket, y <b>puede adjuntar</b> en sus comentarios y en los comentarios de cierre (Resuelto, Rechazar, Retornar): hasta 5 por comentario, con chips de estado (subiendo / listo / error), arrastrar y soltar, y botón de enviar deshabilitado mientras sube.</li>
+          <li><b>Usuario ve los adjuntos del operador:</b> las imágenes y videos como miniaturas, los PDF con enlace, y los demás tipos como descarga, dentro de cada comentario del panel de Mis Consultas. También ve miniaturas de lo que envió él en cada mensaje. Las tarjetas de Mis Consultas muestran un contador de adjuntos.</li>
+          <li><b>No viajan a Jira</b>: en el issue, un comentario solo con adjuntos aparece como “[N adjuntos]”.</li>
+          <li>Todo se guarda en un bucket privado; cada archivo solo se abre con un enlace temporal, y el usuario final solo accede a los de sus propios tickets (o, con la marca de gerente, de su compañía, en solo lectura).</li>
         </ul></div></div>
-        <div class="frow"><div class="lab">Regla que sí está definida</div><div><p class="mini">Todo adjunto debe registrar <b>quién lo subió</b> y ser visible por <b>cualquier rol con permiso de ver esa incidencia o consulta</b>. Aún no verificable.</p></div></div>
+        <div class="frow"><div class="lab">Pendientes</div><div><p class="mini">El comentario del usuario en el panel de Mis Consultas <b>es solo texto</b> (el composer del usuario no adjunta). Que el bot interprete imágenes sigue sin existir <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-515" target="_blank">LABS-515</a>. El pedido de adjuntar al retornar o resolver <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-516" target="_blank">LABS-516</a> quedó cubierto con los comentarios de cierre.</p></div></div>
       </div>
     </details>
 
@@ -465,22 +555,24 @@
       <div class="fb">
         <div class="chain">
           <div class="n"><b>Actor</b><span class="b b-agente">Operador</span></div><div class="a">→</div>
-          <div class="n"><b>Trigger</b>“Aprobar y crear en Jira” con tiempo de resolución</div><div class="a">→</div>
-          <div class="n"><b>Sistema</b>Usa la config. Jira de la organización</div><div class="a">→</div>
+          <div class="n"><b>Trigger</b>“Revisar y crear en Jira” con tiempo registrado</div><div class="a">→</div>
+          <div class="n"><b>Sistema</b>Vista previa del issue</div><div class="a">→</div>
+          <div class="n"><b>Operador</b>Confirma</div><div class="a">→</div>
           <div class="n"><b>Sistema</b>Crea el issue, guarda n° y tiempo, libera el caso</div><div class="a">→</div>
           <div class="n"><b>Resultado</b><span class="st st-jira">Ticket creado en Jira</span> · abierto</div>
         </div>
         <div class="frow"><div class="lab">Reglas</div><div><ul>
           <li><code>BR-033</code> — solo cuando el agente aprueba se crea el issue en Jira con los campos completos.</li>
-          <li><b>Derivar no es cerrar.</b> El ticket pasa a <i>Ticket creado en Jira</i>, queda <b>sin dueño</b>, y no tiene tiempo final ni fecha de resolución. El tiempo cargado al aprobar se guarda aparte como “tiempo antes de derivar”. Aprobar sin tiempo &gt; 0 se rechaza.</li>
-          <li><b>Configuración por organización.</b> URL base, project key, email y API token de Jira son de cada organización, las carga el Superadmin al crear o editar la organización y son opcionales al crearla. El tipo de issue es siempre <i>Story</i>. Si falta algo al aprobar, no se crea el issue y el operador ve un modal de error (texto estático ES/EN, sin el mensaje crudo de Jira).</li>
-          <li>Validaciones de la config.: la URL debe empezar con <code>https://</code> y no terminar en <code>/</code>; el project key se normaliza a mayúsculas (2–10 caracteres alfanuméricos, empieza con letra); el email debe tener formato válido; el token se guarda cifrado y nunca se muestra (en la edición, dejarlo vacío no lo modifica).</li>
-          <li>El cuerpo del issue sigue el formato <b>User Story</b> (rol, necesidad, contexto, criterios de aceptación y fuera de alcance), armado con los campos del ticket y el resumen de la IA.</li>
+          <li><b>Se habilita con tiempo registrado antes de Jira.</b> El botón exige entradas del tramo previo (o sin derivar) con total &gt; 0; el tiempo acumulado se guarda aparte como “tiempo antes de derivar”.</li>
+          <li><b>Vista previa.</b> “Revisar y crear en Jira →” abre un panel de solo lectura con el título, las etiquetas, el bloque de metadatos y el resumen del chat; <b>nada se envía a Jira hasta confirmar</b>. El operador puede ajustar el título (resumen).</li>
+          <li><b>Contenido del issue.</b> El título es <code>[Compañía] Causa raíz – usuario &lt;id&gt;</code>; la descripción abre con un encabezado de organización / compañía / usuario / causa raíz (que reutiliza el resumen del bot, sin nueva llamada al modelo) y sigue el formato <b>User Story</b>; lleva etiquetas <code>tenant:</code> y <code>company:</code>. El número que se ve es el número de incidencia <code>#n</code>.</li>
+          <li><b>Derivar no es cerrar.</b> El ticket pasa a <i>Ticket creado en Jira</i>, queda <b>sin dueño</b>, y no tiene tiempo final ni fecha de resolución.</li>
+          <li><b>Configuración por organización.</b> URL base, project key, email y API token de Jira son de cada organización, las carga el Superadmin y son opcionales al crearla. El token se guarda cifrado (AES-256-GCM) y nunca se muestra. El tipo de issue es siempre <i>Story</i>. Si falta algo al aprobar, no se crea el issue y el operador ve un modal de error (texto estático ES/EN, sin el mensaje crudo de Jira).</li>
+          <li>Validaciones de la config.: la URL debe empezar con <code>https://</code> y no terminar en <code>/</code>; el project key se normaliza a mayúsculas (2–10 caracteres alfanuméricos, empieza con letra); el email debe tener formato válido (en la edición, dejar el token vacío no lo modifica).</li>
           <li>Si Jira rechaza la prioridad por tener un esquema propio (p. ej. “Blocker” en vez de “Highest”), el sistema prueba nombres alternativos y, si ninguno sirve, crea el issue sin prioridad.</li>
-          <li>Junto al botón de Jira hay un botón <b>“Aprobar y crear en GitHub”</b> deshabilitado (“Próximamente”), sin comportamiento todavía.</li>
-          <li>Este CTA <b>no abre cuadro de texto ni permite adjuntos</b>.</li>
+          <li><b>El usuario final nunca ve el id ni el link de Jira.</b> Solo el operador los ve (por ejemplo, la “Clave Jira” en Todos los tickets).</li>
         </ul></div></div>
-        <div class="frow"><div class="lab">Ojo</div><div><p class="mini"><b>La comunicación entre el usuario y el operador se hace por fuera de la plataforma</b> (Slack, mail u otra aplicación) — no hay chat in-app. Tampoco hay webhook de Jira: el sistema <b>no se entera solo</b> de que Jira resolvió el caso (el webhook y el estado <i>DEV_COMPLETED</i> se eliminaron). La retoma es manual (F12).</p></div></div>
+        <div class="frow"><div class="lab">Ojo</div><div><p class="mini">No hay webhook de Jira: el sistema <b>no se entera solo</b> de que Jira resolvió el caso (el webhook y el estado <i>DEV_COMPLETED</i> se eliminaron). La retoma es manual (F12). Para hablar con el usuario durante la derivación, el operador usa los comentarios del caso (F13) o canales externos (Slack, mail).</p></div></div>
       </div>
     </details>
 
@@ -491,23 +583,116 @@
           <div class="n"><b>Actor</b><span class="b b-agente">Operador</span> con acceso al cliente</div><div class="a">→</div>
           <div class="n"><b>Trigger</b>“Tomar caso” sobre un <span class="st st-jira">Ticket creado en Jira</span></div><div class="a">→</div>
           <div class="n"><b>Sistema</b>Claim atómico, conserva el n° de Jira</div><div class="a">→</div>
-          <div class="n"><b>Operador</b>Carga un 2.º tiempo y cierra</div><div class="a">→</div>
+          <div class="n"><b>Operador</b>Registra tiempo nuevo y cierra</div><div class="a">→</div>
           <div class="n"><b>Resultado</b><span class="st st-res">Resuelto</span> / <span class="st st-rec">Rechazado</span> / <span class="st st-ret">Retornado</span></div>
         </div>
         <div class="frow"><div class="lab">Pasos</div><div><ol>
           <li>El operador se entera <b>por fuera de la plataforma</b> de que Jira resolvió (o rechazó) el caso.</li>
           <li>En la Bandeja el caso aparece con el badge <b>“Ticket creado en Jira”</b> y <b>Tomar caso</b> habilitado. Puede retomarlo cualquier operador con acceso al cliente, incluido quien derivó.</li>
-          <li>Al retomar pasa a <span class="st st-rev">En Revisión</span> (“Ticket derivado a Jira — pendiente de cierre”): campos de solo lectura, link al issue de Jira y solo <b>Resuelto / Rechazar / Retornar</b>. No se puede volver a aprobar ni crear un segundo issue.</li>
-          <li>Los botones de cierre siguen deshabilitados hasta cargar un tiempo nuevo &gt; 0.</li>
-          <li>Al cerrar, el tiempo de resolución guardado es <b>tiempo antes de derivar + tiempo de este cierre</b>; el tramo posterior no se guarda por separado.</li>
+          <li>Al retomar pasa a <span class="st st-rev">En Revisión</span> (“Ticket derivado a Jira — pendiente de cierre”): link al issue de Jira y solo <b>Resuelto / Rechazar / Retornar</b>. No se puede volver a aprobar ni crear un segundo issue.</li>
+          <li>Los botones de cierre siguen deshabilitados hasta registrar tiempo <i>nuevo</i> (las entradas posteriores a Jira son las que cuentan para el gate).</li>
+          <li>Al cerrar, el tiempo de resolución guardado es el <b>total</b> de todas las entradas (antes + después de derivar). El comentario de cierre sigue las mismas reglas que en un cierre directo.</li>
         </ol></div></div>
         <div class="frow"><div class="lab">Reglas</div><div><ul>
           <li>Si dos operadores intentan retomar a la vez, gana el primero; el otro ve “Tomado por &lt;nombre&gt;”.</li>
-          <li><b>Métricas:</b> el caso cuenta como <i>derivado</i> (“Derivados a Jira este mes”) para quien lo derivó y como <i>resuelto/rechazado/retornado</i> para quien lo cierra. Mientras está en Jira cuenta como abierto: nunca suma como resuelto.</li>
+          <li><b>Métricas:</b> el caso cuenta como <i>derivado</i> (“Derivados a Jira este mes”) para quien lo derivó y como <i>resuelto/rechazado/retornado</i> para quien lo cierra. Mientras está en Jira cuenta como abierto: nunca suma como resuelto. El tiempo en Mi Rendimiento suma solo las entradas propias de cada operador.</li>
           <li><b>Mis Consultas:</b> el usuario lo ve como <i>En Revisión</i> mientras espera la retoma, y como Resuelto / Rechazados / Retornado al cierre.</li>
           <li>Los casos derivados anteriores a este cambio quedaron normalizados: los que ya tenían fecha de resolución pasaron a Resuelto; los abiertos quedaron sin dueño y sin “tiempo antes de derivar” (ese dato nunca se había guardado).</li>
         </ul></div></div>
         <div class="frow"><div class="lab">Referencia</div><div><p class="mini"><a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-608" target="_blank">LABS-608</a> · mergeado a <code>develop</code> el 01/10/2026.</p></div></div>
+      </div>
+    </details>
+
+    <details class="flowcard">
+      <summary class="fh"><span class="fh-row"><h5>F13 · Comentarios y comunicación operador ↔ usuario</h5><span class="mark m-imp">Implementado</span></span></summary>
+      <div class="fb">
+        <div class="chain">
+          <div class="n"><b>Actor</b><span class="b b-agente">Operador</span> asignado</div><div class="a">→</div>
+          <div class="n"><b>Trigger</b>Escribe en el composer del caso</div><div class="a">→</div>
+          <div class="n"><b>Sistema</b>Guarda comentario + adjuntos</div><div class="a">→</div>
+          <div class="n"><b>Sistema</b>Marca novedad al usuario</div><div class="a">→</div>
+          <div class="n"><b>Resultado</b>El usuario lo lee en Mis Consultas</div>
+        </div>
+        <div class="frow"><div class="lab">Pasos</div><div><ol>
+          <li>El operador escribe en el <b>composer único</b> al pie de la Bandeja (“Comentar”). Puede adjuntar hasta 5 archivos (botón 📎 o arrastrar y soltar). El pie del composer avisa que el usuario ve el comentario en el ticket.</li>
+          <li>El comentario aparece como burbuja en la tarjeta <b>Comentarios</b> y en el panel de Mis Consultas del usuario, con el <b>nombre completo del operador</b> y el chip <b>Operador</b>. Si el operador no tiene nombre, se muestra solo “Operador”.</li>
+          <li>El usuario puede <b>contestar</b> desde el panel de Mis Consultas (texto; Enter envía, Shift+Enter agrega una línea). Su comentario marca una novedad en el operador dueño del caso.</li>
+        </ol></div></div>
+        <div class="frow"><div class="lab">Reglas</div><div><ul>
+          <li>Comenta <b>solo el operador asignado</b> o el usuario dueño del ticket; el gerente solo lee.</li>
+          <li>Un comentario puede ser solo adjuntos. Máximo 2000 caracteres de texto y 5 adjuntos.</li>
+          <li><b>Los comentarios dejan de aceptarse</b> cuando el ticket está en Resuelto, Rechazado, Retornado o Ticket creado en Jira; en ese estado no hay composer.</li>
+          <li>Esta conversación es <b>asíncrona e in-app</b>: no es un chat en vivo y no hay email. Que el usuario se entere depende del punto de novedad (F15).</li>
+          <li>Los comentarios de cierre de Resuelto, Rechazar y Retornar son este mismo mecanismo, atómico con el cambio de estado.</li>
+        </ul></div></div>
+        <div class="frow"><div class="lab">Pendientes</div><div><p class="mini"><span class="mark m-tbd">A confirmar con producto</span> Los comentarios son el único canal operador → usuario dentro de la plataforma: la Bandeja no ofrece una respuesta por Chat-Web separada. Si el usuario necesita conversación en vivo, hoy sigue siendo por fuera (Slack, mail).</p></div></div>
+      </div>
+    </details>
+
+    <details class="flowcard">
+      <summary class="fh"><span class="fh-row"><h5>F14 · Tiempo registrado (por operador y por persona externa)</h5><span class="mark m-imp">Implementado</span></span></summary>
+      <div class="fb">
+        <div class="chain">
+          <div class="n"><b>Actor</b><span class="b b-agente">Operador</span> con acceso al cliente</div><div class="a">→</div>
+          <div class="n"><b>Trigger</b>Agrega una entrada en “Tiempo registrado”</div><div class="a">→</div>
+          <div class="n"><b>Sistema</b>Guarda fecha, minutos y tramo; recalcula totales</div><div class="a">→</div>
+          <div class="n"><b>Resultado</b>Se habilitan las acciones del tramo</div>
+        </div>
+        <div class="frow"><div class="lab">Pasos</div><div><ol>
+          <li>En la tarjeta <b>Tiempo registrado</b> el operador agrega una entrada: <b>fecha trabajada</b> y <b>minutos</b>. El encabezado de la tarjeta muestra el total.</li>
+          <li>Por defecto se registra a su nombre (“Yo”). Con <b>“Registrar a nombre de”</b> puede cargar el tiempo de una <b>persona externa o agente de IA</b> del catálogo que mantiene el Admin (“Personas externas”); esas filas llevan el badge <b>Externo</b>.</li>
+          <li>El sistema guarda el <b>tramo</b>: antes o después de derivar a Jira (o “sin derivar” si nunca se derivó).</li>
+          <li>Cada operador puede <b>editar o borrar sus propias entradas</b>; las filas externas las puede corregir cualquier operador con acceso al cliente.</li>
+        </ol></div></div>
+        <div class="frow"><div class="lab">Reglas</div><div><ul>
+          <li><b>Relación con las acciones de cierre:</b> el tiempo ya no es un único número por ticket ni se carga al cerrar. Las acciones se habilitan según el tramo: <i>Jira</i> necesita tiempo antes de derivar (o sin derivar); <i>Resuelto / Rechazar / Retornar</i> necesitan tiempo del tramo de cierre (o sin derivar). Cuenta el tiempo de <b>cualquier</b> operador, no solo el propio. Si borrás la última entrada del tramo, las acciones se vuelven a bloquear.</li>
+          <li>Solo se puede registrar tiempo con el caso <b>En Revisión</b> (asignado). El tiempo de resolución del ticket es la suma de todas las entradas.</li>
+          <li><b>Mi Rendimiento</b> suma solo el tiempo cargado por el propio operador, por fecha trabajada (hay una tarjeta de horas y una celda de minutos propios); <b>el tiempo externo se excluye</b> de las métricas del operador.</li>
+          <li>“Todos los tickets” muestra el desglose en solo lectura: resumen “Tiempo: Xh Ymin · N operadores” que se expande a una tabla por operador, minutos y fecha.</li>
+        </ul></div></div>
+      </div>
+    </details>
+
+    <details class="flowcard">
+      <summary class="fh"><span class="fh-row"><h5>F15 · Novedades (punto rojo y contador)</h5><span class="mark m-imp">Implementado</span> <span class="mark m-open">Solo in-app</span></span></summary>
+      <div class="fb">
+        <div class="chain">
+          <div class="n"><b>Evento</b>Comentario, cierre o escalamiento</div><div class="a">→</div>
+          <div class="n"><b>Sistema</b>Marca la incidencia para el otro lado</div><div class="a">→</div>
+          <div class="n"><b>Sistema</b>Punto rojo + contador (cada 60 s)</div><div class="a">→</div>
+          <div class="n"><b>Usuario / Operador</b>Abre el ítem</div><div class="a">→</div>
+          <div class="n"><b>Resultado</b>Visto: se apaga el punto</div>
+        </div>
+        <div class="frow"><div class="lab">Qué dispara una novedad</div><div><ul>
+          <li><b>Para el usuario:</b> un comentario del operador, un cambio de estado de su incidencia (por ejemplo En Revisión, Resuelto, Rechazado o Retornado).</li>
+          <li><b>Para el operador:</b> un escalamiento nuevo en su cola, o un comentario del usuario en un caso que tiene asignado.</li>
+          <li>Tus propias acciones nunca te marcan a vos.</li>
+        </ul></div></div>
+        <div class="frow"><div class="lab">Dónde se ve</div><div><ul>
+          <li><b>Portal:</b> punto en la tarjeta de Mis Consultas del inicio, en la lista de Mis Consultas y contador en el menú.</li>
+          <li><b>Operador:</b> puntos en la Bandeja y en Todos los tickets, un resumen de “novedades” en la Bandeja y contador en el menú.</li>
+          <li>El contador se actualiza al actuar y cada 60 segundos mientras la pestaña está visible. Abrir el ítem lo marca como visto.</li>
+        </ul></div></div>
+        <div class="frow"><div class="lab">Límite</div><div><p class="mini">Es un aviso <b>solo dentro de la plataforma</b>: no hay email ni notificaciones push. Los tickets que existían antes de esta función no aparecen marcados; los escalamientos ya en cola sí figuran como nuevos.</p></div></div>
+      </div>
+    </details>
+
+    <details class="flowcard">
+      <summary class="fh"><span class="fh-row"><h5>F16 · Compañías, número de incidencia y vista de gerente</h5><span class="mark m-imp">Implementado</span></span></summary>
+      <div class="fb">
+        <div class="chain">
+          <div class="n"><b>Actor</b><span class="b b-usuario">Usuario</span></div><div class="a">→</div>
+          <div class="n"><b>Trigger</b>Elige compañía y escribe</div><div class="a">→</div>
+          <div class="n"><b>Sistema</b>Sella la compañía en la conversación</div><div class="a">→</div>
+          <div class="n"><b>Resultado</b>Incidencia <code>#n</code> de esa compañía</div>
+        </div>
+        <div class="frow"><div class="lab">Reglas</div><div><ul>
+          <li><b>Una o varias compañías.</b> El Admin asigna al usuario final a una, varias o <b>todas</b> las compañías (con una principal). Si tiene más de una, en el chat del portal elige <b>una compañía por conversación</b>; queda fija desde el primer mensaje y se sella en el historial, la valoración, el escalamiento, el ticket y el issue de Jira.</li>
+          <li>La búsqueda del bot en la KB usa la <b>unión</b> de las compañías del usuario más los documentos de todo el tenant. Lo que ve el operador sigue dependiendo solo de los clientes que él tiene asignados.</li>
+          <li><b>Número de incidencia.</b> Cada escalamiento recibe un número secuencial único por organización, que el ticket hereda al tomarlo. Se muestra <code>#n</code> en la Bandeja, Todos los tickets, Mi Rendimiento, Mis Consultas y el issue de Jira (un solo formateador). “Todos los tickets” permite buscar por número, id o texto en todo el tenant.</li>
+          <li><b>Gerente.</b> El Admin puede marcar a un usuario final como gerente. Ese usuario ve en Mis Consultas, en <b>solo lectura</b>, las consultas de toda su compañía: selector “Alcance”, chip de Autor y un panel sin composer ni acciones (conversación, adjuntos y comentarios visibles). Escribir sigue siendo solo del dueño.</li>
+          <li>La FAQ ya no forma parte del portal del usuario final (el acceso a <code>/portal/faq</code> redirige al inicio); sigue disponible para KB Manager, Admin y Operador.</li>
+        </ul></div></div>
       </div>
     </details>
   </div>

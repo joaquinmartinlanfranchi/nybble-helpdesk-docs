@@ -56,7 +56,7 @@
 
 <div class="callout c-info">
   <b>The first thing to know</b>
-  All enabled agents share <b>a single pool of tickets</b> — there is no automatic assignment or routing by specialty. You only see escalations for <b>the customers assigned to you</b>, sorted by priority <code>CRITICAL &gt; HIGH &gt; MEDIUM &gt; LOW</code>, and whoever clicks first wins the case. You also see, and can <b>pick back up</b>, the cases that another agent (or you) escalated to Jira and are still open.
+  All enabled agents share <b>a single pool of tickets</b> — there is no automatic assignment or routing by specialty. You only see escalations for <b>the customers assigned to you</b>, sorted by priority <code>CRITICAL &gt; HIGH &gt; MEDIUM &gt; LOW</code>, and whoever clicks first wins the case. You also see, and can <b>pick back up</b>, the cases that another agent (or you) escalated to Jira and are still open. Taking cases, logging time and closing them is exclusive to the <b>Support Agent</b> role (a Tenant Admin can't perform those actions).
 </div>
 
 <h3>Step by Step</h3>
@@ -64,65 +64,81 @@
   <div class="steps-nav" role="tablist" aria-label="Steps to resolve a case">
     <button class="steps-tab is-active" role="tab" aria-selected="true" data-step="1"><span class="steps-tab-n">1</span>Take a Case</button>
     <button class="steps-tab" role="tab" aria-selected="false" data-step="2"><span class="steps-tab-n">2</span>Read the Context</button>
-    <button class="steps-tab" role="tab" aria-selected="false" data-step="3"><span class="steps-tab-n">3</span>Choose the Action</button>
-    <button class="steps-tab" role="tab" aria-selected="false" data-step="4"><span class="steps-tab-n">4</span>Talk to the User</button>
-    <button class="steps-tab" role="tab" aria-selected="false" data-step="5"><span class="steps-tab-n">5</span>Close the Case</button>
-    <button class="steps-tab" role="tab" aria-selected="false" data-step="6"><span class="steps-tab-n">6</span>Pick Up a Case in Jira</button>
+    <button class="steps-tab" role="tab" aria-selected="false" data-step="3"><span class="steps-tab-n">3</span>Talk to the User</button>
+    <button class="steps-tab" role="tab" aria-selected="false" data-step="4"><span class="steps-tab-n">4</span>Log Time</button>
+    <button class="steps-tab" role="tab" aria-selected="false" data-step="5"><span class="steps-tab-n">5</span>Choose the Action</button>
+    <button class="steps-tab" role="tab" aria-selected="false" data-step="6"><span class="steps-tab-n">6</span>Close the Case</button>
+    <button class="steps-tab" role="tab" aria-selected="false" data-step="7"><span class="steps-tab-n">7</span>Pick Up a Case in Jira</button>
   </div>
 
   <div class="steps-body">
   <div class="steps-panel is-active" role="tabpanel" data-step-panel="1">
     <h5>Step 1 · Take a Case <span class="b b-agente">agent</span></h5>
     <ol>
-      <li>Open the <b>Escalation Queue</b> — you'll only see the customers assigned to you.</li>
-      <li>Pick a case and click <b>Take Case</b>.</li>
-      <li>The <b>first click</b> wins: if another agent took it before you, you'll see "Taken by &lt;name&gt;" and the button updates on its own.</li>
-      <li>You can only take cases for customers assigned to you; otherwise the system rejects it (403) without telling you who has it.</li>
+      <li>Open the <b>Escalation Queue</b>: at the top you have the <b>counter chips</b> (<b>In Review</b>, <b>Pending</b> with how many are critical, and <b>In Jira</b>), the queue on the left and the case detail on the right. You only see the customers assigned to you.</li>
+      <li><b>Updates:</b> a <b>red dot</b> in the queue marks what you haven't seen: new escalations and your tickets where the user commented. A strip summarizes “New escalations”, “Tickets with updates” and the menu counter. The dot clears when you open the case (or take it); your own actions never flag anything for you. It refreshes by itself every 60 seconds while the tab is visible.</li>
+      <li>Pick a case and click <b>Take Case</b>. The <b>first click</b> wins: if another agent took it before you, you'll see "Taken by &lt;name&gt;" and the button updates on its own.</li>
       <li>The case moves to <b>In Review</b>.</li>
+      <li>You can only take cases for customers assigned to you; otherwise the system rejects it (403) without telling you who has it.</li>
     </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="2">
     <h5>Step 2 · Read the Context <span class="b b-agente">agent</span></h5>
     <ol>
-      <li>Open the detail view — in the Queue it shows next to the list; in <b>All tickets</b> it opens as a side panel over the list (close it with ✕, by clicking outside, or with Esc).</li>
-      <li>Read the <b>user's literal query</b> and the <b>AI-generated summary</b>.</li>
-      <li>Check priority, category, module, customer, and contact.</li>
-      <li>If the user attached images or videos, you see them <b>below the message that sent them</b> (in the ticket detail, as a list). You can't attach.</li>
+      <li>The Queue detail is a <b>two-column board</b>. On the left: header (user, company, incident number <code>#n</code>), the <b>user's conversation with the assistant</b> with its summary, the <b>Comments</b> card and, at the bottom, the box to write. On the right: <b>Logged time</b> and the actions. On narrow screens everything stacks into one column.</li>
+      <li>The <b>conversation history</b> collapses and expands with the arrow in its header: it starts collapsed when the case already has comments and expanded when it doesn't.</li>
+      <li>Check the <b>literal query</b>, the <b>summary</b>, priority, category, module, customer, and contact.</li>
+      <li>The <b>user's attachments</b> (images, videos, documents) appear <b>below the message that sent them</b>. Remember the assistant didn't read them.</li>
+      <li>In <b>All tickets</b> the detail opens as a side panel (close it with ✕, by clicking outside, or with Esc). You can search by incident number (<code>#57</code>, <code>57</code>), by id or by text; there you also see the red dots and a read-only breakdown of <b>Logged time</b>.</li>
     </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="3">
-    <h5>Step 3 · Choose the Action <span class="b b-agente">agent</span></h5>
-    <ul>
-      <li><b>Resolved</b> — you resolved it yourself directly. It closes the case.</li>
-      <li><b>Reject</b> — no action applies (bot hallucination, or the topic doesn't belong here).</li>
-      <li><b>Return</b> — you need something from the user to continue. It's the <b>only</b> CTA with a text box (mandatory, no attachments). The case ends up <b>Returned</b> (closed) and the user sees your reason in My Queries.</li>
-      <li><b>Approve and Create in Jira</b> — you can't resolve it yourself, it gets escalated to Jira. It <b>does not close the case</b>: it stays in the Queue unowned, with the “Ticket Created in Jira” badge, waiting for someone to pick it back up (step 6). If the organization has no Jira configured, or Jira rejects the request, you see an error message and nothing is created.</li>
-    </ul>
-    <p class="mini" style="color:var(--ink3)">All four actions will ask you for the <b>resolution time</b> (hours and minutes, with a clock-style selector) — it's always required, and the buttons stay disabled at 0 h 00 min.</p>
+    <h5>Step 3 · Talk to the User <span class="b b-agente">agent</span></h5>
+    <ol>
+      <li>With the case taken and In Review, use the box at the bottom (<b>“Add a comment for &lt;name&gt;…”</b>). Enter sends; Shift+Enter inserts a line break; up to 2000 characters.</li>
+      <li>You can <b>attach</b> up to <b>5 files</b> per comment with the 📎 clip or by dragging them onto the box: images, videos and documents (PDF, TXT, CSV, DOCX, XLSX). Each file is uploaded before sending and you can remove it.</li>
+      <li>The user <b>sees your comment in the My Queries panel</b>, with your full name and an “Operator” tag, plus a red dot. Their replies show up in the <b>Comments</b> card as bubbles and flag an update for you.</li>
+      <li>It's not a real-time chat: the user sees it when they enter the portal (or when the alert refreshes) and <b>no email is sent</b>. If it's urgent, let them know via Slack or email outside the desk.</li>
+      <li>You can comment while the case is still In Review: once it's closed or escalated to Jira, the box disappears.</li>
+    </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="4">
-    <h5>Step 4 · If You Need to Talk to the User <span class="b b-agente">agent</span></h5>
+    <h5>Step 4 · Log Time <span class="b b-agente">agent</span></h5>
     <ol>
-      <li><b>There is no agent ↔ user chat inside the platform.</b> This is a deliberate decision, out of scope for V1.</li>
-      <li>Contact them via <b>Slack or email</b>, outside the desk.</li>
-      <li>If all you need is a specific answer from them, use <b>Return</b> to keep the reason on record (keep in mind that Return closes the case).</li>
+      <li>Time is no longer a single number per ticket: the <b>Logged time</b> card lists each entry (who worked, date worked, who logged it and duration) and adds up the total.</li>
+      <li>To log: pick the <b>hours and minutes</b> with the clock, the <b>date worked</b> (today by default) and press <b>Save time</b>. <b>New time can only be logged while the case is In Review</b>.</li>
+      <li><b>Log on behalf of:</b> the default is “Me”. If a person or an AI agent with no login on the platform did the work, pick them in that selector (the <b>External people</b> catalog is maintained by the Tenant Admin). Those entries carry an <b>External</b> tag.</li>
+      <li><b>Edit or delete:</b> with the pencil and trash icons on each row. You can change <b>your own entries</b>; external people's entries can be corrected by any agent with access to the ticket's company. You can't modify another agent's time.</li>
+      <li><b>Action lock:</b> while no time is logged, the action buttons are disabled and you see “Log time above to enable these actions”. To close (Resolved, Reject, Return) you need time from the closing stage; to escalate to Jira, time from the earlier stage. On a case that was never escalated, a single entry unlocks everything. For this lock, any colleague's time counts, not just yours.</li>
     </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="5">
-    <h5>Step 5 · Close the Case <span class="b b-agente">agent</span></h5>
+    <h5>Step 5 · Choose the Action <span class="b b-agente">agent</span></h5>
     <ul>
-      <li>Enter the <b>resolution time</b> — it's the only input behind all time KPIs, there's no automatic measurement.</li>
-      <li><b>Resolved</b> adds to your “Resolved this month” and “Resolved today” in My Performance.</li>
-      <li><span class="mark m-tbd">To be confirmed with product</span> A <b>Returned</b> case stays closed: the previous guide said to manually move it back to In Review, but that transition doesn't exist today in the platform.</li>
+      <li><b>Resolved</b> — you resolved it yourself directly. It closes the case.</li>
+      <li><b>Reject</b> — no action applies (assistant hallucination, or the topic doesn't belong here).</li>
+      <li><b>Return</b> — you need something from the user to continue. The case ends up <b>Returned</b> (closed) and the user sees your reason in My Queries.</li>
+      <li><b>Review and create in Jira</b> — you can't resolve it yourself. A <b>preview</b> opens (“Nothing is sent to Jira until you confirm”) with the editable title, read-only labels (tenant and company), the metadata block (tenant, company, user and root cause) and the chat summary. If some data couldn't be determined, it warns you and uses a fallback value without blocking. When you confirm with <b>Approve and create in Jira</b>, the case <b>does not close</b>: it stays in the Queue unowned, with the “Ticket Created in Jira” badge, waiting for someone to pick it back up (step 7). If the organization has no Jira configured, or Jira rejects the request, you see an error message and nothing is created.</li>
     </ul>
+    <p class="mini" style="color:var(--ink3)">All closing actions depend on the time logged in step 4.</p>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="6">
-    <h5>Step 6 · Pick Up a Case Escalated to Jira <span class="b b-agente">agent</span></h5>
+    <h5>Step 6 · Close the Case <span class="b b-agente">agent</span></h5>
+    <ol>
+      <li>Choosing <b>Resolved</b>, <b>Reject</b> or <b>Return</b> opens a form with the closing comment: for <b>Resolved</b> it's optional; for <b>Reject</b> and <b>Return</b> it's <b>mandatory</b> (the reason, and what the user has to do).</li>
+      <li>The files you already uploaded in the comment box travel with the closure (“N file(s) will be attached”). <b>Confirm</b> stays disabled while a file is still uploading.</li>
+      <li>The text is saved as a <b>case comment</b> and the user sees it in their My Queries panel, with its red dot: <b>communicating the reason for a rejection or return no longer depends on another channel</b>. The status change and the comment are saved together.</li>
+      <li><b>Resolved</b> adds to your “Resolved this month” and “Resolved today” in My Performance.</li>
+      <li><span class="mark m-tbd">To be confirmed with product</span> A <b>Returned</b> case stays closed and the user can no longer reply on the platform; a transition back to In Review doesn't exist today.</li>
+    </ol>
+  </div>
+  <div class="steps-panel" role="tabpanel" data-step-panel="7">
+    <h5>Step 7 · Pick Up a Case Escalated to Jira <span class="b b-agente">agent</span></h5>
     <ol>
       <li>You learn <b>outside the platform</b> (Jira, Slack, email) that the case moved forward or was resolved: the system doesn't notify you on its own.</li>
       <li>In the Queue, look for the case with the <b>Ticket Created in Jira</b> badge. Any agent with access to the customer can pick it back up, including whoever escalated it. First click wins.</li>
       <li>When you click <b>Take Case</b> it moves to <b>In Review</b> and you see “Ticket escalated to Jira — pending closure”: read-only data, the link to the Jira issue, and only <b>Resolved / Reject / Return</b>. It can't be approved again.</li>
-      <li>Enter a <b>new</b> resolution time (&gt; 0) and close it. The saved time is the <b>total</b>: what you entered when escalating + what you enter now.</li>
+      <li>Log <b>new time</b> in Logged time (step 4) and close with the form from step 6. The ticket total adds up what was logged before escalating and what you log now.</li>
       <li>In the metrics, the case counts for you as “Escalated to Jira” if you escalated it, and as resolved/rejected/returned for whoever closes it.</li>
     </ol>
   </div>
@@ -130,28 +146,30 @@
 
   <div class="steps-footer">
     <button class="steps-prev" disabled>← Previous</button>
-    <span class="steps-progress">Step <b data-step-current>1</b> of 6</span>
+    <span class="steps-progress">Step <b data-step-current>1</b> of 7</span>
     <button class="steps-next">Next →</button>
   </div>
 </div>
 
 <h3>Your Metrics · My Performance</h3>
 <div class="grid g2">
+  <div class="card acc"><h5>Own time (month) · External time excluded · Tickets with time</h5><p class="mini">Time row: adds up <b>only the entries you logged yourself</b>. Time from external people and AI agents doesn't count in your metrics and is shown separately as “excluded”. A notice reminds you that, since this change, My Performance reflects the hours you logged, not those of the tickets you closed: the numbers may look different from last month.</p></div>
   <div class="card acc"><h5>My cases by resolution type</h5><p class="mini">Resolved · Rejected · Returned — based on the final status of the cases you closed this month. A case escalated and later resolved counts as Resolved.</p></div>
   <div class="card acc"><h5>Cases resolved — last 4 weeks</h5><p class="mini">Time series of your closures.</p></div>
-  <div class="card acc"><h5>Tickets resolved last week</h5><p class="mini">List of your closures from the last 7 days, highlighting the resolution time you entered.</p></div>
+  <div class="card acc"><h5>Tickets resolved last week</h5><p class="mini">List of your closures from the last 7 days, with your time on each ticket (⏱) and its incident number.</p></div>
   <div class="card acc"><h5>Resolved this month · Resolved today</h5><p class="mini"><code>RESUELTO</code> tickets that you closed, whether or not they were escalated.</p></div>
   <div class="card acc"><h5>Escalated to Jira this month · Approved tickets</h5><p class="mini">Cases you approved and created in Jira, even if another agent closes them later.</p></div>
 </div>
-<p class="mini" style="color:var(--ink3)">My Performance shows <b>only your own metrics</b> — you can't see other agents' figures. The cards at the top of the Queue (“In Review”, “Pending”, “Ticket Created in Jira”) count cases for all your assigned customers, not just yours. Cases open in Jira never count as resolved.</p>
+<p class="mini" style="color:var(--ink3)">My Performance shows <b>only your own metrics</b> — you can't see other agents' figures. The chips at the top of the Queue (“In Review”, “Pending”, “In Jira”) count cases for all your assigned customers, not just yours. Cases open in Jira never count as resolved. “Reopening rate” currently has no data.</p>
 
 <h3>Things to Keep in Mind</h3>
 <div class="callout c-warn">
-  <b>Known Issues During the Pilot</b>
+  <b>Limits That Still Apply During the Pilot</b>
   <ul style="margin:6px 0 0">
-    <li>There's no agent↔user chat inside the platform — this is a deliberate decision, not a bug, but it shapes your entire workflow. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-516" target="_blank">LABS-516</a> <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-547" target="_blank">LABS-547</a></li>
-    <li><b>You can't attach anything</b> when returning or resolving a case — there's no way to leave evidence inside the desk. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-516" target="_blank">LABS-516</a></li>
-    <li>If you reject a case, <b>the user does not receive an automatic notification</b> — communicating the reason is your responsibility.</li>
+    <li>Communication with the user is <b>asynchronous</b>: comments and replies inside the ticket, with no real-time chat. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-516" target="_blank">LABS-516</a></li>
+    <li><b>Alerts exist only inside the platform</b> (red dot and counter): neither you nor the user receive emails or push notifications when there is an update. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-552" target="_blank">LABS-552</a></li>
+    <li>A <b>Returned</b> case stays closed: the user can't reply inside the platform. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-547" target="_blank">LABS-547</a></li>
+    <li>Progress on a case escalated to Jira <b>doesn't reach you on its own</b>: picking it back up is manual. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-608" target="_blank">LABS-608</a></li>
   </ul>
 </div>
 
@@ -160,15 +178,17 @@
   <div class="card acc">
     <h5>Do This</h5>
     <ul class="mini" style="margin-bottom:0">
-      <li>Always enter the resolution time, in hours and minutes</li>
-      <li>Communicate via Slack or email and keep a record of what you discussed</li>
+      <li>Log your time in Logged time as soon as you work the case, on behalf of whoever did the work</li>
+      <li>Leave a clear comment (with attachments if they help) before rejecting or returning</li>
+      <li>Watch the red dots in the Queue: that's where users' replies show up</li>
     </ul>
   </div>
   <div class="card" style="border-left:4px solid var(--bad)">
     <h5>Avoid This</h5>
     <ul class="mini" style="margin-bottom:0">
-      <li>Assuming the user sees your explanation inside the platform</li>
-      <li>Rejecting without telling the user the reason through another channel</li>
+      <li>Assuming the user will read you instantly: the alert is a red dot, not an email</li>
+      <li>Expecting the user to answer after a Returned status: the case is already closed</li>
+      <li>Logging under your name time that an external person or AI agent worked</li>
     </ul>
   </div>
 </div>

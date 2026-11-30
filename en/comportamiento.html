@@ -48,7 +48,7 @@
   <div class="wrap">
     <div class="crumb"><a href="index.html">Nybble AI Help Desk</a> · Behavior</div>
     <h1>Behavior</h1>
-    <p>How an incident moves end to end: the state lifecycle (05), and the 12 concrete functional flows that implement that behavior (06).</p>
+    <p>How an incident moves end to end: the state lifecycle (05), and the 16 concrete functional flows that implement that behavior (06).</p>
   </div>
 </header>
 
@@ -141,14 +141,100 @@
         <text x="762" y="300" font-size="10.5" font-weight="600" fill="#2E3946">Reject</text>
 
         <path d="M620,254 L620,344" fill="none" stroke="#5C7080" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a1)"/>
-        <text x="360" y="330" font-size="10.5" font-weight="600" fill="#2E3946">Approve and Create in Jira</text>
-        <text x="360" y="344" font-size="10" fill="#5C7080">saves the ticket number and the time</text>
+        <text x="330" y="330" font-size="10.5" font-weight="600" fill="#2E3946">Review and Create in Jira</text>
+        <text x="330" y="344" font-size="10" fill="#5C7080">preview + confirm · releases the case</text>
 
         <!-- required field note -->
         <rect x="20" y="360" width="300" height="66" rx="8" fill="#FDF4E8" stroke="#EDD3AA"/>
-        <text x="34" y="382" font-size="11" font-weight="700" fill="#8A4409">Required field on EVERY exit</text>
-        <text x="34" y="399" font-size="10.5" fill="#8A4409">“Resolution Time” (hours and minutes) is</text>
-        <text x="34" y="413" font-size="10.5" fill="#8A4409">required for Resolved, Reject, Return, and Approve.</text>
+        <text x="34" y="382" font-size="11" font-weight="700" fill="#8A4409">Logged Time unlocks EVERY exit</text>
+        <text x="34" y="399" font-size="10.5" fill="#8A4409">With no time in the “Logged Time” card,</text>
+        <text x="34" y="413" font-size="10.5" fill="#8A4409">Resolved, Reject, Return and Jira stay disabled.</text>
+        <rect x="20" y="436" width="300" height="60" rx="8" fill="#EEF5FA" stroke="#BCD3E3"/>
+        <text x="34" y="457" font-size="11" font-weight="700" fill="#1873A8">Closing comment (with attachments)</text>
+        <text x="34" y="474" font-size="10.5" fill="#1873A8">Required for Reject and Return,</text>
+        <text x="34" y="488" font-size="10.5" fill="#1873A8">optional for Resolved. The user sees it.</text>
+      </svg>
+    </div>
+
+        <h3>What the user sees in each state</h3>
+    <p class="mini" style="margin:0 0 10px">The end user never sees anything from Jira or the word “AI”: they see the <b>incident number <code>#n</code></b> (sequential per organization, unique) and the status under these names.</p>
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:190px">State (agent side)</th><th style="width:190px">What the user sees in My Queries</th><th>What the user can do</th></tr></thead>
+        <tbody>
+          <tr><td><span class="st st-ia">Resolved by AI</span></td><td><b>Resolved by the assistant</b></td><td>Only read the conversation (opens the side panel). No actions.</td></tr>
+          <tr><td><span class="st st-pend">Pending</span></td><td>Pending</td><td>Read the conversation and its summary. There is no ticket yet, so there is no comment thread.</td></tr>
+          <tr><td><span class="st st-rev">In Review</span> and <span class="st st-jira">Ticket Created in Jira</span></td><td>In Review (the user can't tell it was escalated)</td><td><b>Comment</b> in the panel (text; Enter sends, Shift+Enter adds a line) and read the agent's comments, with their full name and the <b>Agent</b> chip, and their attachments.</td></tr>
+          <tr><td><span class="st st-res">Resolved</span> · <span class="st st-rec">Rejected</span> · <span class="st st-ret">Returned</span></td><td>Resolved / Rejected / Returned (My Queries filters)</td><td>Read the closing comment (reason, with attachments if any). <b>The thread is closed</b>: there is no composer, and no way to reply from the platform.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Who can change an incident (roles)</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th style="width:190px">Role</th><th>On an incident they can…</th></tr></thead>
+        <tbody>
+          <tr><td><span class="b b-agente">Agent</span> (Support Agent)</td><td><b>The only role that changes state.</b> Take and pick back up cases, comment (only the assigned agent), log time (any agent with access to the client), escalate to Jira, resolve, reject and return. Everything limited to the clients assigned to them. Sees the Inbox and “All tickets”.</td></tr>
+          <tr><td><span class="b b-usuario">End user</span></td><td>Chat with the assistant, see <b>their</b> queries, and comment on their own ticket while it is open. With the <b>manager</b> flag they also see, <b>read-only</b>, the queries of their whole company (“Scope” selector, Author chip, panel with no composer or actions).</td></tr>
+          <tr><td><span class="b b-admin">Tenant Admin</span></td><td><b>Cannot take or change the state of tickets or escalations</b> (the API denies it). Manages users, companies, the bot, Jira and external people, and maintains the KB.</td></tr>
+          <tr><td><span class="b b-kb">KB Manager</span></td><td>Uploads, deletes and connectors for KB documents (the Admin too). Does not take part in incidents.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>How the conversation is split and who gets notified</h3>
+    <div class="legend">
+      <i><span class="sw"></span> action that affects the incident</i>
+      <i><span class="sw d"></span> in-app notice (updates dot)</i>
+    </div>
+    <div class="diagbox">
+      <svg viewBox="0 0 1140 330" xmlns="http://www.w3.org/2000/svg" font-family="Sora, Montserrat, -apple-system, Segoe UI, sans-serif">
+        <defs>
+          <marker id="b1" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L8,3.5 z" fill="#5C7080"/></marker>
+          <marker id="b2" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L0,7 L8,3.5 z" fill="#C0392B"/></marker>
+        </defs>
+        <rect x="20" y="40" width="250" height="250" rx="12" fill="#F2F5F7" stroke="#A4B5C2" stroke-width="1.5"/>
+        <text x="145" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#2E3946">End user · portal</text>
+        <text x="145" y="96" text-anchor="middle" font-size="11" fill="#43596B">Chat with the assistant</text>
+        <text x="145" y="114" text-anchor="middle" font-size="10" fill="#5C7080">(one company per conversation; attachments)</text>
+        <text x="145" y="150" text-anchor="middle" font-size="11" fill="#43596B">My Queries · panel</text>
+        <text x="145" y="168" text-anchor="middle" font-size="10" fill="#5C7080">status, summary, conversation,</text>
+        <text x="145" y="182" text-anchor="middle" font-size="10" fill="#5C7080">comments with the agent's name</text>
+        <text x="145" y="218" text-anchor="middle" font-size="11" fill="#43596B">Red dot + counter</text>
+        <text x="145" y="236" text-anchor="middle" font-size="10" fill="#5C7080">in the menu, home and card</text>
+        <text x="145" y="270" text-anchor="middle" font-size="10" fill="#5C7080">no email · no Jira · no “AI”</text>
+
+        <rect x="440" y="40" width="260" height="250" rx="12" fill="#E7F1F8" stroke="#1873A8" stroke-width="1.5"/>
+        <text x="570" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#1873A8">Incident (#n)</text>
+        <text x="570" y="96" text-anchor="middle" font-size="11" fill="#43596B">State + comment thread</text>
+        <text x="570" y="114" text-anchor="middle" font-size="10" fill="#5C7080">comments with attachments (up to 5)</text>
+        <text x="570" y="150" text-anchor="middle" font-size="11" fill="#43596B">Logged Time</text>
+        <text x="570" y="168" text-anchor="middle" font-size="10" fill="#5C7080">entries per agent / external person</text>
+        <text x="570" y="182" text-anchor="middle" font-size="10" fill="#5C7080">leg before / after Jira</text>
+        <text x="570" y="218" text-anchor="middle" font-size="11" fill="#43596B">Update marks</text>
+        <text x="570" y="236" text-anchor="middle" font-size="10" fill="#5C7080">for the user and for the agent</text>
+
+        <rect x="870" y="40" width="250" height="250" rx="12" fill="#FDF1E4" stroke="#C2610A" stroke-width="1.5"/>
+        <text x="995" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#C2610A">Agent · Inbox</text>
+        <text x="995" y="96" text-anchor="middle" font-size="11" fill="#43596B">Chat column (read-only)</text>
+        <text x="995" y="114" text-anchor="middle" font-size="10" fill="#5C7080">bot history, collapsible</text>
+        <text x="995" y="150" text-anchor="middle" font-size="11" fill="#43596B">Comments + single composer</text>
+        <text x="995" y="168" text-anchor="middle" font-size="10" fill="#5C7080">attachments, drag &amp; drop</text>
+        <text x="995" y="218" text-anchor="middle" font-size="11" fill="#43596B">Right-hand cards</text>
+        <text x="995" y="236" text-anchor="middle" font-size="10" fill="#5C7080">Logged Time · Actions</text>
+        <text x="995" y="270" text-anchor="middle" font-size="10" fill="#5C7080">Resolved · Reject · Return · Jira</text>
+
+        <path d="M270,120 L436,120" fill="none" stroke="#5C7080" stroke-width="1.6" marker-end="url(#b1)"/>
+        <text x="280" y="108" font-size="10.5" fill="#2E3946">the user comments</text>
+        <path d="M866,100 L704,100" fill="none" stroke="#5C7080" stroke-width="1.6" marker-end="url(#b1)"/>
+        <text x="716" y="88" font-size="10.5" fill="#2E3946">comment / closing</text>
+        <path d="M866,176 L704,176" fill="none" stroke="#5C7080" stroke-width="1.6" marker-end="url(#b1)"/>
+        <text x="716" y="164" font-size="10.5" fill="#2E3946">logs time</text>
+        <path d="M436,246 L274,246" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#b2)"/>
+        <text x="290" y="262" font-size="10.5" fill="#C0392B">update for the user</text>
+        <path d="M704,246 L866,246" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#b2)"/>
+        <text x="716" y="262" font-size="10.5" fill="#C0392B">update for the agent</text>
       </svg>
     </div>
 
@@ -160,43 +246,43 @@
           <tr>
             <td><span class="st st-pend">Pending</span></td>
             <td><span class="b b-bot">bot</span> automatic</td>
-            <td>“Escalations that have not been taken.” Born when the bot cannot resolve it and the user accepts its creation, or when the user asks for a human.</td>
+            <td>“Escalations that have not been taken.” Born when the bot cannot resolve it and the user accepts its creation, or when the user asks for a human. It is born with its <b>incident number <code>#n</code></b> and the <b>company</b> chosen in that conversation.</td>
             <td>“Carlos reports that the POS isn't printing receipts. The bot can't resolve it and escalates automatically after 3 failed attempts. No agent has taken it from the Inbox yet.”</td>
           </tr>
           <tr>
             <td><span class="st st-rev">In Review</span></td>
             <td><span class="b b-agente">agent</span></td>
-            <td>“Escalations taken by an agent but still in the process of resolution” — not yet resolved, rejected, or returned. It is also the state of a case escalated to Jira that another agent <b>picked back up</b>.</td>
+            <td>“Escalations taken by an agent but still in the process of resolution” — not yet resolved, rejected, or returned. It is the state in which the agent <b>comments, logs time and decides</b>. It is also the state of a case escalated to Jira that another agent <b>picked back up</b>.</td>
             <td>“María can't access the billing system… Agent Juan takes it from the Inbox and is investigating the case.”</td>
           </tr>
           <tr>
             <td><span class="st st-ret">Returned</span></td>
             <td><span class="b b-agente">agent</span></td>
-            <td>“If the incident can't move forward because it requires an action from the user who reported it, it changes state to <i>Returned</i>.” Today it is a <b>terminal</b> state (it closes the ticket with its resolution time); the user sees the <b>return reason</b> in My Queries. There is no automatic or manual return to In Review.</td>
-            <td>The agent needs a piece of data or a step from the user and explains the reason in the “Return” text box.</td>
+            <td>“If the incident can't move forward because it requires an action from the user who reported it, it changes state to <i>Returned</i>.” It is a <b>terminal</b> state: it closes the ticket. The user sees the <b>reason</b> (and attachments) as the last comment in My Queries. There is no return to In Review and no composer to reply.</td>
+            <td>The agent needs a piece of data or a step from the user and explains it in the closing comment of “Return”.</td>
           </tr>
           <tr>
             <td><span class="st st-res">Resolved</span></td>
             <td><span class="b b-agente">agent</span></td>
-            <td>“The agent resolved the ticket.” It can close a new case or one escalated to Jira that they picked back up; in that case the resolution time is the total (before + after escalating). Adds to the “Resolved this month / today” of whoever closes it.</td>
-            <td>“A user couldn't reset their password. The agent helps them directly via chat, with no need to create a ticket in Jira, and marks the case as resolved.”</td>
+            <td>“The agent resolved the ticket.” It can close a new case or one escalated to Jira that they picked back up; the resolution time is the sum of the logged time. Adds to the “Resolved this month / today” of whoever closes it. It can carry an optional closing comment with attachments.</td>
+            <td>“A user couldn't reset their password. The agent helps them directly and marks the case as resolved, with a comment the user reads in My Queries.”</td>
           </tr>
           <tr>
             <td><span class="st st-rec">Rejected</span></td>
             <td><span class="b b-agente">agent</span></td>
-            <td>“For cases where no action of any kind applies (hallucinations or topics that don't correspond).”</td>
+            <td>“For cases where no action of any kind applies (hallucinations or topics that don't correspond).” It requires a reason, which is stored as a comment on the case.</td>
             <td>“A user escalates a query about the weather because the bot misunderstood the question. An agent reviews the case and rejects it because it's not an actual system issue.”</td>
           </tr>
           <tr>
             <td><span class="st st-ia">Resolved by AI</span></td>
             <td><span class="b b-bot">bot</span> / timer</td>
-            <td>“Resolved by the BOT/AI Agent.” <b>Terminal</b> state of a query that never turned into an incident. Requires no action from the user.</td>
+            <td>“Resolved by the BOT/AI Agent.” <b>Terminal</b> state of a query that never turned into an incident. Requires no action from the user. On the user side it is called <b>“Resolved by the assistant”</b>.</td>
             <td>“A user asks about opening hours. The bot answers correctly from the knowledge base and the user confirms it helped — it never reaches an agent.”</td>
           </tr>
           <tr>
             <td><span class="st st-jira">Ticket Created in Jira</span></td>
             <td><span class="b b-agente">agent</span> approves</td>
-            <td>The agent can't resolve it and approves routing it to the external ticketing platform. <b>It is an open state, not terminal</b>: the case sits unowned in the Inbox waiting for an agent with access to the client to <b>pick it back up</b> and close it. The name was chosen to be <b>tool-independent</b> (it replaced “Escalated to Ticket”). The user is shown it as <i>In Review</i>.</td>
+            <td>The agent can't resolve it and approves routing it to the external ticketing platform, after reviewing the preview. <b>It is an open state, not terminal</b>: the case sits unowned in the Inbox waiting for an agent with access to the client to <b>pick it back up</b> and close it. The name was chosen to be <b>tool-independent</b> (it replaced “Escalated to Ticket”). The user is shown it as <i>In Review</i>, with no Jira id or link.</td>
             <td>“A user reports that the inventory system is down for their entire store. The agent can't resolve it directly and approves creating a ticket in Jira for IT to handle.”</td>
           </tr>
         </tbody>
@@ -211,16 +297,18 @@
           <tr><td>Open chat</td><td><span class="st st-ia">Resolved by AI</span></td><td><span class="b b-bot">bot</span> + user</td><td>The user answers <b>Yes</b> to “was this helpful?”</td><td>Only if <b>no</b> escalation occurred and the answer came from the KB. A closed ticket is logged in the inbox.</td></tr>
           <tr><td>Open chat</td><td><span class="st st-ia">Resolved by AI</span></td><td>timer</td><td>Doesn't answer the helpfulness question</td><td><b>45 min</b> → closes, clears context, and <b>assumes it was helpful</b>. (An earlier source set <b>1 minute</b> — see the timer note.)</td></tr>
           <tr><td>Open chat</td><td><span class="st st-ia">Resolved by AI</span></td><td>timer</td><td>Inactivity in the chat window</td><td><b>60 min</b> → closes and clears history; <b>if there was a KB match</b> it's treated as resolved by the bot.</td></tr>
-          <tr><td>Open chat</td><td><span class="st st-pend">Pending</span></td><td><span class="b b-bot">bot</span></td><td>3 failed KB attempts</td><td>Automatic escalation with reason <code>MAX_ATTEMPTS</code>, attaching an AI summary with the full history. <b>The chat closes at that exact moment</b> and the helpfulness question is not asked.</td></tr>
+          <tr><td>Open chat</td><td><span class="st st-pend">Pending</span></td><td><span class="b b-bot">bot</span></td><td>3 failed KB attempts</td><td>Automatic escalation with reason <code>MAX_ATTEMPTS</code>, attaching an AI summary with the full history. The <code>#n</code> number is assigned and the conversation's company is stamped. <b>The chat closes at that exact moment</b> and the helpfulness question is not asked.</td></tr>
           <tr><td>Open chat</td><td><span class="st st-pend">Pending</span></td><td><span class="b b-usuario">user</span></td><td>Explicitly asks to speak with a human</td><td>Same effect: immediate chat closure + entry into the queue.</td></tr>
           <tr><td>Open chat</td><td><span class="st st-pend">Pending</span></td><td><span class="b b-bot">bot</span></td><td>Critical keyword detected</td><td>Safety net ahead of the LLM: escalates immediately.</td></tr>
-          <tr><td><span class="st st-pend">Pending</span></td><td><span class="st st-rev">In Review</span></td><td><span class="b b-agente">agent</span></td><td><b>Take Case</b> button</td><td><b>First click wins.</b> It shows “Taken by &lt;agent name&gt;”; the second agent sees the error and the button updates. Can only be taken if the client is assigned to them: otherwise they get a 403 (and that check runs <b>before</b> the “already taken” notice, so it doesn't reveal who has it).</td></tr>
-          <tr><td><span class="st st-rev">In Review</span></td><td><span class="st st-res">Resolved</span></td><td><span class="b b-agente">agent</span></td><td><b>Resolved</b> button</td><td>Requires resolution time. Does not open a text box.</td></tr>
-          <tr><td><span class="st st-rev">In Review</span></td><td><span class="st st-rec">Rejected</span></td><td><span class="b b-agente">agent</span></td><td><b>Reject</b> button</td><td>Requires resolution time. <b>The user does not receive an automatic notification</b>: communicating the reason is the agent's responsibility (<code>BR-034</code>).</td></tr>
-          <tr><td><span class="st st-rev">In Review</span></td><td><span class="st st-ret">Returned</span></td><td><span class="b b-agente">agent</span></td><td><b>Return</b> button → <b>Confirm Return</b></td><td>Opens a text box for the reason (mandatory, up to 2000 characters) and what the user needs to do. Requires resolution time. <b>Does not allow attachments.</b> Closes the ticket: the user sees the reason in My Queries but cannot reply from the platform. <span class="mark m-tbd">To be confirmed with product</span></td></tr>
-          <tr><td><span class="st st-rev">In Review</span></td><td><span class="st st-jira">Ticket Created in Jira</span></td><td><span class="b b-agente">agent</span></td><td><b>Approve and Create in Jira</b> button</td><td>Requires resolution time (&gt; 0). Creates the ticket with the organization's Jira fields, saves the reference and the time entered (“before escalating”), and <b>releases the case</b> (it ends up unowned). It does <b>not close</b> the incident or stamp a resolution date. It can be approved only once per incident (<code>BR-033</code>).</td></tr>
-          <tr><td><span class="st st-jira">Ticket Created in Jira</span></td><td><span class="st st-rev">In Review</span></td><td><span class="b b-agente">agent</span></td><td><b>Take Case</b> button (pickup)</td><td>Any agent with access to the client, <b>including whoever escalated it</b>. Same atomic claim as Pending: first click wins. Keeps the Jira number. Only offers Resolved / Reject / Return, with a new resolution time (&gt; 0). Pickup is manual: the agent learns outside the platform that Jira moved forward.</td></tr>
-          <tr><td><span class="st st-rev">In Review</span> <small>(picked back up)</small></td><td><span class="st st-res">Resolved</span> / <span class="st st-rec">Rejected</span> / <span class="st st-ret">Returned</span></td><td><span class="b b-agente">agent</span></td><td>Closing buttons</td><td>The saved resolution time is the <b>total</b>: time before escalating + time entered on closing. The case counts as <i>escalated</i> for whoever escalated it and as closed for whoever closed it.</td></tr>
+          <tr><td><span class="st st-pend">Pending</span></td><td><span class="st st-rev">In Review</span></td><td><span class="b b-agente">agent</span></td><td><b>Take Case</b> button</td><td><b>First click wins.</b> It shows “Taken by &lt;agent name&gt;”; the second agent sees the error and the button updates. Can only be taken if the client is assigned to them: otherwise they get a 403 (and that check runs <b>before</b> the “already taken” notice, so it doesn't reveal who has it). Inherits the <code>#n</code> number. Only the Agent role can take cases.</td></tr>
+          <tr><td><span class="st st-rev">In Review</span></td><td><span class="st st-rev">In Review</span> <small>(no state change)</small></td><td><span class="b b-agente">agent</span></td><td><b>Logged Time</b> → add entry</td><td>Any agent with access to the client can log minutes and the date worked (and, when needed, on behalf of an external person). Only while the case is In Review. Each entry lands in the leg <i>before</i> or <i>after</i> Jira. See F14.</td></tr>
+          <tr><td><span class="st st-rev">In Review</span></td><td><span class="st st-rev">In Review</span> <small>(no state change)</small></td><td>assigned <span class="b b-agente">agent</span></td><td><b>Comment</b> button</td><td>Text comment and/or up to 5 attachments. The user sees it in their panel with the agent's name and the <b>Agent</b> chip, and gets an updates dot. See F13.</td></tr>
+          <tr><td><span class="st st-rev">In Review</span></td><td><span class="st st-res">Resolved</span></td><td><span class="b b-agente">agent</span></td><td><b>Resolved</b> button</td><td>Enabled only with logged time in the closing leg. Opens an <b>optional</b> comment box, with attachments. State, comment and attachments are saved in a single operation.</td></tr>
+          <tr><td><span class="st st-rev">In Review</span></td><td><span class="st st-rec">Rejected</span></td><td><span class="b b-agente">agent</span></td><td><b>Reject</b> button</td><td>Enabled only with logged time. The <b>reason is mandatory</b> (attachments optional) and is stored as a comment on the case. No email: the user finds out through the updates dot and the comment in My Queries (original <code>BR-034</code>: “no automatic notification”). <span class="mark m-tbd">To be confirmed with product</span></td></tr>
+          <tr><td><span class="st st-rev">In Review</span></td><td><span class="st st-ret">Returned</span></td><td><span class="b b-agente">agent</span></td><td><b>Return</b> button → <b>Confirm Return</b></td><td>Enabled only with logged time. <b>Mandatory</b> comment (up to 2000 characters: the reason and what the user needs to do), attachments optional. Closes the ticket: the user sees the reason in My Queries but cannot reply from the platform.</td></tr>
+          <tr><td><span class="st st-rev">In Review</span></td><td><span class="st st-jira">Ticket Created in Jira</span></td><td><span class="b b-agente">agent</span></td><td><b>Review and Create in Jira →</b> button</td><td>Enabled only with time logged <i>before Jira</i> (&gt; 0). Opens a read-only preview of the issue (title, labels, metadata and summary) and sends nothing until confirmed. On confirm, it creates the ticket with the organization's Jira fields, saves the reference and the time logged so far (“before escalating”), and <b>releases the case</b> (it ends up unowned). It does <b>not close</b> the incident or stamp a resolution date. It can be approved only once per incident (<code>BR-033</code>).</td></tr>
+          <tr><td><span class="st st-jira">Ticket Created in Jira</span></td><td><span class="st st-rev">In Review</span></td><td><span class="b b-agente">agent</span></td><td><b>Take Case</b> button (pickup)</td><td>Any agent with access to the client, <b>including whoever escalated it</b>. Same atomic claim as Pending: first click wins. Keeps the Jira number. Only offers Resolved / Reject / Return, and to enable them <i>new</i> time must be logged (the post-Jira leg). Pickup is manual: the agent learns outside the platform that Jira moved forward.</td></tr>
+          <tr><td><span class="st st-rev">In Review</span> <small>(picked back up)</small></td><td><span class="st st-res">Resolved</span> / <span class="st st-rec">Rejected</span> / <span class="st st-ret">Returned</span></td><td><span class="b b-agente">agent</span></td><td>Closing buttons</td><td>The saved resolution time is the <b>total</b> of the time entries: those from before escalating plus the later ones, whoever logged them. The case counts as <i>escalated</i> for whoever escalated it and as closed for whoever closed it.</td></tr>
           <tr><td colspan="5" style="background:#fafbfc;color:var(--ink3);font-size:12.5px"><b>No documented transition for:</b> reopening a closed incident, cancellation by the user, reassignment between agents, and returning from <span class="st st-rec">Rejected</span> to the queue. <span class="mark m-tbd">TBD</span> — don't invent it.</td></tr>
         </tbody>
       </table>
@@ -311,48 +399,49 @@
     </details>
 
     <details class="flowcard">
-      <summary class="fh"><span class="fh-row"><h5>F4 · Handling and direct resolution</h5><span class="mark m-open">No in-app communication</span></span></summary>
+      <summary class="fh"><span class="fh-row"><h5>F4 · Handling and direct resolution</h5><span class="mark m-imp">Implemented</span></span></summary>
       <div class="fb">
         <div class="chain">
           <div class="n"><b>Actor</b><span class="b b-agente">Agent</span></div><div class="a">→</div>
-          <div class="n"><b>Trigger</b>Reviews the taken case</div><div class="a">→</div>
-          <div class="n"><b>Outside the app</b>Contacts via Slack / email</div><div class="a">→</div>
-          <div class="n"><b>System</b>Requires resolution time</div><div class="a">→</div>
+          <div class="n"><b>Trigger</b>Opens the taken case</div><div class="a">→</div>
+          <div class="n"><b>Agent</b>Comments and logs time</div><div class="a">→</div>
+          <div class="n"><b>System</b>Enables the actions</div><div class="a">→</div>
           <div class="n"><b>Result</b><span class="st st-res">Resolved</span></div>
         </div>
         <div class="frow"><div class="lab">Steps</div><div><ol>
-          <li>Opens the incident: in the Inbox the detail shows in a panel next to the list; in “All tickets” it opens as a <b>side panel</b> over the list (closed with ✕, clicking outside, or Esc).</li>
-          <li>Reads the user's <b>literal query</b> and the <b>AI summary</b>, plus priority, category, module, client, and contact.</li>
-          <li>If they need to talk to the user, they do it <b>outside the platform</b> (Slack or email).</li>
-          <li>Fills in the <b>resolution time</b> (hours and minutes) and marks it <b>Resolved</b>.</li>
+          <li>Opens the incident: in the Inbox the detail is a two-column “cockpit” (conversation column on the left; <b>Logged Time</b> and <b>Actions</b> cards on the right). A header with compact indicators summarizes the queue. In “All tickets” it opens as a <b>side panel</b> (closes with ✕, a click outside or Esc; a drag that starts inside and ends outside does not close it).</li>
+          <li>Reads the user's <b>literal query</b>, the <b>bot summary</b>, priority, category, module, client and contact. The conversation history with the bot is collapsible (collapsed by default when comments already exist).</li>
+          <li>If they need to talk to the user, they use the <b>single composer</b> at the bottom to leave a comment with attachments (F13). The user sees it in My Queries.</li>
+          <li>Logs their time in the <b>Logged Time</b> card (F14). While no time is logged, the actions are disabled and the hint “Load time to enable the actions” shows.</li>
+          <li>Marks <b>Resolved</b>, with an optional closing comment and attachments.</li>
         </ol></div></div>
         <div class="frow"><div class="lab">Rules</div><div><ul>
-          <li>Resolution time is <b>mandatory</b> for any of the closing actions.</li>
-          <li>Resolved adds to the “Resolved this month” and “Resolved today” of the agent who closes it. The “resolved with workaround” variant was <b>removed</b>.</li>
-          <li>Time is entered with a clock-style selector (0–99 h, 0–59 min); the closing buttons stay disabled at 0 h 00 min.</li>
-          <li>After every CTA the screen reloads so the action is reflected in the metrics.</li>
+          <li><b>Logged time is the condition</b> for Resolved, Reject, Return and Jira; it is no longer entered “on the spot” with a picker next to the buttons: it is logged beforehand as entries in the Logged Time card, and the leg matters (see F14).</li>
+          <li>Resolved adds to the closing agent's “Resolved this month” and “Resolved today”. The “resolved with workaround” variant was <b>removed</b>.</li>
+          <li>State + closing comment + attachments are saved <b>atomically</b>: if an attachment fails, the state doesn't change.</li>
+          <li>After each action the screen refreshes so it impacts the metrics.</li>
+          <li>The “Approve and create in GitHub” button and the “Tickets pending approval” card no longer exist.</li>
         </ul></div></div>
-        <div class="frow"><div class="lab">Limit</div><div><p class="mini" style="color:var(--bad)">The definition of Resolved says “the agent helps them directly via chat,” but <b>that chat doesn't exist on the platform</b>. In practice the agent can only log hours and change the state. Decision from 08/19: out of scope for V1, documented here.</p></div></div>
       </div>
     </details>
 
     <details class="flowcard">
-      <summary class="fh"><span class="fh-row"><h5>F5 · Return to the user</h5><span class="mark m-open">No in-app reply</span></span></summary>
+      <summary class="fh"><span class="fh-row"><h5>F5 · Return to the user</h5><span class="mark m-imp">Implemented</span></span></summary>
       <div class="fb">
         <div class="chain">
           <div class="n"><b>Actor</b><span class="b b-agente">Agent</span></div><div class="a">→</div>
           <div class="n"><b>Trigger</b>Needs something from the user</div><div class="a">→</div>
-          <div class="n"><b>System</b>Reason text box</div><div class="a">→</div>
+          <div class="n"><b>System</b>Mandatory comment + attachments</div><div class="a">→</div>
           <div class="n"><b>System</b>“Confirm Return”</div><div class="a">→</div>
-          <div class="n"><b>Result</b><span class="st st-ret">Returned</span></div>
+          <div class="n"><b>Result</b><span class="st st-ret">Returned</span> + update for the user</div>
         </div>
         <div class="frow"><div class="lab">Rules</div><div><ul>
-          <li>It's the <b>only</b> agent CTA that opens a text box — to explain the reason for the return and what the user needs to do. <b>Does not allow file attachments.</b></li>
-          <li>The user <b>has no way to act or reply</b> from the platform.</li>
-          <li>The reason is mandatory (up to 2000 characters), and so is the resolution time.</li>
-          <li><span class="st st-ret">Returned</span> is a <b>terminal</b> state in the platform: it closes the ticket. In My Queries the user sees it under the <b>Returned</b> filter, with the <b>return reason</b>. There is no transition back to <span class="st st-rev">In Review</span>; if the user replies through Slack or email, the conversation continues outside the desk.</li>
+          <li>“Return” opens the same closing box as Reject and Resolved. The <b>reason is mandatory</b> (up to 2000 characters) and the agent <b>can attach files</b> (images, videos or documents; up to 5). Logged time is needed to enable the button.</li>
+          <li>The reason is stored as a comment on the case, together with the state change, in a single operation.</li>
+          <li>The user gets an <b>updates dot</b>; in My Queries they see it under the <b>Returned</b> filter, with the <b>reason</b> and attachments. They <b>cannot reply from the platform</b>: the thread is closed.</li>
+          <li><span class="st st-ret">Returned</span> is a <b>terminal</b> state: it closes the ticket. There is no transition back to <span class="st st-rev">In Review</span>; if the user replies on Slack or mail, the conversation continues outside the help desk.</li>
         </ul></div></div>
-        <div class="frow"><div class="lab">Open items</div><div><p class="mini"><span class="mark m-tbd">To be confirmed with product</span> The previous version of this site documented that the agent manually moved the incident back to In Review; in the current code, the return closes the ticket. The <b>“Confirm Return”</b> button is red, and it was decided to change it to <b>green</b> for semantic consistency with other confirmation CTAs <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-566" target="_blank">LABS-566</a>. <span class="mark m-draft">Draft</span></p></div></div>
+        <div class="frow"><div class="lab">Pending</div><div><p class="mini"><span class="mark m-tbd">To be confirmed with product</span> What happens when the user does need to answer: today the return closes the case and there is no in-app way to reopen it. The <b>“Confirm Return”</b> button was red and it was decided to make it <b>green</b> for consistency <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-566" target="_blank">LABS-566</a>; the current color was not verified. <span class="mark m-draft">Draft</span></p></div></div>
       </div>
     </details>
 
@@ -362,13 +451,13 @@
         <div class="chain">
           <div class="n"><b>Actor</b><span class="b b-agente">Agent</span></div><div class="a">→</div>
           <div class="n"><b>Trigger</b>The case doesn't apply</div><div class="a">→</div>
-          <div class="n"><b>System</b>Asks for resolution time</div><div class="a">→</div>
-          <div class="n"><b>Result</b><span class="st st-rec">Rejected</span> · no notification</div>
+          <div class="n"><b>System</b>Mandatory reason + logged time</div><div class="a">→</div>
+          <div class="n"><b>Result</b><span class="st st-rec">Rejected</span> · no email</div>
         </div>
         <div class="frow"><div class="lab">Rules</div><div><ul>
           <li>Applies to “cases where no action of any kind applies (hallucinations or topics that don't correspond).”</li>
-          <li><code>BR-034</code> — <i>“If the agent rejects the ticket, the user does not receive an automatic notification. The agent is responsible for communicating the reason.”</i> This rule is what makes an external channel necessary.</li>
-          <li>Does not open a text box. Resolution time is still mandatory.</li>
+          <li><code>BR-034</code> — <i>“If the agent rejects the ticket, the user does not receive an automatic notification. The agent is responsible for communicating the reason.”</i> Today the reason is a <b>mandatory closing comment</b> (attachments optional), visible in My Queries with an updates dot; <b>no email is sent</b>. <span class="mark m-tbd">To be confirmed with product</span> whether the original rule still stands as written.</li>
+          <li>Opens the closing box and requires logged time to enable the button.</li>
         </ul></div></div>
       </div>
     </details>
@@ -446,68 +535,164 @@
     </details>
 
     <details class="flowcard">
-      <summary class="fh"><span class="fh-row"><h5>F10 · Attachments</h5><span class="mark m-open">Partial</span></span></summary>
+      <summary class="fh"><span class="fh-row"><h5>F10 · Attachments</h5><span class="mark m-imp">Implemented</span> <span class="mark m-open">The bot doesn't read the content</span></span></summary>
       <div class="fb">
-        <div class="frow"><div class="lab">What was requested</div><div><p><b>Ideal:</b> being able to upload and <b>paste</b> images at any time, with the bot reading and interpreting them as one more tool for resolution. <b>Minimum acceptable:</b> allow uploading files without the bot using them, but have them stay attached to the incident and visible in its detail view. Requested by the Business Solutions team as vital to selling the desk as a product <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-515" target="_blank">LABS-515</a>.</p></div></div>
-        <div class="frow"><div class="lab">What exists today</div><div><ul>
-          <li>The user can attach <b>from the first contact</b> (before their first message), with the <code>+</code> button or by <b>pasting</b> an image/file from the clipboard.</li>
-          <li>Formats: images (jpeg, png, webp, up to 5 MB) and short videos (mp4, webm, up to 25 MB), stored in a private bucket.</li>
-          <li>The agent <b>sees the attachments</b> next to the message that sent them in the Inbox, and the full list in the ticket detail. <b>They don't travel to Jira.</b></li>
-          <li><b>The bot does not interpret images</b> (attachments accompany the history but are not read), not even screenshots of content that's already in the KB itself.</li>
-          <li>The agent <b>cannot attach</b> anything when returning or resolving <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-516" target="_blank">LABS-516</a>.</li>
+        <div class="frow"><div class="lab">What was asked</div><div><p><b>Ideal:</b> always be able to upload and <b>paste</b> files, and have the bot read and interpret them as one more tool for resolving. <b>Minimum acceptable:</b> allow uploading files without the bot using them, but have them attached to the incident and visible in the detail. Requested by the Business Solutions team as vital to sell the help desk as a product <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-515" target="_blank">LABS-515</a>.</p></div></div>
+        <div class="frow"><div class="lab">What exists</div><div><ul>
+          <li><b>User:</b> attaches <b>from the first contact</b> (before their first message), with the <code>+</code> button or by <b>pasting</b> from the clipboard. The chat accepts the <b>same types and limits</b> as the agent's comments: images (up to 5 MB), short videos (up to 25 MB) and documents (PDF, TXT, CSV, DOCX, XLSX; up to 10 MB), shown as chips. SVG, HTML and executables are rejected.</li>
+          <li><b>The bot knows there are attachments</b> but <b>does not read their content</b>: it confirms “I received N file(s)”, says it can't read them and points to an agent. On escalation it adds a notice so the agent knows the attachments reach them.</li>
+          <li><b>Agent:</b> sees the user's attachments next to the message that sent them and in the ticket detail, and <b>can attach</b> to their comments and to the closing comments (Resolved, Reject, Return): up to 5 per comment, with status chips (uploading / ready / error), drag and drop, and the send button disabled while uploading.</li>
+          <li><b>The user sees the agent's attachments:</b> images and videos as thumbnails, PDFs as a link, and other types as a download, inside each comment in the My Queries panel. They also see thumbnails of what they sent in each message. My Queries cards show an attachment counter.</li>
+          <li><b>They don't travel to Jira</b>: in the issue, a comment with only attachments shows as “[N attachments]”.</li>
+          <li>Everything is stored in a private bucket; each file opens only through a temporary link, and the end user only reaches those of their own tickets (or, with the manager flag, their company's, read-only).</li>
         </ul></div></div>
-        <div class="frow"><div class="lab">Rule that is defined</div><div><p class="mini">Every attachment must record <b>who uploaded it</b> and be visible to <b>any role with permission to view that incident or query</b>. Not yet verifiable.</p></div></div>
+        <div class="frow"><div class="lab">Pending</div><div><p class="mini">The user's comment in the My Queries panel is <b>text only</b> (the user's composer does not attach). The bot interpreting images still doesn't exist <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-515" target="_blank">LABS-515</a>. The request to attach when returning or resolving <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-516" target="_blank">LABS-516</a> is covered by the closing comments.</p></div></div>
       </div>
     </details>
 
     <details class="flowcard">
-      <summary class="fh"><span class="fh-row"><h5>F11 · Routing to Jira</h5><span class="mark m-imp">Implemented</span></span></summary>
+      <summary class="fh"><span class="fh-row"><h5>F11 · Escalation to Jira</h5><span class="mark m-imp">Implemented</span></span></summary>
       <div class="fb">
         <div class="chain">
           <div class="n"><b>Actor</b><span class="b b-agente">Agent</span></div><div class="a">→</div>
-          <div class="n"><b>Trigger</b>“Approve and Create in Jira” with resolution time</div><div class="a">→</div>
-          <div class="n"><b>System</b>Uses the organization's Jira config</div><div class="a">→</div>
+          <div class="n"><b>Trigger</b>“Review and Create in Jira” with logged time</div><div class="a">→</div>
+          <div class="n"><b>System</b>Issue preview</div><div class="a">→</div>
+          <div class="n"><b>Agent</b>Confirms</div><div class="a">→</div>
           <div class="n"><b>System</b>Creates the issue, saves number and time, releases the case</div><div class="a">→</div>
           <div class="n"><b>Result</b><span class="st st-jira">Ticket Created in Jira</span> · open</div>
         </div>
         <div class="frow"><div class="lab">Rules</div><div><ul>
-          <li><code>BR-033</code> — the Jira issue is created only when the agent approves, with the complete fields.</li>
-          <li><b>Escalating is not closing.</b> The ticket moves to <i>Ticket Created in Jira</i>, stays <b>unowned</b>, and has no final time or resolution date. The time entered on approval is saved separately as “time before escalating”. Approving without a time &gt; 0 is rejected.</li>
-          <li><b>Per-organization configuration.</b> Jira base URL, project key, email and API token belong to each organization, are entered by the Superadmin when creating or editing the organization, and are optional on creation. The issue type is always <i>Story</i>. If anything is missing on approval, the issue is not created and the agent sees an error modal (static ES/EN text, not Jira's raw message).</li>
-          <li>Config validations: the URL must start with <code>https://</code> and not end in <code>/</code>; the project key is normalized to uppercase (2–10 alphanumeric characters, starting with a letter); the email must be a valid format; the token is stored encrypted and never shown (when editing, leaving it empty does not change it).</li>
-          <li>The issue body follows the <b>User Story</b> format (role, need, context, acceptance criteria and out of scope), built from the ticket's fields and the AI summary.</li>
+          <li><code>BR-033</code> — the Jira issue is created with the full fields only when the agent approves.</li>
+          <li><b>Enabled with time logged before Jira.</b> The button requires entries in the earlier leg (or not-yet-escalated) with a total &gt; 0; the accumulated time is stored separately as “time before escalating”.</li>
+          <li><b>Preview.</b> “Review and Create in Jira →” opens a read-only panel with the title, labels, metadata block and chat summary; <b>nothing is sent to Jira until confirmed</b>. The agent can adjust the title (summary).</li>
+          <li><b>Issue content.</b> The title is <code>[Company] Root cause – user &lt;id&gt;</code>; the description opens with an organization / company / user / root cause header (which reuses the bot summary, with no new model call) and follows the <b>User Story</b> format; it carries <code>tenant:</code> and <code>company:</code> labels. The number shown is the incident number <code>#n</code>.</li>
+          <li><b>Escalating is not closing.</b> The ticket moves to <i>Ticket Created in Jira</i>, becomes <b>unowned</b>, and has no final time or resolution date.</li>
+          <li><b>Per-organization configuration.</b> Jira base URL, project key, email and API token belong to each organization, are entered by the Superadmin and are optional at creation. The token is stored encrypted (AES-256-GCM) and never shown. The issue type is always <i>Story</i>. If anything is missing on approval, the issue is not created and the agent sees an error modal (static ES/EN text, without Jira's raw message).</li>
+          <li>Config validations: the URL must start with <code>https://</code> and not end in <code>/</code>; the project key is normalized to uppercase (2–10 alphanumeric characters, starts with a letter); the email must be validly formatted (when editing, leaving the token empty doesn't change it).</li>
           <li>If Jira rejects the priority because it has its own scheme (e.g. “Blocker” instead of “Highest”), the system tries alternative names and, if none works, creates the issue without a priority.</li>
-          <li>Next to the Jira button there is a disabled <b>“Approve and create in GitHub”</b> button (“Coming soon”), with no behavior yet.</li>
-          <li>This CTA <b>does not open a text box or allow attachments</b>.</li>
+          <li><b>The end user never sees the Jira id or link.</b> Only the agent does (for example, the “Jira key” in All tickets).</li>
         </ul></div></div>
-        <div class="frow"><div class="lab">Heads up</div><div><p class="mini"><b>Communication between the user and the agent happens outside the platform</b> (Slack, email, or another application) — there is no in-app chat. There is also no Jira webhook: the system <b>doesn't find out on its own</b> that Jira resolved the case (the webhook and the <i>DEV_COMPLETED</i> state were removed). Pickup is manual (F12).</p></div></div>
+        <div class="frow"><div class="lab">Heads-up</div><div><p class="mini">There is no Jira webhook: the system <b>doesn't find out on its own</b> that Jira resolved the case (the webhook and the <i>DEV_COMPLETED</i> state were removed). Pickup is manual (F12). To talk to the user during the escalation, the agent uses the case comments (F13) or external channels (Slack, mail).</p></div></div>
       </div>
     </details>
 
     <details class="flowcard">
-      <summary class="fh"><span class="fh-row"><h5>F12 · Picking back up a case escalated to Jira</h5><span class="mark m-imp">Implemented</span></span></summary>
+      <summary class="fh"><span class="fh-row"><h5>F12 · Pickup of an incident escalated to Jira</h5><span class="mark m-imp">Implemented</span></span></summary>
       <div class="fb">
         <div class="chain">
           <div class="n"><b>Actor</b><span class="b b-agente">Agent</span> with access to the client</div><div class="a">→</div>
           <div class="n"><b>Trigger</b>“Take Case” on a <span class="st st-jira">Ticket Created in Jira</span></div><div class="a">→</div>
           <div class="n"><b>System</b>Atomic claim, keeps the Jira number</div><div class="a">→</div>
-          <div class="n"><b>Agent</b>Enters a 2nd time and closes</div><div class="a">→</div>
+          <div class="n"><b>Agent</b>Logs new time and closes</div><div class="a">→</div>
           <div class="n"><b>Result</b><span class="st st-res">Resolved</span> / <span class="st st-rec">Rejected</span> / <span class="st st-ret">Returned</span></div>
         </div>
         <div class="frow"><div class="lab">Steps</div><div><ol>
           <li>The agent learns <b>outside the platform</b> that Jira resolved (or rejected) the case.</li>
-          <li>In the Inbox the case shows the <b>“Ticket Created in Jira”</b> badge and <b>Take Case</b> enabled. Any agent with access to the client can pick it back up, including whoever escalated it.</li>
-          <li>On pickup it moves to <span class="st st-rev">In Review</span> (“Ticket escalated to Jira — pending closure”): read-only fields, a link to the Jira issue and only <b>Resolved / Reject / Return</b>. It cannot be approved again or create a second issue.</li>
-          <li>The closing buttons stay disabled until a new time &gt; 0 is entered.</li>
-          <li>On closing, the saved resolution time is <b>time before escalating + time of this closing</b>; the later stretch is not saved separately.</li>
+          <li>In the Inbox the case shows with the <b>“Ticket Created in Jira”</b> badge and <b>Take Case</b> enabled. Any agent with access to the client can pick it up, including whoever escalated it.</li>
+          <li>On pickup it becomes <span class="st st-rev">In Review</span> (“Ticket escalated to Jira — pending closure”): link to the Jira issue and only <b>Resolved / Reject / Return</b>. It can't be approved again or create a second issue.</li>
+          <li>The closing buttons stay disabled until <i>new</i> time is logged (entries after Jira are the ones that count for the gate).</li>
+          <li>On closing, the saved resolution time is the <b>total</b> of all entries (before + after escalating). The closing comment follows the same rules as in a direct close.</li>
         </ol></div></div>
         <div class="frow"><div class="lab">Rules</div><div><ul>
           <li>If two agents try to pick it up at once, the first wins; the other sees “Taken by &lt;name&gt;”.</li>
-          <li><b>Metrics:</b> the case counts as <i>escalated</i> (“Escalated to Jira this month”) for whoever escalated it and as <i>resolved/rejected/returned</i> for whoever closes it. While it's in Jira it counts as open: it never adds to resolved.</li>
-          <li><b>My Queries:</b> the user sees it as <i>In Review</i> while it awaits pickup, and as Resolved / Rejected / Returned on closing.</li>
-          <li>Escalated cases from before this change were normalized: those that already had a resolution date became Resolved; open ones were left unowned and without “time before escalating” (that data had never been saved).</li>
+          <li><b>Metrics:</b> the case counts as <i>escalated</i> (“Escalated to Jira this month”) for whoever escalated it and as <i>resolved/rejected/returned</i> for whoever closes it. While it's in Jira it counts as open: it never adds as resolved. The time in My Performance sums only each agent's own entries.</li>
+          <li><b>My Queries:</b> the user sees it as <i>In Review</i> while it waits for pickup, and as Resolved / Rejected / Returned on closing.</li>
+          <li>Escalated cases that predate this change were normalized: those that already had a resolution date became Resolved; open ones were left unowned and without “time before escalating” (that data had never been stored).</li>
         </ul></div></div>
-        <div class="frow"><div class="lab">Reference</div><div><p class="mini"><a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-608" target="_blank">LABS-608</a> · merged to <code>develop</code> on Oct 1, 2026.</p></div></div>
+        <div class="frow"><div class="lab">Reference</div><div><p class="mini"><a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-608" target="_blank">LABS-608</a> · merged to <code>develop</code> on 10/01/2026.</p></div></div>
+      </div>
+    </details>
+
+    <details class="flowcard">
+      <summary class="fh"><span class="fh-row"><h5>F13 · Comments and agent ↔ user communication</h5><span class="mark m-imp">Implemented</span></span></summary>
+      <div class="fb">
+        <div class="chain">
+          <div class="n"><b>Actor</b>Assigned <span class="b b-agente">Agent</span></div><div class="a">→</div>
+          <div class="n"><b>Trigger</b>Writes in the case composer</div><div class="a">→</div>
+          <div class="n"><b>System</b>Saves comment + attachments</div><div class="a">→</div>
+          <div class="n"><b>System</b>Flags an update for the user</div><div class="a">→</div>
+          <div class="n"><b>Result</b>The user reads it in My Queries</div>
+        </div>
+        <div class="frow"><div class="lab">Steps</div><div><ol>
+          <li>The agent writes in the <b>single composer</b> at the bottom of the Inbox (“Comment”). They can attach up to 5 files (📎 button or drag and drop). The composer footer says the user sees the comment on the ticket.</li>
+          <li>The comment shows as a bubble in the <b>Comments</b> card and in the user's My Queries panel, with the <b>agent's full name</b> and the <b>Agent</b> chip. If the agent has no name, only “Agent” is shown.</li>
+          <li>The user can <b>reply</b> from the My Queries panel (text; Enter sends, Shift+Enter adds a line). Their comment flags an update for the agent who owns the case.</li>
+        </ol></div></div>
+        <div class="frow"><div class="lab">Rules</div><div><ul>
+          <li>Only the <b>assigned agent</b> or the ticket's owner user can comment; the manager only reads.</li>
+          <li>A comment can be attachments only. Maximum 2000 characters of text and 5 attachments.</li>
+          <li><b>Comments are no longer accepted</b> when the ticket is Resolved, Rejected, Returned or Ticket Created in Jira; there is no composer in those states.</li>
+          <li>This conversation is <b>asynchronous and in-app</b>: it is not a live chat and there is no email. Whether the user finds out depends on the updates dot (F15).</li>
+          <li>The closing comments for Resolved, Reject and Return are this same mechanism, atomic with the state change.</li>
+        </ul></div></div>
+        <div class="frow"><div class="lab">Pending</div><div><p class="mini"><span class="mark m-tbd">To be confirmed with product</span> Comments are the only agent → user channel inside the platform: the Inbox does not offer a separate Chat-Web reply. If the user needs live conversation, it still happens outside (Slack, mail).</p></div></div>
+      </div>
+    </details>
+
+    <details class="flowcard">
+      <summary class="fh"><span class="fh-row"><h5>F14 · Logged Time (per agent and per external person)</h5><span class="mark m-imp">Implemented</span></span></summary>
+      <div class="fb">
+        <div class="chain">
+          <div class="n"><b>Actor</b><span class="b b-agente">Agent</span> with access to the client</div><div class="a">→</div>
+          <div class="n"><b>Trigger</b>Adds an entry in “Logged Time”</div><div class="a">→</div>
+          <div class="n"><b>System</b>Saves date, minutes and leg; recomputes totals</div><div class="a">→</div>
+          <div class="n"><b>Result</b>The leg's actions are enabled</div>
+        </div>
+        <div class="frow"><div class="lab">Steps</div><div><ol>
+          <li>In the <b>Logged Time</b> card the agent adds an entry: <b>date worked</b> and <b>minutes</b>. The card header shows the total.</li>
+          <li>By default it is logged under their name (“Me”). With <b>“Log on behalf of”</b> they can enter the time of an <b>external person or AI agent</b> from the catalog the Admin maintains (“External People”); those rows carry the <b>External</b> badge.</li>
+          <li>The system stores the <b>leg</b>: before or after escalating to Jira (or “not escalated” if it never was).</li>
+          <li>Each agent can <b>edit or delete their own entries</b>; external rows can be corrected by any agent with access to the client.</li>
+        </ol></div></div>
+        <div class="frow"><div class="lab">Rules</div><div><ul>
+          <li><b>Relationship with the closing actions:</b> time is no longer a single number per ticket and is not entered on closing. The actions unlock per leg: <i>Jira</i> needs time before escalating (or not-escalated); <i>Resolved / Reject / Return</i> need time in the closing leg (or not-escalated). The time of <b>any</b> agent counts, not just your own. If you delete the leg's last entry, the actions lock again.</li>
+          <li>Time can only be logged while the case is <b>In Review</b> (assigned). The ticket's resolution time is the sum of all entries.</li>
+          <li><b>My Performance</b> sums only the time logged by the agent themselves, by date worked (there is an hours card and an own-minutes cell); <b>external time is excluded</b> from the agent's metrics.</li>
+          <li>“All tickets” shows the breakdown read-only: a “Time: Xh Ymin · N agents” summary that expands to a table per agent, minutes and date.</li>
+        </ul></div></div>
+      </div>
+    </details>
+
+    <details class="flowcard">
+      <summary class="fh"><span class="fh-row"><h5>F15 · Updates (red dot and counter)</h5><span class="mark m-imp">Implemented</span> <span class="mark m-open">In-app only</span></span></summary>
+      <div class="fb">
+        <div class="chain">
+          <div class="n"><b>Event</b>Comment, closing or escalation</div><div class="a">→</div>
+          <div class="n"><b>System</b>Flags the incident for the other side</div><div class="a">→</div>
+          <div class="n"><b>System</b>Red dot + counter (every 60 s)</div><div class="a">→</div>
+          <div class="n"><b>User / Agent</b>Opens the item</div><div class="a">→</div>
+          <div class="n"><b>Result</b>Seen: the dot goes off</div>
+        </div>
+        <div class="frow"><div class="lab">What triggers an update</div><div><ul>
+          <li><b>For the user:</b> an agent comment, or a state change on their incident (for example In Review, Resolved, Rejected or Returned).</li>
+          <li><b>For the agent:</b> a new escalation in their queue, or a user comment on a case assigned to them.</li>
+          <li>Your own actions never flag you.</li>
+        </ul></div></div>
+        <div class="frow"><div class="lab">Where it shows</div><div><ul>
+          <li><b>Portal:</b> a dot on the home My Queries card, in the My Queries list, and a counter in the menu.</li>
+          <li><b>Agent:</b> dots in the Inbox and in All tickets, an “updates” strip in the Inbox, and a counter in the menu.</li>
+          <li>The counter refreshes on your own actions and every 60 seconds while the tab is visible. Opening the item marks it as seen.</li>
+        </ul></div></div>
+        <div class="frow"><div class="lab">Limit</div><div><p class="mini">It is a notice <b>inside the platform only</b>: no email and no push notifications. Tickets that existed before this feature are not flagged; escalations already in the queue do show as new.</p></div></div>
+      </div>
+    </details>
+
+    <details class="flowcard">
+      <summary class="fh"><span class="fh-row"><h5>F16 · Companies, incident number and manager view</h5><span class="mark m-imp">Implemented</span></span></summary>
+      <div class="fb">
+        <div class="chain">
+          <div class="n"><b>Actor</b><span class="b b-usuario">User</span></div><div class="a">→</div>
+          <div class="n"><b>Trigger</b>Picks a company and types</div><div class="a">→</div>
+          <div class="n"><b>System</b>Stamps the company on the conversation</div><div class="a">→</div>
+          <div class="n"><b>Result</b>Incident <code>#n</code> of that company</div>
+        </div>
+        <div class="frow"><div class="lab">Rules</div><div><ul>
+          <li><b>One or several companies.</b> The Admin assigns the end user to one, several or <b>all</b> companies (with a primary one). If they have more than one, in the portal chat they choose <b>one company per conversation</b>; it is fixed from the first message and stamped on the history, the rating, the escalation, the ticket and the Jira issue.</li>
+          <li>The bot's KB search uses the <b>union</b> of the user's companies plus tenant-wide documents. What the agent sees still depends only on the clients assigned to them.</li>
+          <li><b>Incident number.</b> Each escalation gets a sequential number, unique per organization, which the ticket inherits when taken. <code>#n</code> shows in the Inbox, All tickets, My Performance, My Queries and the Jira issue (a single formatter). “All tickets” lets you search by number, id or text across the whole tenant.</li>
+          <li><b>Manager.</b> The Admin can mark an end user as a manager. That user sees in My Queries, <b>read-only</b>, the queries of their whole company: “Scope” selector, Author chip and a panel with no composer or actions (conversation, attachments and comments visible). Writing remains owner-only.</li>
+          <li>The FAQ is no longer part of the end-user portal (<code>/portal/faq</code> redirects to home); it remains available to KB Manager, Admin and Agent.</li>
+        </ul></div></div>
       </div>
     </details>
   </div>

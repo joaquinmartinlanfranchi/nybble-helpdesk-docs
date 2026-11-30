@@ -48,7 +48,7 @@
   <div class="wrap">
     <div class="crumb"><a href="index.html">Nybble AI Help Desk</a> · Guía Usuario</div>
     <h1>Guía rápida · Usuario <span class="b b-usuario" style="vertical-align:middle">usuario</span></h1>
-    <p>Cómo usar el chat de soporte, qué esperar cuando la IA no puede resolverte, y dónde seguir el estado de tu consulta. Pensada para tener abierta mientras usás la mesa, no para leer de punta a punta antes de empezar.</p>
+    <p>Cómo usar el chat de soporte, qué esperar cuando el asistente no puede resolverte, y dónde seguir el estado de tu consulta. Pensada para tener abierta mientras usás la mesa, no para leer de punta a punta antes de empezar.</p>
   </div>
 </header>
 
@@ -56,80 +56,100 @@
 
 <div class="callout c-info">
   <b>Lo primero que hay que saber</b>
-  El bot <b>solo responde con lo que encuentra en la Base de Conocimiento</b> de tu compañía. Si no encuentra nada relevante en 3 intentos, si detecta una palabra clave crítica, o si vos pedís explícitamente hablar con una persona, tu consulta se escala automáticamente a un operador humano — y el chat se cierra en ese mismo momento.
+  El asistente <b>solo responde con lo que encuentra en la Base de Conocimiento</b> de tu compañía. Si no encuentra nada relevante en 3 intentos, si detecta una palabra clave crítica, o si vos pedís explícitamente hablar con una persona, tu consulta se escala automáticamente a un operador humano — y el chat se cierra en ese mismo momento. Si le preguntás, el asistente te aclara que es un asistente automatizado.
 </div>
 
 <h3>Paso a paso</h3>
 <div class="steps" data-steps>
   <div class="steps-nav" role="tablist" aria-label="Pasos para usar el chat">
-    <button class="steps-tab is-active" role="tab" aria-selected="true" data-step="1"><span class="steps-tab-n">1</span>Hacer tu consulta</button>
-    <button class="steps-tab" role="tab" aria-selected="false" data-step="2"><span class="steps-tab-n">2</span>Confirmar si te sirvió</button>
-    <button class="steps-tab" role="tab" aria-selected="false" data-step="3"><span class="steps-tab-n">3</span>Si escala a un humano</button>
-    <button class="steps-tab" role="tab" aria-selected="false" data-step="4"><span class="steps-tab-n">4</span>Seguir tu caso</button>
-    <button class="steps-tab" role="tab" aria-selected="false" data-step="5"><span class="steps-tab-n">5</span>Si te la retornaron</button>
+    <button class="steps-tab is-active" role="tab" aria-selected="true" data-step="1"><span class="steps-tab-n">1</span>Ingresar y elegir compañía</button>
+    <button class="steps-tab" role="tab" aria-selected="false" data-step="2"><span class="steps-tab-n">2</span>Hacer tu consulta</button>
+    <button class="steps-tab" role="tab" aria-selected="false" data-step="3"><span class="steps-tab-n">3</span>Confirmar si te sirvió</button>
+    <button class="steps-tab" role="tab" aria-selected="false" data-step="4"><span class="steps-tab-n">4</span>Si escala a un humano</button>
+    <button class="steps-tab" role="tab" aria-selected="false" data-step="5"><span class="steps-tab-n">5</span>Seguir tu caso</button>
+    <button class="steps-tab" role="tab" aria-selected="false" data-step="6"><span class="steps-tab-n">6</span>Si te la retornaron</button>
   </div>
 
   <div class="steps-body">
   <div class="steps-panel is-active" role="tabpanel" data-step-panel="1">
-    <h5>Paso 1 · Hacer tu consulta <span class="b b-usuario">usuario</span></h5>
+    <h5>Paso 1 · Ingresar y elegir compañía <span class="b b-usuario">usuario</span></h5>
     <ol>
-      <li>Abrí el chat e iniciá sesión con tu usuario.</li>
-      <li>Escribí tu pregunta con el mayor detalle posible — cuanto más específica, mejor la búsqueda del bot en la Base de Conocimiento.</li>
-      <li>Podés adjuntar una imagen (jpeg, png o webp, hasta 5 MB) o un video corto (mp4 o webm, hasta 25 MB) con el botón <code>+</code> <b>desde el primer mensaje</b>, o <b>pegarla</b> directo en el chat. El operador la va a ver si tu consulta se escala; el bot, en cambio, no interpreta su contenido.</li>
+      <li>Iniciá sesión con tu usuario. Si tu cuenta la creó un administrador, <b>la primera vez te pide definir una clave nueva</b> (mínimo 8 caracteres) en <b>Mi perfil</b>; hasta que la cambies, el resto del menú queda deshabilitado.</li>
+      <li>El menú tiene <b>Inicio</b>, <b>Mis Consultas</b> y <b>Mi perfil</b> (tus datos, tu compañía asignada, la opción “Mostrar fuente del documento” y el cambio de clave).</li>
+      <li>Si tu cuenta está asignada a <b>más de una compañía</b> (o a todas), arriba del chat aparecen chips con tus compañías; la principal viene marcada con ★ y elegida por defecto. <b>Elegí la compañía de la consulta antes de mandar el primer mensaje</b>: queda fija para esa conversación (para cambiarla, iniciá otra) y el asistente busca en la Base de Conocimiento de esa compañía.</li>
+      <li>Si tenés una sola compañía, no ves el selector.</li>
     </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="2">
-    <h5>Paso 2 · Confirmar si te sirvió <span class="b b-usuario">usuario</span></h5>
+    <h5>Paso 2 · Hacer tu consulta <span class="b b-usuario">usuario</span></h5>
     <ol>
-      <li>Después de la primera respuesta del bot aparece un <b>botón rojo</b> para finalizar la conversación.</li>
-      <li>Al cerrar (con ese botón o con la ✕ del encabezado) te va a preguntar <b>"¿te sirvió la respuesta?"</b> con botones Sí / No.</li>
-      <li>Si contestás <b>Sí</b>, tu consulta queda <b>Resuelto por IA</b> y no requiere ninguna acción más de tu parte.</li>
-      <li>Si contestás <b>No</b>, la conversación se cierra de inmediato. Si no contestás nada, a los <b>45 minutos</b> el sistema asume que sí te sirvió y cierra la conversación igual.</li>
+      <li>Escribí tu pregunta con el mayor detalle posible — cuanto más específica, mejor la búsqueda del asistente en la Base de Conocimiento.</li>
+      <li>Podés adjuntar archivos con el botón <code>+</code> <b>desde el primer mensaje</b>, o <b>pegarlos</b> directo en el chat: hasta <b>3 por mensaje</b>. Imágenes (jpeg, png, webp) hasta 5 MB, videos (mp4, webm) hasta 25 MB y documentos (PDF, TXT, CSV, DOCX, XLSX) hasta 10 MB. Si un archivo no cumple, el chat te dice por qué.</li>
+      <li>El asistente confirma que <b>recibió</b> tus archivos, pero <b>no puede leer su contenido</b>: si tu consulta se escala, el operador sí los ve. Por eso conviene que también escribas el detalle en texto.</li>
     </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="3">
-    <h5>Paso 3 · Si el bot no puede resolverlo <span class="b b-usuario">usuario</span></h5>
+    <h5>Paso 3 · Confirmar si te sirvió <span class="b b-usuario">usuario</span></h5>
     <ol>
-      <li>Podés pedir <b>explícitamente hablar con un humano</b> en cualquier momento — escala de inmediato.</li>
-      <li>Si el bot falla 3 veces buscando en la Base de Conocimiento, escala solo.</li>
-      <li>En cualquiera de los dos casos, <b>el chat se cierra automáticamente</b> y <b>no</b> te pregunta si fue útil — un escalamiento ya es un cierre en sí mismo.</li>
-      <li>Tu consulta pasa a <b>Pendiente</b> en la cola de un operador y aparece enseguida en “Mis consultas recientes” del inicio.</li>
+      <li>Después de la primera respuesta del asistente aparece un <b>botón rojo</b> para finalizar la conversación.</li>
+      <li>Al cerrar (con ese botón o con la ✕ del encabezado) te va a preguntar <b>"¿te sirvió la respuesta?"</b> con botones Sí / No.</li>
+      <li>Si contestás <b>Sí</b>, tu consulta queda <b>Resuelto por el asistente</b> y no requiere ninguna acción más de tu parte.</li>
+      <li>Si contestás <b>No</b>, la conversación se cierra de inmediato. Si no contestás nada, a los <b>45 minutos</b> el sistema asume que sí te sirvió y cierra la conversación igual.</li>
     </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="4">
-    <h5>Paso 4 · Seguir tu caso en Mis Consultas <span class="b b-usuario">usuario</span></h5>
+    <h5>Paso 4 · Si el asistente no puede resolverlo <span class="b b-usuario">usuario</span></h5>
     <ol>
-      <li>Andá a <b>Mis Consultas</b> para ver el estado: <b>Pendiente</b>, <b>En Revisión</b>, <b>Resuelto</b>, <b>Resuelto por IA</b>, <b>Rechazado</b> o <b>Retornado</b>.</li>
-      <li>Si el operador derivó tu caso a Jira, lo vas a ver como <b>En Revisión</b> hasta que se cierre; no vas a ver un estado intermedio ni un “Resuelto” anticipado.</li>
-      <li>Ahí vas a ver <b>solo tus propias consultas</b>, nunca las de otros usuarios.</li>
-      <li>Podés filtrar por estado. Cada consulta muestra un resumen corto del problema generado por la IA.</li>
+      <li>Podés pedir <b>explícitamente hablar con un humano</b> en cualquier momento — escala de inmediato.</li>
+      <li>Si el asistente falla 3 veces buscando en la Base de Conocimiento, escala solo.</li>
+      <li>En cualquiera de los dos casos, <b>el chat se cierra automáticamente</b> y <b>no</b> te pregunta si fue útil — un escalamiento ya es un cierre en sí mismo. Si adjuntaste archivos, el mensaje de escalamiento te avisa que el operador los va a poder ver.</li>
+      <li>Tu consulta pasa a <b>Pendiente</b> en la cola de un operador, con su <b>número de incidencia</b> (<code>#n</code>), y aparece enseguida en “Mis consultas recientes” del inicio.</li>
     </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="5">
-    <h5>Paso 5 · Si un operador te la retorna <span class="b b-usuario">usuario</span></h5>
+    <h5>Paso 5 · Seguir tu caso en Mis Consultas <span class="b b-usuario">usuario</span></h5>
+    <ol>
+      <li>Andá a <b>Mis Consultas</b>. Cada tarjeta muestra el número de incidencia <code>#n</code>, la compañía, el estado y, si hay, cuántos adjuntos tiene. Podés filtrar por estado: <b>Pendiente</b>, <b>En Revisión</b>, <b>Resuelto</b>, <b>Resuelto por el asistente</b>, <b>Rechazado</b> o <b>Retornado</b>.</li>
+      <li><b>Novedades:</b> un <b>punto rojo</b> en la tarjeta, en el widget de inicio y un contador en el menú te avisan que hay algo nuevo (un comentario del operador o un cambio de estado). Se apagan cuando abrís la consulta. Se actualizan solos cada 60 segundos mientras tengas la pestaña visible. <b>Es un aviso dentro de la plataforma; no se envía por mail.</b></li>
+      <li>Al hacer clic se abre un <b>panel lateral</b> con estado, prioridad, agente (“Sin asignar” si nadie lo tomó todavía), canal, el resumen y la conversación con el asistente (podés plegarla), más los <b>comentarios del operador</b>, que aparecen con su nombre completo y la etiqueta <b>Operador</b>. Esos comentarios pueden traer imágenes, videos o documentos adjuntos.</li>
+      <li><b>Podés responderle</b> desde el mismo panel mientras el caso esté en curso: escribí y apretá Enter (Shift+Enter hace un salto de línea). En tus comentarios no se pueden adjuntar archivos. Cuando el caso ya se cerró o se derivó a otro equipo, el cuadro desaparece y el panel queda en solo lectura.</li>
+      <li>Si el operador derivó tu caso a otro equipo técnico, lo vas a ver como <b>En Revisión</b> hasta que se cierre. Nunca ves datos internos de esa derivación.</li>
+      <li>Ahí ves <b>solo tus propias consultas</b>. <b>Excepción — usuarios gerente:</b> si un administrador te habilitó esa opción, aparece un selector <b>Alcance</b> con “Mis consultas” y “De mi compañía”. La vista de compañía muestra las consultas de todos los usuarios de tu compañía (con el <b>Autor</b> en cada una) en <b>solo lectura</b>: no podés comentar ni actuar sobre las de otros.</li>
+    </ol>
+  </div>
+  <div class="steps-panel" role="tabpanel" data-step-panel="6">
+    <h5>Paso 6 · Si un operador te la retorna <span class="b b-usuario">usuario</span></h5>
     <ul>
       <li>El operador puede marcar tu incidencia como <b>Retornado</b> cuando necesita algo tuyo para seguir (un dato, un paso adicional).</li>
-      <li>En Mis Consultas, filtrando por <b>Retornado</b>, ves el <b>motivo del retorno</b> y qué tenés que hacer.</li>
-      <li><b>Hoy no hay forma de responder desde la plataforma</b> — el operador se va a comunicar con vos por Slack o mail, fuera de la mesa.</li>
-      <li><span class="mark m-tbd">A confirmar con producto</span> Retornado figura como estado cerrado; no está definido cómo se reabre el caso si respondés por otro canal.</li>
+      <li>En Mis Consultas (filtrando por <b>Retornado</b>) ves el <b>motivo del retorno</b>, que además queda como comentario del operador en el panel, y qué tenés que hacer. El punto rojo te avisa.</li>
+      <li><b>Un caso Retornado queda cerrado:</b> el cuadro de comentarios ya no está disponible, así que <b>no podés contestar desde la plataforma</b>. Escribile al operador por el canal que ya usan (Slack o mail).</li>
+      <li><span class="mark m-tbd">A confirmar con producto</span> No está definido cómo se reabre el caso si respondés por otro canal.</li>
     </ul>
   </div>
   </div>
 
   <div class="steps-footer">
     <button class="steps-prev" disabled>← Anterior</button>
-    <span class="steps-progress">Paso <b data-step-current>1</b> de 5</span>
+    <span class="steps-progress">Paso <b data-step-current>1</b> de 6</span>
     <button class="steps-next">Siguiente →</button>
   </div>
 </div>
 
 <h3>Cosas para tener en cuenta</h3>
-<div class="callout c-warn">
-  <b>Problemas conocidos durante el piloto</b>
+<div class="callout c-info">
+  <b>Qué ves (y qué no) como usuario final</b>
   <ul style="margin:6px 0 0">
-    <li>Si tu incidencia quedó <b>Retornado</b>, no tenés forma de accionar ni continuar la conversación dentro de la plataforma — es el hueco funcional más importante del producto hoy. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-547" target="_blank">LABS-547</a></li>
-    <li><b>No hay notificaciones.</b> Ningún cambio de estado te avisa por mail — tenés que entrar a Mis Consultas para enterarte. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-552" target="_blank">LABS-552</a> <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-511" target="_blank">LABS-511</a></li>
-    <li>El bot <b>no interpreta imágenes ni videos</b>: se adjuntan para el operador, pero no se leen, ni siquiera capturas de algo que ya está en la Base de Conocimiento. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-515" target="_blank">LABS-515</a></li>
+    <li>La sección <b>FAQ no está disponible</b> en el portal: se gestiona del lado de la mesa y no aparece en tu menú.</li>
+    <li>En ningún lugar del portal ves referencias a Jira; el identificador de tu caso es el número de incidencia <code>#n</code>.</li>
+    <li>El nombre del chat (por defecto “Asistente”) lo define tu organización.</li>
+  </ul>
+</div>
+<div class="callout c-warn">
+  <b>Límites que siguen vigentes durante el piloto</b>
+  <ul style="margin:6px 0 0">
+    <li>Si tu incidencia quedó <b>Retornado</b>, no podés continuar la conversación dentro de la plataforma: el caso está cerrado y hay que seguir por otro canal. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-547" target="_blank">LABS-547</a></li>
+    <li><b>Los avisos son solo dentro de la plataforma</b> (punto rojo y contador). No hay notificaciones por mail ni push: tenés que entrar al portal para verlos. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-552" target="_blank">LABS-552</a> <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-511" target="_blank">LABS-511</a></li>
+    <li>El asistente <b>no interpreta el contenido de imágenes, videos ni documentos</b>: los recibe y se los pasa al operador si escala, pero no los lee. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-515" target="_blank">LABS-515</a></li>
   </ul>
 </div>
 
@@ -138,16 +158,18 @@
   <div class="card acc">
     <h5>Hacé esto</h5>
     <ul class="mini" style="margin-bottom:0">
-      <li>Sé específico en tu primera pregunta</li>
+      <li>Elegí bien la compañía antes del primer mensaje si tenés varias</li>
+      <li>Sé específico en tu primera pregunta y sumá el detalle en texto aunque adjuntes</li>
       <li>Contestá Sí / No a "¿te sirvió?" para que quede bien clasificado</li>
-      <li>Revisá Mis Consultas si no tenés respuesta — no te va a llegar un mail</li>
+      <li>Mirá el punto rojo de Mis Consultas: ahí te enterás de las respuestas del operador</li>
     </ul>
   </div>
   <div class="card" style="border-left:4px solid var(--bad)">
     <h5>Evitá esto</h5>
     <ul class="mini" style="margin-bottom:0">
-      <li>Esperar que el operador te escriba dentro de la plataforma tras un Retornado</li>
-      <li>Esperar que el bot “lea” una captura: adjuntala igual, pero escribí también el detalle en texto</li>
+      <li>Esperar un mail cuando cambia el estado: el aviso es solo dentro del portal</li>
+      <li>Intentar contestar un caso Retornado desde la plataforma: ya está cerrado</li>
+      <li>Esperar que el asistente “lea” una captura o un documento</li>
     </ul>
   </div>
 </div>

@@ -50,7 +50,7 @@
     <h1>Nybble AI Help Desk</h1>
     <p class="sub">Mesa de ayuda asistida por IA: responde consultas de primera línea desde una base de conocimiento aprobada, clasifica y prioriza, y escala a un operador humano cuando no puede resolver. <b>Este documento reconstruye cómo funciona el producto.</b></p>
     <div class="metabar">
-      <span>Estado: <b>Versión 1</b> · actualizado al 01/10/2026</span>
+      <span>Estado: <b>Versión 1</b> · actualizado al 30/11/2026</span>
       <span>Backlog: <a href="https://nybblegroup.atlassian.net/browse/LABS" target="_blank" style="color:#fff;text-decoration:underline"><b>Jira LABS</b></a></span>
     </div>
   </div>
@@ -63,7 +63,7 @@
   <div class="shead"><div><h2>Visión del Producto <span class="num">01</span></h2><p>Qué es, qué problema resuelve, para quién, y hasta dónde llega hoy.</p></div></div>
   <div class="sbody">
 
-    <p class="lead">El AI Help Desk es una <b>mesa de ayuda multi-tenant con un agente de IA en la primera línea</b>. El <span class="b b-usuario">Usuario</span> conversa por chat; el <span class="b b-bot">Bot / Agente IA</span> busca la respuesta en la base de conocimiento que carga y mantiene el <span class="b b-kb">KB Manager</span>, bajo la configuración del <span class="b b-admin">Admin del tenant</span>. Si la encuentra, responde y el caso se cierra solo; si no, se convierte en una <b>incidencia</b> que entra en una cola y la toma un <span class="b b-agente">Agente / Operador</span> humano.</p>
+    <p class="lead">El AI Help Desk es una <b>mesa de ayuda multi-tenant con un agente de IA en la primera línea</b>. El <span class="b b-usuario">Usuario</span> conversa por chat con el asistente (para él, “Asistente” salvo que el Admin le ponga otro nombre); el <span class="b b-bot">Bot / Agente IA</span> busca la respuesta en la base de conocimiento que carga y mantiene el <span class="b b-kb">KB Manager</span>, bajo la configuración del <span class="b b-admin">Admin del tenant</span>. Si la encuentra, responde y el caso se cierra solo; si no, se convierte en una <b>incidencia con número propio (<code>#n</code>)</b> que entra en una cola y la toma un <span class="b b-agente">Agente / Operador</span> humano. El operador trabaja el caso, <b>se comunica con el usuario dentro de la plataforma</b> (comentarios en la incidencia, con adjuntos), registra su tiempo y el usuario se entera por las <b>novedades</b> (punto rojo y contador).</p>
 
     <div class="grid g2" style="margin:16px 0">
       <div class="card acc">
@@ -112,31 +112,38 @@
       <div class="card" style="border-left:4px solid var(--ok)">
         <h5>Dentro del alcance (funciona hoy)</h5>
         <ul class="mini" style="margin-bottom:0">
-          <li>Chat con bot IA acotado a la base de conocimiento del tenant/compañía</li>
+          <li>Chat con el asistente (bot IA) acotado a la base de conocimiento de la compañía que el usuario elige para esa conversación; el <b>nombre del bot es configurable</b> por el Admin</li>
           <li>Clasificación automática de <b>prioridad, categoría y módulo</b></li>
           <li>Escalamiento automático (3 intentos fallidos) y a pedido del usuario</li>
-          <li>Bandeja de escalamientos con toma de caso exclusiva (first-click-wins)</li>
-          <li>Acciones del operador: Resolver, Rechazar, Retornar, Aprobar y crear en Jira, y <b>retomar</b> las incidencias derivadas a Jira para cerrarlas</li>
-          <li>Registro obligatorio de <b>tiempo de resolución</b></li>
-          <li>Historial del usuario (“Mis Consultas”) con filtros fijos por estado</li>
+          <li><b>Número de incidencia</b> secuencial por tenant (<code>#n</code>), el mismo en todas las pantallas, con búsqueda por número, id o texto en Todos los tickets</li>
+          <li>Bandeja de escalamientos con toma de caso exclusiva (first-click-wins) y un “cockpit” de dos columnas: conversación a la izquierda, tarjetas del caso a la derecha</li>
+          <li><b>Comunicación operador ↔ usuario dentro de la plataforma</b>: comentarios en la incidencia, con adjuntos (imágenes, videos, documentos); el usuario también puede comentar mientras la incidencia está activa</li>
+          <li>Acciones del operador: Resolver, Rechazar, Retornar (con comentario de cierre y adjuntos), Revisar y crear en Jira, y <b>retomar</b> las incidencias derivadas a Jira para cerrarlas</li>
+          <li><b>Tiempo registrado</b> por operador (entradas propias, editables) y a nombre de <b>personas externas o agentes de IA</b>; es requisito para habilitar las acciones de la Bandeja</li>
+          <li><b>Novedades</b> dentro de la plataforma (punto rojo y contador) para el usuario y para el operador</li>
+          <li>Mis Consultas con panel lateral (estado, prioridad, agente, canal, resumen, conversación y adjuntos) y filtros fijos por estado; vista de solo lectura de toda la compañía para el usuario <b>gerente</b></li>
+          <li>Usuarios finales asignados a <b>una, varias o todas</b> las compañías del tenant</li>
+          <li>Cambio de clave obligatorio en el primer ingreso y <b>Mi perfil</b> para todos los roles</li>
           <li>Carga de KB con aislamiento por tenant y por compañía</li>
           <li>Métricas de operador, de admin de tenant y de observabilidad de IA</li>
+          <li>Seguridad: credenciales de Drive, Slack y Jira cifradas (AES-256-GCM) con pantalla de estado en el panel del Admin; permisos por rol en la API</li>
           <li>Alta de organizaciones/tenants por el Superadmin (operación interna de Nybble), con configuración de Jira por organización</li>
-          <li>Adjuntos de imágenes y videos desde el chat, visibles para el operador</li>
           <li>Canal Slack por tenant (configurado por el Admin del tenant en Canales)</li>
         </ul>
       </div>
       <div class="card" style="border-left:4px solid var(--bad)">
         <h5>Fuera del alcance de V1</h5>
         <ul class="mini" style="margin-bottom:0">
-          <li><b>Chat operador ↔ usuario dentro de la plataforma.</b> La conversación posterior al escalamiento se maneja por Slack o mail, fuera de la mesa <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-516" target="_blank">LABS-516</a></li>
+          <li><b>Chat en vivo operador ↔ usuario.</b> La comunicación es asincrónica (comentarios que el otro ve al abrir la incidencia o por las novedades, que se consultan cada 60 s); no hay mensajería en tiempo real ni presencia</li>
           <li><b>Framework de SLA.</b> “SLA timers (no SLA framework planned)” <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-465" target="_blank">LABS-465</a></li>
-          <li><b>Interpretación de imágenes</b> por el bot <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-515" target="_blank">LABS-515</a></li>
-          <li><b>Notificaciones por mail</b> de cambio de estado (la preferencia existe pero no funciona; el panel se ocultó)</li>
+          <li><b>Lectura del contenido de los adjuntos</b> por el bot: acusa recibo del archivo, pero aclara que no lo lee y deriva a un operador <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-515" target="_blank">LABS-515</a></li>
+          <li><b>Notificaciones por mail</b> de cambio de estado: no existen; el aviso es solo dentro de la plataforma (novedades)</li>
           <li><b>Override manual de prioridad por el operador</b> al aprobar una incidencia (con registro de delta para mejorar el clasificador)</li>
+          <li><b>FAQ para el usuario final:</b> la sección se retiró del portal; sigue disponible para operador, KB Manager y Admin</li>
         </ul>
       </div>
     </div>
+
 
     <h3>Flujo Core</h3>
     <div class="diagbox">
@@ -158,13 +165,13 @@
 
         <rect x="36" y="216" width="230" height="48" rx="8" fill="#E7F1F8" stroke="#B5D3E6"/>
         <text x="151" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#1873A8">Usuario</text>
-        <text x="151" y="252" text-anchor="middle" font-size="10" fill="#1873A8">1 tenant · 1 compañía · 1 rol</text>
+        <text x="151" y="252" text-anchor="middle" font-size="10" fill="#1873A8">1 tenant · 1+ compañías · 1 rol</text>
         <line x1="151" y1="192" x2="151" y2="212" stroke="#A4B5C2" marker-end="url(#ar2)"/>
 
         <rect x="320" y="130" width="150" height="70" rx="8" fill="#fff" stroke="#C3D0D9"/>
         <text x="395" y="155" text-anchor="middle" font-size="13" font-weight="700">Consulta</text>
         <text x="395" y="172" text-anchor="middle" font-size="10" fill="#5C7080">conversación con el bot</text>
-        <text x="395" y="187" text-anchor="middle" font-size="10" fill="#5C7080">busca en la KB de su compañía</text>
+        <text x="395" y="187" text-anchor="middle" font-size="10" fill="#5C7080">busca en la KB de la compañía elegida</text>
         <line x1="266" y1="240" x2="316" y2="185" stroke="#A4B5C2" marker-end="url(#ar2)"/>
         <text x="272" y="215" font-size="10" fill="#5C7080">inicia</text>
 
@@ -176,7 +183,7 @@
 
         <rect x="520" y="150" width="170" height="70" rx="8" fill="#FDF1E4" stroke="#F3D3AC"/>
         <text x="605" y="174" text-anchor="middle" font-size="13" font-weight="700" fill="#C2610A">Incidencia</text>
-        <text x="605" y="191" text-anchor="middle" font-size="10" fill="#C2610A">+ resumen IA, prioridad,</text>
+        <text x="605" y="191" text-anchor="middle" font-size="10" fill="#C2610A">#n · resumen IA, prioridad,</text>
         <text x="605" y="205" text-anchor="middle" font-size="10" fill="#C2610A">categoría, módulo</text>
         <line x1="470" y1="175" x2="516" y2="180" stroke="#A4B5C2" marker-end="url(#ar2)"/>
         <text x="430" y="250" font-size="10" fill="#5C7080">no hay respuesta → escala</text>
@@ -184,6 +191,7 @@
         <rect x="750" y="150" width="150" height="56" rx="8" fill="#FDF1E4" stroke="#F3D3AC"/>
         <text x="825" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#C2610A">Operador</text>
         <text x="825" y="191" text-anchor="middle" font-size="10" fill="#C2610A">solo clientes asignados</text>
+        <text x="825" y="201" text-anchor="middle" font-size="10" fill="#C2610A">comenta al usuario</text>
         <line x1="690" y1="180" x2="746" y2="180" stroke="#A4B5C2" marker-end="url(#ar2)"/>
         <text x="694" y="172" font-size="10" fill="#5C7080">toma</text>
 
@@ -197,8 +205,8 @@
 
         <rect x="930" y="150" width="120" height="110" rx="8" fill="#E6F4EC" stroke="#B4DCC4"/>
         <text x="990" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#157F4B">Métricas</text>
-        <text x="990" y="194" text-anchor="middle" font-size="10" fill="#157F4B">tiempo de</text>
-        <text x="990" y="207" text-anchor="middle" font-size="10" fill="#157F4B">resolución (manual)</text>
+        <text x="990" y="194" text-anchor="middle" font-size="10" fill="#157F4B">tiempo registrado</text>
+        <text x="990" y="207" text-anchor="middle" font-size="10" fill="#157F4B">por operador</text>
         <text x="990" y="226" text-anchor="middle" font-size="10" fill="#157F4B">tipo de resolución</text>
         <line x1="900" y1="178" x2="926" y2="178" stroke="#A4B5C2" marker-end="url(#ar2)"/>
         <path d="M690,70 C830,70 900,110 940,146" fill="none" stroke="#A4B5C2" stroke-dasharray="4 3" marker-end="url(#ar2)"/>
@@ -213,7 +221,7 @@
   <div class="sbody">
 
     <h3>Los cuatro roles</h3>
-    <p class="mini" style="color:var(--ink2)">Además existe el rol interno <b>Superadmin</b> (operación de Nybble): da de alta organizaciones, administra a sus admins y carga la configuración de Jira de cada organización. No forma parte del uso diario de la mesa y por eso no se detalla como rol de producto.</p>
+    <p class="mini" style="color:var(--ink2)">Además existe el rol interno <b>Superadmin</b> (operación de Nybble): da de alta organizaciones, administra a sus admins y carga la configuración de Jira de cada organización. No forma parte del uso diario de la mesa y por eso no se detalla como rol de producto. Todos los roles tienen <b>Mi perfil</b> (cambio de clave y preferencias) y los usuarios creados por un admin <b>deben cambiar la clave en el primer ingreso</b>: hasta que lo hacen, el resto del menú queda bloqueado.</p>
 
     <details open>
       <summary><span class="b b-usuario">Usuario</span> El que tiene el problema</summary>
@@ -223,14 +231,20 @@
           <dt>Objetivo</dt><dd>Resolver su duda o problema lo más rápido posible, sin importar si lo resuelve la IA o una persona.</dd>
         </dl>
         <div class="card" style="margin-top:12px"><h5>Qué puede hacer</h5><ul class="mini" style="margin-bottom:0">
-          <li>Chatear con el bot; adjuntar imágenes o videos con el botón <code>+</code> (desde el primer contacto) o pegándolos en el chat <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-515" target="_blank">LABS-515</a></li>
-          <li>Pedir explícitamente hablar con un humano (escala de inmediato)</li>
-          <li>Confirmar la creación de la incidencia cuando el bot lo propone</li>
+          <li>Chatear con el asistente. Si está asignado a varias compañías, <b>elige una por conversación</b> (queda fija desde el primer mensaje)</li>
+          <li>Adjuntar imágenes, videos y documentos (JPG/PNG/WebP, MP4/WebM, PDF, TXT, CSV, DOCX, XLSX; hasta 3 archivos a la vez; 5 MB por imagen, 25 MB por video, 10 MB por documento) con el botón <code>+</code> o pegándolos. El asistente avisa que los recibió pero <b>no lee su contenido</b>; si escala, los ve un operador <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-515" target="_blank">LABS-515</a></li>
+          <li>Pedir explícitamente hablar con un humano (escala de inmediato); el escalamiento también se dispara solo tras 3 intentos fallidos</li>
           <li>Responder “¿te sirvió la respuesta?” con <b>Sí / No</b></li>
           <li>Cerrar la conversación (botón rojo o la cruz)</li>
-          <li>Ver su historial en <b>Mis Consultas</b> y filtrar por estado</li>
-          <li>Consultar la <b>FAQ</b></li>
+          <li>Ver su historial en <b>Mis Consultas</b>, filtrar por estado y abrir cada consulta en un <b>panel lateral</b> con estado, prioridad, agente (“Sin asignar” si todavía no lo tomó nadie), resumen, conversación y adjuntos</li>
+          <li>Leer lo que le escribe el operador (con su nombre y el chip <i>Operador</i>) y <b>comentar</b>, con adjuntos, mientras la incidencia siga activa (Enter envía)</li>
+          <li>Enterarse de lo nuevo por el <b>punto rojo</b> en Mis Consultas, en “Mis consultas recientes” y por el contador del menú</li>
+          <li>Usar <b>Mi perfil</b>: cambiar la clave y sus preferencias</li>
+          <li>Si el Admin lo marcó como <b>gerente</b>: ver, solo lectura, las consultas de toda su compañía</li>
         </ul></div>
+        <div class="callout c-info" style="margin-top:12px"><b>Cómo lo ve el usuario final</b>
+          La marca es “Nybble Helpdesk”, el bot se llama “Asistente” (o el nombre que ponga el Admin) y el estado de lo que cerró el bot figura como “Resuelto por el asistente”. El usuario final <b>nunca ve datos de Jira</b>: ve el número de incidencia <code>#n</code>. Ya no tiene sección FAQ. Si pregunta, el asistente aclara que es un asistente automatizado.
+        </div>
       </div>
     </details>
 
@@ -244,22 +258,26 @@
         <div class="grid g2" style="margin-top:12px">
           <div class="card"><h5>Acciones disponibles</h5><ul class="mini" style="margin-bottom:0">
             <li><b>Tomar caso</b> — asignación exclusiva, gana el primer clic <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-479" target="_blank">LABS-479</a></li>
-            <li><b>Resuelto</b> — cierra el caso; suma a “Resueltos este mes / hoy”</li>
-            <li><b>Rechazar</b> — casos que no aplican (alucinaciones, temas ajenos)</li>
-            <li><b>Retornar</b> — abre un cuadro de texto para explicar el motivo y qué debe hacer el usuario (es el único CTA con caja de texto). Cierra el caso; el usuario ve el motivo en Mis Consultas</li>
-            <li><b>Aprobar y crear en Jira</b> — crea el ticket externo y <b>libera el caso</b>; no lo cierra. Cualquier operador del cliente puede <b>retomarlo</b> después (“Tomar caso”) y cerrarlo con un segundo tiempo; el tiempo total es la suma</li>
-            <li><b>Tiempo de resolución</b> — horas y minutos, <b>campo requerido para cualquiera de las acciones</b> <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-477" target="_blank">LABS-477</a></li>
+            <li><b>Tiempo registrado</b> — cada operador con acceso a la compañía del ticket carga <b>sus propias entradas</b> (fecha trabajada y minutos) con el ticket asignado, y puede editar o borrar las suyas. También puede <b>registrar a nombre de</b> una persona externa o un agente de IA</li>
+            <li><b>Comentar al usuario</b> — un único compositor al pie, con adjuntos (hasta 5 archivos): el usuario lo ve en el panel de Mis Consultas con el nombre del operador. Solo el operador asignado escribe</li>
+            <li><b>Resuelto</b> — cierra el caso; admite comentario de cierre opcional y adjuntos; suma a “Resueltos este mes / hoy”</li>
+            <li><b>Rechazar</b> — casos que no aplican (alucinaciones, temas ajenos); el motivo es obligatorio y queda como comentario del caso</li>
+            <li><b>Retornar a la bandeja</b> — pide el motivo y qué debe hacer el usuario (obligatorio, admite adjuntos). Cierra el caso; el usuario ve el motivo en Mis Consultas</li>
+            <li><b>Revisar y crear en Jira</b> — abre una vista previa donde se puede ajustar el título; nada se envía hasta confirmar. Crea el ticket externo y <b>libera el caso</b>; no lo cierra. Cualquier operador del cliente puede <b>retomarlo</b> después (“Tomar caso”, manual) y cerrarlo con un segundo tiempo; el tiempo total es la suma</li>
+            <li><b>Compuerta de tiempo</b> — las acciones se habilitan recién cuando hay tiempo cargado en el tramo que corresponde (antes de derivar para Jira; después, o tiempo único, para cerrar); mientras tanto la Bandeja muestra “Cargá tiempo arriba para habilitar estas acciones” <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-477" target="_blank">LABS-477</a></li>
           </ul></div>
           <div class="card"><h5>Qué ve</h5><ul class="mini" style="margin-bottom:0">
             <li>Bandeja filtrada por <b>los clientes que tiene asignados</b>: <code>clientId IN (clientes asignados)</code> — asignación que hace el <b>Admin del tenant</b> desde Gestión de Analistas</li>
-            <li>Detalle con <b>consulta literal del usuario + resumen de la IA</b> + estado, prioridad, agente, canal, cliente y contacto</li>
+            <li>Encabezado con chips de KPI y una franja de <b>novedades</b> (escalaciones nuevas, tickets con novedad); los ítems con novedad llevan punto rojo, que se apaga al abrirlos</li>
+            <li>Detalle en dos columnas: la <b>consulta literal del usuario + resumen de la IA</b> y el historial de la conversación (plegable) a un lado; estado, prioridad, agente, canal, cliente, contacto y las tarjetas Tiempo registrado, Comentarios y Acciones en el otro. Cada incidencia lleva su número <code>#n</code>; la clave de Jira es una insignia secundaria</li>
             <li>Escalamientos ordenados <b>CRITICAL &gt; HIGH &gt; MEDIUM &gt; LOW</b></li>
-            <li><b>Solo sus propias métricas</b> en Mi Rendimiento — <code>BR-070</code>. Los casos que derivó cuentan como “Derivados a Jira”; los que cierra, como resueltos/rechazados/retornados</li>
-            <li>Los adjuntos del usuario, inline junto a su mensaje</li>
+            <li><b>Todos los tickets</b> de sus clientes, con búsqueda por número, id o texto y un panel lateral con el desglose de tiempo en solo lectura</li>
+            <li><b>Solo sus propias métricas</b> en Mi Rendimiento — <code>BR-070</code>: se calculan con sus propias entradas de tiempo; el tiempo de personas externas y agentes de IA se excluye</li>
+            <li>Los adjuntos del usuario, inline junto a su mensaje; <b>Mis Clientes</b> y <b>Mi perfil</b> en el menú</li>
           </ul></div>
         </div>
-        <div class="callout c-bad" style="margin-top:12px"><b>Restricción crítica</b>
-          <b>El operador no puede chatear con el usuario dentro de la plataforma.</b> Los botones Aprobar/Resuelto/Rechazar no abren cuadro de texto; solo Retornar lo hace, y sin adjuntos (el operador ve los adjuntos del usuario, pero no puede adjuntar). En la práctica el operador “resuelve” anotando horas y marcando el estado. <b>La comunicación se hace por Slack o mail y el tiempo de resolución debe quedar documentado para cambiar el estado de las incidencias.</b>
+        <div class="callout c-info" style="margin-top:12px"><b>Cómo se comunica con el usuario</b>
+          El operador conversa con el usuario <b>dentro de la plataforma</b>, de forma asincrónica: comentarios de la incidencia, que el usuario ve en el panel de Mis Consultas con el nombre del operador y el chip “Operador”. Cada comentario puede llevar adjuntos. Cuando la incidencia se cierra (Resuelto, Rechazado, Retornado) o se deriva a Jira, <b>ya no admite más comentarios</b>. Las acciones de ticket y escalamiento son <b>solo del rol Agente</b>: el Admin del tenant no opera casos. Que <i>Retornado</i> sea un estado terminal y que derivar a Jira cierre el hilo de comentarios es el comportamiento actual. <span class="mark m-tbd">A confirmar con producto</span>
         </div>
       </div>
     </details>
@@ -273,10 +291,11 @@
         </dl>
         <div class="grid g2" style="margin-top:12px">
           <div class="card"><h5>Qué puede hacer</h5><ul class="mini" style="margin-bottom:0">
-            <li>Subir documentos a la <b>Base de conocimiento</b></li>
+            <li>Subir documentos a la <b>Base de conocimiento</b> (el Admin del tenant también puede)</li>
             <li><b>Acotar cada documento a una o varias compañías</b> del tenant; si no asigna ninguna, el documento es tenant-wide <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-517" target="_blank">LABS-517</a></li>
             <li>Ver el <b>estado de indexación</b> por documento: Indexando / Listo / Error <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-488" target="_blank">LABS-488</a></li>
             <li>Ver el <b>resumen de temas por compañía</b></li>
+            <li>Usar <b>Mi perfil</b> (cambio de clave; la inicial es obligatoria en el primer ingreso)</li>
           </ul></div>
           <div class="card"><h5>Futuras versiones</h5><ul class="mini" style="margin-bottom:0">
             <li>Alcance de KB alimentada por fuentes externas (Google Drive) e índices por compañía <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-576" target="_blank">LABS-576</a></li>
@@ -294,13 +313,16 @@
         </dl>
         <div class="card" style="margin-top:12px"><h5>Qué puede hacer</h5><ul class="mini" style="margin-bottom:0">
           <li>Ver <b>todas las métricas globales del tenant</b>: tickets y tiempos <b>por cliente</b> y <b>por agente humano</b> <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-484" target="_blank">LABS-484</a></li>
-          <li>Crear y administrar usuarios <b>KB Manager</b> (pantalla propia) <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-553" target="_blank">LABS-553</a>, y también compañías, usuarios finales y otros admins del tenant</li>
+          <li>Gestión de usuarios: <b>KB Managers</b> (pantalla propia) <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-553" target="_blank">LABS-553</a>, compañías, otros admins del tenant y <b>usuarios finales</b>. A cada usuario final le asigna <b>una, varias o todas</b> las compañías (chips y “Todas las compañías”, con una compañía principal) y puede marcarlo como <b>gerente</b> para que vea las consultas de toda su compañía en solo lectura</li>
+          <li>Administrar el catálogo de <b>Personas externas</b> (tipo Persona o Agente IA): a su nombre los operadores registran tiempo; se pueden desactivar y reactivar, nunca se borran</li>
           <li>Conectar el canal <b>Slack</b> del tenant (Canales → Slack): las credenciales se validan y guardan cifradas, y nunca se muestran</li>
           <li>Crear y administrar <b>Analistas</b> (Agentes/Operadores) desde <b>Gestión de Analistas</b>, asignándole a cada uno una o varias compañías — eso determina qué escalamientos ve en su Bandeja <span class="mark m-doc">confirmado en la plataforma</span></li>
-          <li>Configuración del bot: ver y <b>regenerar</b> el resumen de temas de la KB <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-488" target="_blank">LABS-488</a></li>
-          <li>Ajustar parámetros por tenant: <code>maxAttempts</code> (2–5, default 3), <code>maxMessagesPerSession</code>, umbral de confianza, nombre y tono del bot</li>
+          <li><b>Config. del bot</b>: el <b>nombre del bot</b> (tarjeta con vista previa en vivo; por defecto “Asistente”; llega al chat del portal, al widget y al prompt) y ver y <b>regenerar</b> el resumen de temas de la KB <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-488" target="_blank">LABS-488</a></li>
+          <li>Ajustar parámetros por tenant: <code>maxAttempts</code> (2–5, default 3), <code>maxMessagesPerSession</code>, umbral de confianza y tono del bot</li>
           <li>Sección <b>Configuración → Observabilidad IA</b>: tokens, costo y score de calidad <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-529" target="_blank">LABS-529</a></li>
-          <li><b>No</b> da de alta organizaciones: eso lo hace el <b>Superadmin</b> de Nybble (formulario “Nueva organización”: nombre, mail del admin, contraseña y, opcionalmente, la configuración de Jira de la organización) <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-532" target="_blank">LABS-532</a></li>
+          <li><b>Seguridad de credenciales</b>: estado del cifrado de los secretos de Drive, Slack y Jira (AES-256-GCM), con marcas de rotación</li>
+          <li>El menú del Admin incluye además Conectores y Marketplace, Reportes, API Keys e IA Avanzada, y su propio <b>Mi perfil</b></li>
+          <li><b>No</b> opera incidencias (tomar, comentar, cerrar o derivar es solo del Agente) y <b>no</b> da de alta organizaciones: eso lo hace el <b>Superadmin</b> de Nybble (formulario “Nueva organización”: nombre, mail del admin, contraseña y, opcionalmente, la configuración de Jira de la organización) <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-532" target="_blank">LABS-532</a></li>
         </ul></div>
       </div>
     </details>
@@ -308,7 +330,7 @@
     <details>
       <summary><span class="b b-bot">Bot / Agente IA</span> Actor del sistema, no un usuario</summary>
       <div class="dbody">
-        <p class="mini">Aparece en las fuentes como <i>BOT</i>, <i>Agente IA</i>, <i>agente de mesa de entrada</i> o <i>agente de mesa de ayuda</i>. Funcionalmente es un <b>agente de tool-use</b>: no sigue un pipeline fijo, decide qué herramienta usar en cada turno <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-472" target="_blank">LABS-472</a>.</p>
+        <p class="mini">Aparece en las fuentes como <i>BOT</i>, <i>Agente IA</i>, <i>agente de mesa de entrada</i> o <i>agente de mesa de ayuda</i>; el usuario final lo ve como “Asistente” (nombre configurable por el Admin). Funcionalmente es un <b>agente de tool-use</b>: no sigue un pipeline fijo, decide qué herramienta usar en cada turno <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-472" target="_blank">LABS-472</a>.</p>
         <div class="tw" style="margin-top:10px">
           <table>
             <thead><tr><th style="width:210px">Herramienta</th><th>Qué hace funcionalmente</th></tr></thead>
@@ -320,7 +342,7 @@
             </tbody>
           </table>
         </div>
-        <p class="mini"><b>Invariantes que el bot no puede violar:</b> aislamiento por tenant, ninguna creación de ticket sin aprobación, y <b>nunca inventar respuestas</b>. Se conservan además dos redes de seguridad previas al LLM: detección de <b>palabras clave críticas</b> (escala de inmediato) y análisis de sentimiento.</p>
+        <p class="mini"><b>Invariantes que el bot no puede violar:</b> aislamiento por tenant, ningún ticket nace sin que un operador tome el escalamiento, y <b>nunca inventar respuestas</b>. Se conservan además dos redes de seguridad previas al LLM: detección de <b>palabras clave críticas</b> (escala de inmediato) y análisis de sentimiento. Ante un archivo adjunto responde “recibí N archivo(s)”, aclara que no puede leer su contenido y, si escala, el usuario queda avisado de que lo verá un operador.</p>
         <div class="callout c-info" style="margin-top:10px"><b>Es un bot RAG acotado, no un LLM conversacional general</b>
           El resumen de temas de la KB se inyecta en el prompt <b>solo para detectar si algo está fuera de alcance</b>, y la instrucción es literal: <i>“NUNCA respondas preguntas usando datos de este resumen — SIEMPRE llama a searchKnowledgeBase”</i>. Esto se endureció después de un bug real en que el bot contestaba con fragmentos del resumen sin buscar en la KB <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-501" target="_blank">LABS-501</a>.
         </div>
@@ -335,25 +357,33 @@
           <th class="nw">Usuario</th><th class="nw">Agente</th><th class="nw">KB</th><th class="nw">Admin</th>
         </tr></thead>
         <tbody>
-          <tr><td>Chatear con el bot</td><td>✅</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>Chatear con el asistente</td><td>✅</td><td>—</td><td>—</td><td>—</td></tr>
           <tr><td>Ver sus propias consultas</td><td>✅ solo propias</td><td>—</td><td>—</td><td>—</td></tr>
-          <tr><td>Ver la bandeja de escalamientos</td><td>—</td><td>✅ solo clientes asignados</td><td>—</td><td>—</td></tr>
-          <tr><td>Cambiar el estado de una incidencia</td><td>—</td><td>✅</td><td>—</td><td>—</td></tr>
-          <tr><td>Crear ticket en Jira</td><td>—</td><td>✅ (aprueba)</td><td>—</td><td>—</td></tr>
+          <tr><td>Ver en solo lectura las consultas de toda su compañía</td><td>✅ solo si el Admin lo marcó gerente</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>Comentar en una incidencia (con adjuntos)</td><td>✅ solo la propia, mientras esté activa</td><td>✅ solo si es el operador asignado</td><td>—</td><td>—</td></tr>
+          <tr><td>Ver la bandeja de escalamientos y Todos los tickets</td><td>—</td><td>✅ solo clientes asignados</td><td>—</td><td>—</td></tr>
+          <tr><td>Cambiar el estado de una incidencia</td><td>—</td><td>✅</td><td>—</td><td>❌ denegado</td></tr>
+          <tr><td>Registrar tiempo propio y editar o borrar el suyo</td><td>—</td><td>✅ solo clientes asignados</td><td>—</td><td>—</td></tr>
+          <tr><td>Registrar tiempo a nombre de una persona externa o agente IA</td><td>—</td><td>✅</td><td>—</td><td>—</td></tr>
+          <tr><td>Administrar el catálogo de Personas externas</td><td>—</td><td>—</td><td>—</td><td>✅</td></tr>
+          <tr><td>Crear ticket en Jira</td><td>—</td><td>✅ (revisa y crea)</td><td>—</td><td>—</td></tr>
           <tr><td>Retomar y cerrar un caso derivado a Jira</td><td>—</td><td>✅ solo clientes asignados</td><td>—</td><td>—</td></tr>
-          <tr><td>Cargar documentos a la KB</td><td>—</td><td>—</td><td>✅</td><td>—</td></tr>
-          <tr><td>Acotar KB por compañía</td><td>—</td><td>—</td><td>✅</td><td>—</td></tr>
+          <tr><td>Cargar documentos a la KB y conectores de Drive</td><td>—</td><td>—</td><td>✅</td><td>✅</td></tr>
+          <tr><td>Acotar KB por compañía</td><td>—</td><td>—</td><td>✅</td><td>✅</td></tr>
+          <tr><td>Ver la FAQ</td><td>❌ retirada del portal</td><td>✅</td><td>✅</td><td>✅</td></tr>
           <tr><td>Métricas propias</td><td>—</td><td>✅</td><td>—</td><td>✅</td></tr>
           <tr><td>Métricas globales del tenant</td><td>—</td><td>—</td><td>—</td><td>✅</td></tr>
-          <tr><td>Configurar el bot del tenant</td><td>—</td><td>—</td><td>—</td><td>✅</td></tr>
-          <tr><td>Crear usuario KB</td><td>—</td><td>—</td><td>—</td><td>✅</td></tr>
+          <tr><td>Configurar el bot del tenant (incluido su nombre)</td><td>—</td><td>—</td><td>—</td><td>✅</td></tr>
+          <tr><td>Crear usuarios KB y asignar compañías o marcar gerente a un usuario final</td><td>—</td><td>—</td><td>—</td><td>✅</td></tr>
+          <tr><td>Ver la seguridad de credenciales</td><td>—</td><td>—</td><td>—</td><td>✅</td></tr>
+          <tr><td>Mi perfil y cambio de clave</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
           <tr><td>Crear organizaciones / tenants</td><td>—</td><td>—</td><td>—</td><td>— (lo hace el Superadmin)</td></tr>
           <tr><td>Configurar Jira de la organización</td><td>—</td><td>—</td><td>—</td><td>— (Superadmin)</td></tr>
           <tr><td>Leer datos de tenant finalizado</td><td>❌ no puede loguear</td><td>❌ no toma casos</td><td>—</td><td>✅ lectura</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="mini" style="color:var(--ink3)">Las celdas vacías (—) significan “no aplica / no documentado como permiso de ese rol”, no “prohibido explícitamente”.</p>
+    <p class="mini" style="color:var(--ink3)">Las celdas vacías (—) significan “no aplica / no documentado como permiso de ese rol”, no “prohibido explícitamente”; ❌ marca una denegación explícita. Los permisos de ticket, escalamiento y KB se hacen cumplir por rol en la API, no solo en el menú.</p>
   </div>
 </section>
 
@@ -366,57 +396,78 @@
       <summary>Tenant</summary>
       <div class="dbody"><p class="mini">La unidad máxima de aislamiento — normalmente una organización cliente. Tiene su propia KB en un namespace separado, sus propias métricas, y su propia configuración de bot. Un usuario pertenece a <b>un único</b> tenant. Se da de alta por el Superadmin de Nybble.</p></div>
     </details>
-
     <details>
       <summary>Cliente / Compañía / Organización</summary>
-      <div class="dbody"><p class="mini">Los tres términos se usan como sinónimos. Es la capa intermedia dentro del tenant: permite que un tenant atienda varios clientes sin contaminación cruzada de tickets, conversaciones ni asignaciones de agentes. Los documentos de KB y las asignaciones de agentes operan a este nivel.</p></div>
+      <div class="dbody"><p class="mini">Los tres términos se usan como sinónimos. Es la capa intermedia dentro del tenant: permite que un tenant atienda varios clientes sin contaminación cruzada de tickets, conversaciones ni asignaciones de agentes. Los documentos de KB, las asignaciones de agentes y las de usuarios finales operan a este nivel.</p></div>
     </details>
-
     <details>
       <summary>Usuario</summary>
-      <div class="dbody"><p class="mini">Pertenece a un tenant y a un cliente, y tiene exactamente un rol funcional. Solo ve sus propios datos.</p></div>
+      <div class="dbody"><p class="mini">Pertenece a un tenant y tiene exactamente un rol funcional. El usuario final solo ve sus propios datos (salvo que sea gerente) y puede estar asignado a más de una compañía. Si lo creó un admin, <b>cambia la clave en el primer ingreso</b> y después la gestiona desde <b>Mi perfil</b>, igual que los demás roles.</p></div>
     </details>
-
+    <details>
+      <summary>Asignación de compañías</summary>
+      <div class="dbody"><p class="mini">Un usuario final puede estar asignado a <b>una, varias o todas</b> las compañías del tenant (lo define el Admin, con una compañía principal). En el chat del portal elige <b>una compañía por conversación</b>, que queda fija desde el primer mensaje y se arrastra al historial, al escalamiento, al ticket y a Jira. La búsqueda en la KB usa los documentos de las compañías del usuario más los de todo el tenant. Lo que ve un operador depende solo de <b>sus</b> compañías asignadas.</p></div>
+    </details>
+    <details>
+      <summary>Gerente</summary>
+      <div class="dbody"><p class="mini">Marca que el Tenant Admin le pone a un usuario final (<i>canViewCompanyConsultas</i>). Le permite ver en Mis Consultas, con el selector “Alcance” (“Mis consultas” / “De mi compañía”), las consultas de todos los usuarios de su compañía. Es <b>solo lectura</b>: cada consulta ajena muestra un chip de Autor y no tiene compositor ni acciones. No es un rol nuevo ni cambia el login.</p></div>
+    </details>
     <details>
       <summary>Consulta</summary>
-      <div class="dbody"><p class="mini">La conversación completa que el usuario inicia con el bot. Si se resuelve por KB, termina en <span class="st st-ia">Resuelto por IA</span> y nunca llega a un humano.</p></div>
+      <div class="dbody"><p class="mini">La conversación completa que el usuario inicia con el bot. Si se resuelve por KB, termina en <span class="st st-ia">Resuelto por IA</span> (para el usuario: “Resuelto por el asistente”) y nunca llega a un humano.</p></div>
     </details>
-
     <details>
       <summary>Incidencia / Escalamiento</summary>
-      <div class="dbody"><p class="mini">La consulta escalada. Entra en una <b>cola compartida</b> (“bolsa de tickets”) que ven todos los operadores habilitados para ese cliente. Lleva: consulta literal, resumen generado por IA, prioridad, categoría, módulo, cliente, contacto, canal, estado, y tiempo de resolución cuando se cierra.</p></div>
+      <div class="dbody"><p class="mini">La consulta escalada. Entra en una <b>cola compartida</b> (“bolsa de tickets”) que ven todos los operadores habilitados para ese cliente. Lleva: número de incidencia, consulta literal, resumen generado por IA, prioridad, categoría, módulo, cliente, contacto, canal, estado, adjuntos, comentarios y tiempo registrado. El ticket nace cuando un operador <b>toma</b> el escalamiento.</p></div>
     </details>
-
+    <details>
+      <summary>Número de incidencia</summary>
+      <div class="dbody"><p class="mini">Identificador <code>#n</code> secuencial y único dentro del tenant, asignado al crearse el escalamiento y heredado por el ticket. Un único formateador lo muestra igual en Bandeja, Todos los tickets, Mi Rendimiento, Mis Consultas y en la descripción del ticket de Jira. Es lo que ve el usuario final; el operador ve además la clave de Jira como dato secundario. Los registros viejos sin número usan un identificador de respaldo.</p></div>
+    </details>
+    <details>
+      <summary>Comentarios</summary>
+      <div class="dbody"><p class="mini">La vía de comunicación operador ↔ usuario dentro de la plataforma. Los <b>comentarios</b> son un hilo de la incidencia, solo se agregan (no se editan ni borran), admiten hasta 5 adjuntos y los escriben el operador asignado y el dueño del ticket mientras esté activo. El usuario ve en el panel de Mis Consultas el nombre completo del operador y el chip “Operador”. Al cerrar o derivar la incidencia el hilo se cierra.</p></div>
+    </details>
+    <details>
+      <summary>Adjuntos</summary>
+      <div class="dbody"><p class="mini">Imágenes, videos y documentos (JPG/PNG/WebP, MP4/WebM, PDF, TXT, CSV, DOCX, XLSX; 5 MB por imagen, 25 MB por video, 10 MB por documento). El usuario los sube desde el chat y el operador desde sus comentarios; el chat y Mis Consultas los muestran como miniaturas o como chips de documento, con un contador en las cards de Mis Consultas. El bot sabe que llegaron pero no lee su contenido.</p></div>
+    </details>
+    <details>
+      <summary>Novedades</summary>
+      <div class="dbody"><p class="mini">Aviso dentro de la plataforma de que hay actividad que todavía no se vio: un <b>punto rojo</b> en el ítem y un <b>contador</b> en el menú (se actualiza cada 60 s mientras la pestaña está visible). Para el usuario se enciende cuando el operador comenta, responde o cambia el estado; para el operador, ante escalamientos nuevos y comentarios del usuario sobre sus tickets. Se apaga al abrir el ítem. No hay aviso por mail.</p></div>
+    </details>
     <details>
       <summary>Ticket de Jira</summary>
-      <div class="dbody"><p class="mini">La derivación a un sistema externo cuando la mesa no puede cerrar el caso. Se crea <b>solo si el operador aprueba</b>, con la configuración de Jira de la organización (URL, project key, email y token propios). Se guarda la referencia (número) para trazabilidad. Derivar <b>no cierra</b> el caso: queda abierto y sin dueño hasta que un operador lo retome y lo cierre.</p></div>
+      <div class="dbody"><p class="mini">La derivación a un sistema externo cuando la mesa no puede cerrar el caso. Se crea <b>solo si el operador lo revisa y lo confirma</b>, con la configuración de Jira de la organización (URL, project key, email y token propios). La issue sale con título <code>[Compañía] Causa raíz – usuario …</code>, un encabezado con tenant, compañía, usuario y causa raíz, y etiquetas <code>tenant:</code> y <code>company:</code>. Se guarda la referencia para trazabilidad, pero <b>el usuario final nunca ve el id ni el link de Jira</b>. Derivar <b>no cierra</b> el caso: queda abierto y sin dueño hasta que un operador lo retome (de forma manual) y lo cierre.</p></div>
     </details>
-
     <details>
       <summary>Base de conocimiento (KB)</summary>
       <div class="dbody"><p class="mini">El conjunto de documentos aprobados que alimenta al bot. Es <b>la única fuente válida de respuestas</b>. Aislada por tenant y opcionalmente acotada a compañías. Cada documento pasa por indexación (<code>PENDING → INDEXING → INDEXED / ERROR</code>).</p></div>
     </details>
-
     <details>
       <summary>Resumen de temas de la KB</summary>
       <div class="dbody"><p class="mini">Un resumen corto y <b>deliberadamente opaco</b> (etiquetas de tema, sin datos ni números) que se inyecta en el prompt <b>solo</b> para detectar off-topic. Se regenera automáticamente ante cualquier cambio en la KB y el admin puede regenerarlo a mano.</p></div>
     </details>
-
     <details>
       <summary>Prioridad</summary>
       <div class="dbody"><p class="mini"><code>CRITICAL</code> &gt; <code>HIGH</code> &gt; <code>MEDIUM</code> &gt; <code>LOW</code>. La asigna la IA con una rúbrica común y ordena la bandeja del operador.</p></div>
     </details>
-
     <details>
-      <summary>Tiempo de resolución</summary>
-      <div class="dbody"><p class="mini">Campo numérico de horas y minutos que <b>el operador completa a mano</b> y que es <b>requerido para cualquiera</b> de las acciones de cierre. Es el insumo de todos los KPIs de tiempo: no hay medición automática.</p></div>
+      <summary>Tiempo registrado</summary>
+      <div class="dbody"><p class="mini">Ya no es un único número por ticket: cada operador con acceso a la compañía del ticket carga <b>sus propias entradas</b> (fecha trabajada y minutos) en la tarjeta “Tiempo registrado”, y solo edita o borra las suyas. Cada entrada pertenece a un <b>tramo</b>: antes de derivar a Jira, después, o único si el caso nunca se derivó. Las acciones de la Bandeja se habilitan cuando hay tiempo en el tramo correcto, y el total del ticket es la suma de todas las entradas. Es el insumo de los KPIs de tiempo: no hay medición automática, y Mi Rendimiento suma solo el tiempo propio.</p></div>
     </details>
-
+    <details>
+      <summary>Persona externa</summary>
+      <div class="dbody"><p class="mini">Alguien o algo sin login que trabajó en una incidencia: una <b>Persona</b> o un <b>Agente IA</b>, dado de alta por el Tenant Admin en el catálogo “Personas externas”. Un operador puede registrar tiempo a su nombre (“Registrar a nombre de”; la entrada lleva la insignia “Externo”). Ese tiempo suma al total del ticket pero <b>se excluye de las métricas de los operadores</b>.</p></div>
+    </details>
+    <details>
+      <summary>Asistente (nombre del bot)</summary>
+      <div class="dbody"><p class="mini">Cómo se presenta el bot ante el usuario final: por defecto “Asistente”, o el nombre que fije el Admin en Config. del bot. Se usa en la tarjeta del chat del portal (nombre, inicial del avatar y saludo), en el widget embebible y en el prompt. Para el usuario final no se usa “IA” en ningún nombre de pantalla; si pregunta, el asistente aclara que es automatizado.</p></div>
+    </details>
     <details>
       <summary>Sesión de conversación</summary>
       <div class="dbody"><p class="mini">Contexto del chat. Tiene contador de intentos fallidos de KB, tope de mensajes por sesión, y se limpia por inactividad. Los timers de 45 y 60 minutos operan sobre ella.</p></div>
     </details>
-
     <details>
       <summary>Estado “finalizado”</summary>
       <div class="dbody"><p class="mini">Baja lógica de un cliente o de un tenant: no se crean más usuarios ni operaciones, el rol Usuario no puede loguear, y los datos quedan en solo lectura para los roles superiores <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-486" target="_blank">LABS-486</a>.</p></div>
@@ -430,27 +481,28 @@
   <div class="sbody">
 
     <h3>Recorrido sugerido para entender el producto</h3>
-    <p class="mini" style="color:var(--ink2)">Dos sesiones de navegador (o dos perfiles) en paralelo: una con <code>usuario@acme.com</code> y otra con <code>agente@acme.com</code>. Todo el ciclo de vida se entiende viendo los dos lados a la vez.</p>
+    <p class="mini" style="color:var(--ink2)">Dos sesiones de navegador (o dos perfiles) en paralelo: una con <code>usuario@acme.com</code> y otra con <code>agente@acme.com</code>. Todo el ciclo de vida se entiende viendo los dos lados a la vez. Si querés probar el alta de personas externas, el nombre del bot o el rol de gerente, hacé primero el paso de Administración.</p>
 
     <div class="steps" data-steps>
       <div class="steps-nav" role="tablist" aria-label="Pasos del recorrido sugerido">
         <button class="steps-tab is-active" role="tab" aria-selected="true" data-step="1"><span class="steps-tab-n">1</span>Camino feliz IA <span class="b b-usuario">usuario</span></button>
         <button class="steps-tab" role="tab" aria-selected="false" data-step="2"><span class="steps-tab-n">2</span>Escalamiento <span class="b b-usuario">usuario</span></button>
         <button class="steps-tab" role="tab" aria-selected="false" data-step="3"><span class="steps-tab-n">3</span>Lado del operador <span class="b b-agente">agente</span></button>
-        <button class="steps-tab" role="tab" aria-selected="false" data-step="4"><span class="steps-tab-n">4</span>Conocimiento <span class="b b-kb">kb</span></button>
-        <button class="steps-tab" role="tab" aria-selected="false" data-step="5"><span class="steps-tab-n">5</span>Administración <span class="b b-admin">admin</span></button>
-        <button class="steps-tab" role="tab" aria-selected="false" data-step="6"><span class="steps-tab-n">6</span>Los timers</button>
+        <button class="steps-tab" role="tab" aria-selected="false" data-step="4"><span class="steps-tab-n">4</span>Conversación y novedades <span class="b b-usuario">usuario</span> <span class="b b-agente">agente</span></button>
+        <button class="steps-tab" role="tab" aria-selected="false" data-step="5"><span class="steps-tab-n">5</span>Conocimiento <span class="b b-kb">kb</span></button>
+        <button class="steps-tab" role="tab" aria-selected="false" data-step="6"><span class="steps-tab-n">6</span>Administración <span class="b b-admin">admin</span></button>
+        <button class="steps-tab" role="tab" aria-selected="false" data-step="7"><span class="steps-tab-n">7</span>Los timers</button>
       </div>
 
       <div class="steps-body">
       <div class="steps-panel is-active" role="tabpanel" data-step-panel="1">
         <h5>Paso 1 · El camino feliz de la IA <span class="b b-usuario">usuario</span></h5>
         <ol>
-          <li>Logueate como <code>usuario@acme.com</code> y abrí el chat.</li>
-          <li>Hacé una pregunta que <b>sí</b> esté en la KB (probá algo de política de vacaciones o licencias: son los ejemplos usados en los tests).</li>
-          <li>Observá que aparece el <b>botón rojo de finalizar</b> recién después de la primera respuesta del bot. Probá también adjuntar o pegar una imagen.</li>
+          <li>Logueate como <code>usuario@acme.com</code> y abrí el chat. Fijate cómo se presenta el asistente (nombre y saludo).</li>
+          <li>Hacé una pregunta que <b>sí</b> esté en la KB (probá algo de política de vacaciones o licencias: son los ejemplos usados en los tests). Si tu usuario tiene varias compañías, elegí una: queda fija para toda la conversación.</li>
+          <li>Observá que aparece el <b>botón rojo de finalizar</b> recién después de la primera respuesta del bot. Probá también adjuntar una imagen o un PDF: el asistente confirma que lo recibió pero aclara que no lee su contenido.</li>
           <li>Cerrá la conversación y contestá <b>Sí</b> a “¿te sirvió la respuesta?”.</li>
-          <li>Andá a <b>Mis Consultas</b>: la consulta quedó <span class="st st-ia">Resuelto por IA</span> y no requiere ninguna acción tuya.</li>
+          <li>Andá a <b>Mis Consultas</b>: la consulta quedó <span class="st st-ia">Resuelto por el asistente</span> y no requiere ninguna acción tuya. Abrila para ver el panel lateral.</li>
         </ol>
       </div>
       <div class="steps-panel" role="tabpanel" data-step-panel="2">
@@ -458,24 +510,34 @@
         <ol>
           <li>Abrí un chat nuevo y preguntá algo que la KB <b>no</b> pueda responder, o pedí directamente hablar con un humano.</li>
           <li>Verificá que al escalar <b>el chat se cierra solo</b> y <b>no</b> te pregunta si fue útil: el escalamiento ya es un cierre.</li>
-          <li>Andá a <b>Mis Consultas</b> (o a “Mis consultas recientes” en el inicio, que se actualiza solo): la incidencia figura <span class="st st-pend">Pendiente</span>. Hay filtros por estado, incluidos Rechazados y Retornado.</li>
-          <li>Fijate qué se ve en la card: título, cuerpo y tags.</li>
+          <li>Andá a <b>Mis Consultas</b> (o a “Mis consultas recientes” en el inicio, que se actualiza solo): la incidencia figura <span class="st st-pend">Pendiente</span> con su número <code>#n</code>. Hay filtros por estado, incluidos Rechazados y Retornado.</li>
+          <li>Abrí la consulta: en el panel lateral ves estado, prioridad, agente (“Sin asignar” hasta que alguien la tome), canal, resumen, conversación y adjuntos. En ningún lado aparece Jira.</li>
         </ol>
       </div>
       <div class="steps-panel" role="tabpanel" data-step-panel="3">
         <h5>Paso 3 · El lado del operador <span class="b b-agente">agente</span></h5>
         <ol>
           <li>Logueate como <code>agente@acme.com</code> y abrí la <b>Bandeja de escalamientos</b>.</li>
-          <li>Mirá los <b>KPIs</b> de arriba cómo se relacionan con los estados de las incidencias.</li>
-          <li>Abrí la incidencia que creaste: el detalle aparece al lado de la lista. En <b>Todos los tickets</b> se abre como panel lateral sobre el listado (se cierra con ✕, clic afuera o Esc).</li>
-          <li>Comprobá que ves <b>la consulta literal del usuario y el resumen de la IA</b>, más prioridad, categoría, cliente y contacto.</li>
+          <li>Mirá los <b>chips de KPI</b> de arriba y la franja de <b>novedades</b>: cómo se relacionan con los estados de las incidencias. La incidencia nueva trae punto rojo.</li>
+          <li>Abrí la incidencia que creaste: el detalle aparece al lado de la lista, en dos columnas. Comprobá que ves <b>la consulta literal del usuario y el resumen de la IA</b>, más prioridad, categoría, cliente y contacto. En <b>Todos los tickets</b> se abre como panel lateral sobre el listado (se cierra con ✕, clic afuera o Esc) y se puede buscar por número.</li>
           <li><b>Tomá el caso</b> y mirá cómo pasa a <span class="st st-rev">En Revisión</span>.</li>
-          <li>Probá los cuatro CTAs en incidencias distintas: <b>Retornar</b> (única con caja de texto), <b>Resuelto</b>, <b>Rechazar</b>, <b>Aprobar y crear en Jira</b>. En todos te va a exigir el <b>tiempo de resolución</b>.</li>
-          <li>Tras aprobar a Jira, el caso vuelve a la Bandeja sin dueño con el badge <b>Ticket creado en Jira</b>: tomalo de nuevo (puede ser otro operador), cargá un tiempo nuevo y resolvelo. En Mis Consultas el usuario lo ve <span class="st st-rev">En Revisión</span> todo ese tiempo.</li>
+          <li>Notá que los botones de acción están apagados con el aviso “Cargá tiempo arriba…”. Cargá una entrada en la tarjeta <b>Tiempo registrado</b> (fecha y minutos) y mirá cómo se habilitan. Si el Admin ya creó personas externas, probá también “Registrar a nombre de”.</li>
+          <li>Probá las acciones en incidencias distintas: <b>Resuelto</b> (comentario opcional), <b>Rechazar</b> y <b>Retornar a la bandeja</b> (piden motivo; admiten adjuntos) y <b>Revisar y crear en Jira</b> (vista previa con título editable).</li>
+          <li>Tras derivar a Jira, el caso vuelve a la Bandeja sin dueño con el badge <b>Ticket creado en Jira</b>: tomalo de nuevo (puede ser otro operador), cargá un tiempo nuevo y resolvelo. En Mis Consultas el usuario lo ve <span class="st st-rev">En Revisión</span> todo ese tiempo.</li>
         </ol>
       </div>
       <div class="steps-panel" role="tabpanel" data-step-panel="4">
-        <h5>Paso 4 · Conocimiento y aislamiento <span class="b b-kb">kb</span></h5>
+        <h5>Paso 4 · Conversación y novedades <span class="b b-usuario">usuario</span> <span class="b b-agente">agente</span></h5>
+        <ol>
+          <li>Con una incidencia tomada, como <b>agente</b> escribí un comentario con un adjunto en el compositor del pie.</li>
+          <li>Pasá a la sesión del <b>usuario</b>: en Mis Consultas, en “Mis consultas recientes” y en el contador del menú aparece el <b>punto rojo</b> (puede tardar hasta 60 s). Abrí la consulta: se apaga, y el mensaje figura con el nombre del operador y el chip <i>Operador</i>.</li>
+          <li>Contestá con un comentario desde el panel (Enter envía). Volvé a la sesión del agente: la incidencia trae novedad en la Bandeja y en Todos los tickets.</li>
+          <li>Cerrá la incidencia como agente y comprobá que el usuario ya no puede seguir comentando.</li>
+          <li>Opcional: si el Admin marcó al usuario como <b>gerente</b> (paso 6), en Mis Consultas aparece el selector “Alcance”; con “De mi compañía” ves las consultas de los colegas, en solo lectura y con el chip de Autor.</li>
+        </ol>
+      </div>
+      <div class="steps-panel" role="tabpanel" data-step-panel="5">
+        <h5>Paso 5 · Conocimiento y aislamiento <span class="b b-kb">kb</span></h5>
         <ol>
           <li>Logueate como <code>kb@acme.com</code> y entrá a <b>Base de conocimiento</b>.</li>
           <li>Subí un documento <code>.doc</code> o PDF y acotalo a la compañía que corresponda.</li>
@@ -483,18 +545,21 @@
           <li>Volvé al chat como usuario y preguntá por ese contenido: comprobá que la respuesta respeta el alcance por compañía. Es la prueba que el equipo corrió dos veces con éxito.</li>
         </ol>
       </div>
-      <div class="steps-panel" role="tabpanel" data-step-panel="5">
-        <h5>Paso 5 · Administración y medición <span class="b b-admin">admin</span></h5>
+      <div class="steps-panel" role="tabpanel" data-step-panel="6">
+        <h5>Paso 6 · Administración y medición <span class="b b-admin">admin</span></h5>
         <ol>
           <li>Logueate como <code>admin@acme.com</code>.</li>
           <li>Métricas globales: <b>tickets y tiempos por cliente</b> y <b>por agente humano</b>.</li>
+          <li><b>Usuarios</b>: abrí un usuario final y asignale una, varias o todas las compañías; marcalo como <b>gerente</b>. Un usuario recién creado tiene que cambiar la clave en su primer ingreso.</li>
+          <li><b>Personas externas</b>: creá una Persona y un Agente IA para registrar tiempo a su nombre desde la Bandeja.</li>
+          <li><b>Config. del bot</b>: cambiá el nombre del bot y mirá la vista previa; después abrí el chat del usuario para ver el cambio. Ahí también está el <b>resumen de temas de la KB</b> con su botón <i>Regenerar</i>.</li>
           <li><b>Configuración → Observabilidad IA</b>: tokens, costo, score promedio, eficiencia de matching de KB, filtros por fecha/modelo/feature. Leé la sección de KPIs antes de sacar conclusiones: el score promedio <b>no cubre el chat principal</b>.</li>
-          <li>Mirá la configuración del bot y el <b>resumen de temas de la KB</b> con su botón <i>Regenerar</i>.</li>
-          <li>Revisá <b>Gestión de Analistas</b> y <b>KB Managers</b>, y la pantalla de Canales (Slack).</li>
+          <li><b>Seguridad de credenciales</b>: estado del cifrado de los secretos de Drive, Slack y Jira.</li>
+          <li>Revisá <b>Gestión de Analistas</b> y <b>KB Managers</b>, la pantalla de Canales (Slack) y tu <b>Mi perfil</b>.</li>
         </ol>
       </div>
-      <div class="steps-panel" role="tabpanel" data-step-panel="6">
-        <h5>Paso 6 · Los timers (si tenés paciencia)</h5>
+      <div class="steps-panel" role="tabpanel" data-step-panel="7">
+        <h5>Paso 7 · Los timers (si tenés paciencia)</h5>
         <ul>
           <li>Dejá una conversación sin contestar la pregunta de utilidad: a los <b>45 minutos</b> el chat se cierra y se asume que <b>sí</b> fue útil.</li>
           <li>Dejá un chat inactivo: a los <b>60 minutos</b> se limpia el historial y el contexto; si hubo match con la KB, se toma como resuelto por el bot.</li>
@@ -505,7 +570,7 @@
 
       <div class="steps-footer">
         <button class="steps-prev" disabled>← Anterior</button>
-        <span class="steps-progress">Paso <b data-step-current>1</b> de 6</span>
+        <span class="steps-progress">Paso <b data-step-current>1</b> de 7</span>
         <button class="steps-next">Siguiente →</button>
       </div>
     </div>

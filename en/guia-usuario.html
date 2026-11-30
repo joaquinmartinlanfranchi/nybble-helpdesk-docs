@@ -48,7 +48,7 @@
   <div class="wrap">
     <div class="crumb"><a href="index.html">Nybble AI Help Desk</a> · User Guide</div>
     <h1>Quick Guide · User <span class="b b-usuario" style="vertical-align:middle">usuario</span></h1>
-    <p>How to use the support chat, what to expect when the AI can't resolve your issue, and where to track the status of your query. Meant to stay open while you use the help desk, not to be read end to end before you start.</p>
+    <p>How to use the support chat, what to expect when the assistant can't resolve your issue, and where to track the status of your query. Meant to stay open while you use the help desk, not to be read end to end before you start.</p>
   </div>
 </header>
 
@@ -56,80 +56,100 @@
 
 <div class="callout c-info">
   <b>The first thing to know</b>
-  The bot <b>only answers with what it finds in your company's Knowledge Base</b>. If it doesn't find anything relevant in 3 attempts, if it detects a critical keyword, or if you explicitly ask to speak with a person, your query is automatically escalated to a human operator — and the chat closes at that same moment.
+  The assistant <b>only answers with what it finds in your company's Knowledge Base</b>. If it doesn't find anything relevant in 3 attempts, if it detects a critical keyword, or if you explicitly ask to speak with a person, your query is automatically escalated to a human operator — and the chat closes at that same moment. If you ask, the assistant tells you it is an automated assistant.
 </div>
 
 <h3>Step by Step</h3>
 <div class="steps" data-steps>
   <div class="steps-nav" role="tablist" aria-label="Steps for using the chat">
-    <button class="steps-tab is-active" role="tab" aria-selected="true" data-step="1"><span class="steps-tab-n">1</span>Ask your question</button>
-    <button class="steps-tab" role="tab" aria-selected="false" data-step="2"><span class="steps-tab-n">2</span>Confirm whether it helped</button>
-    <button class="steps-tab" role="tab" aria-selected="false" data-step="3"><span class="steps-tab-n">3</span>If it escalates to a human</button>
-    <button class="steps-tab" role="tab" aria-selected="false" data-step="4"><span class="steps-tab-n">4</span>Track your case</button>
-    <button class="steps-tab" role="tab" aria-selected="false" data-step="5"><span class="steps-tab-n">5</span>If it comes back to you</button>
+    <button class="steps-tab is-active" role="tab" aria-selected="true" data-step="1"><span class="steps-tab-n">1</span>Sign in and choose a company</button>
+    <button class="steps-tab" role="tab" aria-selected="false" data-step="2"><span class="steps-tab-n">2</span>Ask your question</button>
+    <button class="steps-tab" role="tab" aria-selected="false" data-step="3"><span class="steps-tab-n">3</span>Confirm whether it helped</button>
+    <button class="steps-tab" role="tab" aria-selected="false" data-step="4"><span class="steps-tab-n">4</span>If it escalates to a human</button>
+    <button class="steps-tab" role="tab" aria-selected="false" data-step="5"><span class="steps-tab-n">5</span>Track your case</button>
+    <button class="steps-tab" role="tab" aria-selected="false" data-step="6"><span class="steps-tab-n">6</span>If it comes back to you</button>
   </div>
 
   <div class="steps-body">
   <div class="steps-panel is-active" role="tabpanel" data-step-panel="1">
-    <h5>Step 1 · Ask your question <span class="b b-usuario">usuario</span></h5>
+    <h5>Step 1 · Sign in and choose a company <span class="b b-usuario">usuario</span></h5>
     <ol>
-      <li>Open the chat and sign in with your user account.</li>
-      <li>Write your question with as much detail as possible — the more specific it is, the better the bot's search through the Knowledge Base.</li>
-      <li>You can attach an image (jpeg, png or webp, up to 5 MB) or a short video (mp4 or webm, up to 25 MB) with the <code>+</code> button <b>from the first message</b>, or <b>paste it</b> directly into the chat. The operator will see it if your query is escalated; the bot, however, doesn't interpret its content.</li>
+      <li>Sign in with your user account. If an administrator created your account, <b>the first time you're asked to set a new password</b> (at least 8 characters) in <b>My Profile</b>; until you change it, the rest of the menu stays disabled.</li>
+      <li>The menu has <b>Home</b>, <b>My Queries</b> and <b>My Profile</b> (your details, your assigned company, the “Show document source” option and the password change).</li>
+      <li>If your account is assigned to <b>more than one company</b> (or to all of them), chips with your companies appear above the chat; the primary one is marked with ★ and selected by default. <b>Choose the company for the query before sending the first message</b>: it stays fixed for that conversation (to change it, start another one) and the assistant searches that company's Knowledge Base.</li>
+      <li>If you have a single company, you don't see the selector.</li>
     </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="2">
-    <h5>Step 2 · Confirm whether it helped <span class="b b-usuario">usuario</span></h5>
+    <h5>Step 2 · Ask your question <span class="b b-usuario">usuario</span></h5>
     <ol>
-      <li>After the bot's first response, a <b>red button</b> appears to end the conversation.</li>
-      <li>When you close it (with that button or the ✕ in the header), you'll be asked <b>"Did this answer help you?"</b> with Yes / No buttons.</li>
-      <li>If you answer <b>Yes</b>, your query is marked <b>Resolved by AI</b> and requires no further action from you.</li>
-      <li>If you answer <b>No</b>, the conversation closes immediately. If you don't answer, after <b>45 minutes</b> the system assumes it did help and closes the conversation anyway.</li>
+      <li>Write your question with as much detail as possible — the more specific it is, the better the assistant's search through the Knowledge Base.</li>
+      <li>You can attach files with the <code>+</code> button <b>from the first message</b>, or <b>paste them</b> directly into the chat: up to <b>3 per message</b>. Images (jpeg, png, webp) up to 5 MB, videos (mp4, webm) up to 25 MB and documents (PDF, TXT, CSV, DOCX, XLSX) up to 10 MB. If a file doesn't meet the limits, the chat tells you why.</li>
+      <li>The assistant confirms it <b>received</b> your files, but it <b>can't read their content</b>: if your query is escalated, the operator does see them. That's why it's a good idea to also write the detail in text.</li>
     </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="3">
-    <h5>Step 3 · If the bot can't resolve it <span class="b b-usuario">usuario</span></h5>
+    <h5>Step 3 · Confirm whether it helped <span class="b b-usuario">usuario</span></h5>
     <ol>
-      <li>You can <b>explicitly ask to speak with a human</b> at any point — it escalates immediately.</li>
-      <li>If the bot fails 3 times searching the Knowledge Base, it escalates on its own.</li>
-      <li>In either case, <b>the chat closes automatically</b> and it does <b>not</b> ask whether it was helpful — an escalation is already a closure in itself.</li>
-      <li>Your query moves to <b>Pending</b> in an operator's queue and immediately shows up in "Recent queries" on the home screen.</li>
+      <li>After the assistant's first response, a <b>red button</b> appears to end the conversation.</li>
+      <li>When you close it (with that button or the ✕ in the header), you'll be asked <b>"Did this answer help you?"</b> with Yes / No buttons.</li>
+      <li>If you answer <b>Yes</b>, your query is marked <b>Resolved by the assistant</b> and requires no further action from you.</li>
+      <li>If you answer <b>No</b>, the conversation closes immediately. If you don't answer, after <b>45 minutes</b> the system assumes it did help and closes the conversation anyway.</li>
     </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="4">
-    <h5>Step 4 · Track your case in My Queries <span class="b b-usuario">usuario</span></h5>
+    <h5>Step 4 · If the assistant can't resolve it <span class="b b-usuario">usuario</span></h5>
     <ol>
-      <li>Go to <b>My Queries</b> to see the status: <b>Pending</b>, <b>In Review</b>, <b>Resolved</b>, <b>Resolved by AI</b>, <b>Rejected</b>, or <b>Returned</b>.</li>
-      <li>If the operator escalated your case to Jira, you'll see it as <b>In Review</b> until it's closed; you won't see an intermediate status or an early "Resolved".</li>
-      <li>There you'll see <b>only your own queries</b>, never those of other users.</li>
-      <li>You can filter by status. Each query shows a short AI-generated summary of the problem.</li>
+      <li>You can <b>explicitly ask to speak with a human</b> at any point — it escalates immediately.</li>
+      <li>If the assistant fails 3 times searching the Knowledge Base, it escalates on its own.</li>
+      <li>In either case, <b>the chat closes automatically</b> and it does <b>not</b> ask whether it was helpful — an escalation is already a closure in itself. If you attached files, the escalation message tells you the operator will be able to see them.</li>
+      <li>Your query moves to <b>Pending</b> in an operator's queue, with its <b>incident number</b> (<code>#n</code>), and immediately shows up in "Recent queries" on the home screen.</li>
     </ol>
   </div>
   <div class="steps-panel" role="tabpanel" data-step-panel="5">
-    <h5>Step 5 · If an operator returns it to you <span class="b b-usuario">usuario</span></h5>
+    <h5>Step 5 · Track your case in My Queries <span class="b b-usuario">usuario</span></h5>
+    <ol>
+      <li>Go to <b>My Queries</b>. Each card shows the incident number <code>#n</code>, the company, the status and, if any, how many attachments it has. You can filter by status: <b>Pending</b>, <b>In Review</b>, <b>Resolved</b>, <b>Resolved by the assistant</b>, <b>Rejected</b> or <b>Returned</b>.</li>
+      <li><b>Updates:</b> a <b>red dot</b> on the card, on the home widget and a counter in the menu tell you something is new (an operator comment or a status change). They clear when you open the query. They refresh on their own every 60 seconds while the tab is visible. <b>This is an in-platform alert; nothing is sent by email.</b></li>
+      <li>Clicking opens a <b>side panel</b> with status, priority, agent (“Unassigned” if nobody has taken it yet), channel, the summary and the conversation with the assistant (you can collapse it), plus the <b>operator's comments</b>, shown with their full name and an <b>Operator</b> tag. Those comments may include attached images, videos or documents.</li>
+      <li><b>You can reply</b> from the same panel while the case is in progress: type and press Enter (Shift+Enter inserts a line break). You can't attach files to your own comments. Once the case is closed or has been passed to another team, the box disappears and the panel becomes read-only.</li>
+      <li>If the operator passed your case to another technical team, you'll see it as <b>In Review</b> until it's closed. You never see internal data about that hand-off.</li>
+      <li>There you see <b>only your own queries</b>. <b>Exception — manager users:</b> if an administrator enabled that option for you, a <b>Scope</b> selector appears with “My queries” and “From my company”. The company view shows the queries of every user in your company (with the <b>Author</b> on each) in <b>read-only</b> mode: you can't comment or act on other people's queries.</li>
+    </ol>
+  </div>
+  <div class="steps-panel" role="tabpanel" data-step-panel="6">
+    <h5>Step 6 · If an operator returns it to you <span class="b b-usuario">usuario</span></h5>
     <ul>
       <li>The operator can mark your incident as <b>Returned</b> when they need something from you to continue (a piece of information, an additional step).</li>
-      <li>In My Queries, filtering by <b>Returned</b>, you see the <b>reason for the return</b> and what you need to do.</li>
-      <li><b>Today there's no way to respond from the platform</b> — the operator will reach out to you via Slack or email, outside the help desk.</li>
-      <li><span class="mark m-tbd">To be confirmed with product</span> Returned is shown as a closed status; it's not defined how the case is reopened if you respond through another channel.</li>
+      <li>In My Queries (filtering by <b>Returned</b>) you see the <b>reason for the return</b>, which also stays as an operator comment in the panel, and what you need to do. The red dot lets you know.</li>
+      <li><b>A Returned case is closed:</b> the comment box is no longer available, so <b>you can't answer from the platform</b>. Write to the operator through the channel you already use (Slack or email).</li>
+      <li><span class="mark m-tbd">To be confirmed with product</span> It's not defined how the case is reopened if you respond through another channel.</li>
     </ul>
   </div>
   </div>
 
   <div class="steps-footer">
     <button class="steps-prev" disabled>← Previous</button>
-    <span class="steps-progress">Step <b data-step-current>1</b> of 5</span>
+    <span class="steps-progress">Step <b data-step-current>1</b> of 6</span>
     <button class="steps-next">Next →</button>
   </div>
 </div>
 
 <h3>Things to Keep in Mind</h3>
-<div class="callout c-warn">
-  <b>Known Issues During the Pilot</b>
+<div class="callout c-info">
+  <b>What you see (and don't) as an end user</b>
   <ul style="margin:6px 0 0">
-    <li>If your incident ends up <b>Returned</b>, you have no way to act on it or continue the conversation within the platform — this is the most significant functional gap in the product today. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-547" target="_blank">LABS-547</a></li>
-    <li><b>There are no notifications.</b> No status change notifies you by email — you have to go into My Queries to find out. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-552" target="_blank">LABS-552</a> <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-511" target="_blank">LABS-511</a></li>
-    <li>The bot <b>doesn't interpret images or videos</b>: they're attached for the operator but not read, not even screenshots of something already in the Knowledge Base. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-515" target="_blank">LABS-515</a></li>
+    <li>The <b>FAQ section is not available</b> in the portal: it's managed on the help-desk side and doesn't appear in your menu.</li>
+    <li>Nowhere in the portal do you see references to Jira; your case identifier is the incident number <code>#n</code>.</li>
+    <li>The chat's name (“Assistant” by default) is set by your organization.</li>
+  </ul>
+</div>
+<div class="callout c-warn">
+  <b>Limits That Still Apply During the Pilot</b>
+  <ul style="margin:6px 0 0">
+    <li>If your incident ends up <b>Returned</b>, you can't continue the conversation inside the platform: the case is closed and you have to follow up through another channel. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-547" target="_blank">LABS-547</a></li>
+    <li><b>Alerts exist only inside the platform</b> (red dot and counter). There are no email or push notifications: you have to enter the portal to see them. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-552" target="_blank">LABS-552</a> <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-511" target="_blank">LABS-511</a></li>
+    <li>The assistant <b>doesn't interpret the content of images, videos or documents</b>: it receives them and passes them to the operator if it escalates, but doesn't read them. <a class="tag" href="https://nybblegroup.atlassian.net/browse/LABS-515" target="_blank">LABS-515</a></li>
   </ul>
 </div>
 
@@ -138,16 +158,18 @@
   <div class="card acc">
     <h5>Do This</h5>
     <ul class="mini" style="margin-bottom:0">
-      <li>Be specific in your first question</li>
+      <li>Pick the right company before the first message if you have several</li>
+      <li>Be specific in your first question and add the detail in text even if you attach files</li>
       <li>Answer Yes / No to "did this help?" so it's classified correctly</li>
-      <li>Check My Queries if you haven't gotten a response — you won't receive an email</li>
+      <li>Watch the red dot in My Queries: that's where you learn about the operator's replies</li>
     </ul>
   </div>
   <div class="card" style="border-left:4px solid var(--bad)">
     <h5>Avoid This</h5>
     <ul class="mini" style="margin-bottom:0">
-      <li>Expecting the operator to write to you inside the platform after a Returned status</li>
-      <li>Expecting the bot to "read" a screenshot: attach it anyway, but also write the detail in text</li>
+      <li>Expecting an email when the status changes: the alert is only inside the portal</li>
+      <li>Trying to answer a Returned case from the platform: it's already closed</li>
+      <li>Expecting the assistant to "read" a screenshot or a document</li>
     </ul>
   </div>
 </div>
